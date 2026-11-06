@@ -19,6 +19,16 @@ import type {NavDensity} from "@qualcomm-ui/react-mdx/docs-layout"
 import type {PropsContextValue} from "@qualcomm-ui/react-mdx/typedoc"
 import type {SerializedRef} from "@qualcomm-ui/typedoc-common"
 
+export interface NavSwitcherEntry {
+  label: string
+  pathname: string
+}
+
+export interface NavSwitcherState {
+  active: NavSwitcherEntry
+  entries: NavSwitcherEntry[]
+}
+
 /**
  * @since 3.1.0
  */
@@ -28,6 +38,7 @@ export interface DocsPageContextValue {
   mainContentElement: HTMLElement | null
   navDensity: NavDensity
   navItems: NavItem[]
+  navSwitcher: NavSwitcherState | null
   pageExport: boolean | KnowledgePageData | undefined
   pageFrontmatter: Record<string, unknown>
   pageMap: PageMap
