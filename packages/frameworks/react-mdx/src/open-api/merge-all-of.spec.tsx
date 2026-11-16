@@ -1,9 +1,14 @@
 // Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 // SPDX-License-Identifier: BSD-3-Clause-Clear
 
+import type {Root} from "hast"
 import {describe, expect, test} from "vitest"
 
 import {mergeAllOf} from "./merge-all-of.js"
+
+function text(value: string): Root {
+  return {children: [{type: "text", value}], type: "root"}
+}
 
 describe("mergeAllOf", () => {
   test("combines the properties and required lists of the parts", () => {
@@ -24,12 +29,14 @@ describe("mergeAllOf", () => {
   test("lets the schema's own keys win over its parts", () => {
     expect(
       mergeAllOf({
-        allOf: [{description: "Base", properties: {id: {type: "string"}}}],
-        description: "Own",
+        allOf: [
+          {description: text("Base"), properties: {id: {type: "string"}}},
+        ],
+        description: text("Own"),
         properties: {id: {format: "uuid", type: "string"}},
       }),
     ).toEqual({
-      description: "Own",
+      description: text("Own"),
       properties: {id: {format: "uuid", type: "string"}},
     })
   })
@@ -39,10 +46,12 @@ describe("mergeAllOf", () => {
       mergeAllOf({
         allOf: [
           {properties: {id: {type: "integer"}}},
-          {properties: {id: {description: "Custom ID"}}},
+          {properties: {id: {description: text("Custom ID")}}},
         ],
       }),
-    ).toEqual({properties: {id: {description: "Custom ID", type: "integer"}}})
+    ).toEqual({
+      properties: {id: {description: text("Custom ID"), type: "integer"}},
+    })
   })
 
   test("combines nested objects declared in several parts", () => {
