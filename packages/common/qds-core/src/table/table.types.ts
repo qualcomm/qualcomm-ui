@@ -3,6 +3,7 @@
 
 import type {Cell, Header, Row, SortDirection} from "@qualcomm-ui/core/table"
 import type {QdsButtonApiProps} from "@qualcomm-ui/qds-core/button"
+import type {QdsInputContextProps} from "@qualcomm-ui/qds-core/input"
 import type {QdsTagApiProps} from "@qualcomm-ui/qds-core/tag"
 import type {BooleanDataAttr} from "@qualcomm-ui/utils/attributes"
 import type {JSX} from "@qualcomm-ui/utils/machine"
@@ -403,5 +404,10 @@ export interface QdsTableRootApi {
   getToolbarBindings(): QdsTableToolbarRootBindings
   getToolbarButtonProps(): QdsButtonApiProps
   getToolbarEndBindings(): QdsTableToolbarEndBindings
+  /**
+   * Props for the inputs rendered inside the toolbar, such as `TextInput` and
+   * `Select`, sized to the table.
+   */
+  getToolbarInputProps(): QdsInputContextProps
   getToolbarStartBindings(): QdsTableToolbarStartBindings
 }

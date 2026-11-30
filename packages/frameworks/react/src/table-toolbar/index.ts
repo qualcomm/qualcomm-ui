@@ -28,8 +28,8 @@ type TableToolbarComponent = {
   End: typeof TableToolbarEnd
   /**
    * The root element of the toolbar. Must be rendered within a `Table.Root`.
-   * Buttons rendered inside the toolbar inherit a size derived from the table
-   * size. Renders a `<div>` element by default.
+   * Buttons and inputs rendered inside the toolbar inherit a size derived from
+   * the table size. Renders a `<div>` element by default.
    */
   Root: typeof TableToolbarRoot
   /**
