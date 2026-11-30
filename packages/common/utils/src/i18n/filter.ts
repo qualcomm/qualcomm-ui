@@ -26,6 +26,15 @@ export interface FilterReturn {
   fuzzyContains(string: string, substring: string): boolean
 
   /**
+   * Checks if string contains substring, ignoring case and accents. Much faster
+   * than {@link contains} on long lists, but not locale-aware: for example, "ł"
+   * does not match "l".
+   *
+   * @since 1.8.0
+   */
+  simpleContains(string: string, substring: string): boolean
+
+  /**
    * Checks if string starts with substring using locale-aware exact matching
    */
   startsWith(string: string, substring: string): boolean
@@ -59,6 +68,14 @@ export function createFilter(options?: FilterOptions): FilterReturn {
 
   function normalize(string: string) {
     string = string.normalize("NFC")
+    if (ignorePunctuation) {
+      string = string.replace(/\p{P}/gu, "")
+    }
+    return string
+  }
+
+  function simplify(string: string) {
+    string = string.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
     if (ignorePunctuation) {
       string = string.replace(/\p{P}/gu, "")
     }
@@ -124,10 +141,15 @@ export function createFilter(options?: FilterOptions): FilterReturn {
     return false
   }
 
+  function simpleContains(string: string, substring: string) {
+    return simplify(string).includes(simplify(substring))
+  }
+
   return {
     contains,
     endsWith,
     fuzzyContains,
+    simpleContains,
     startsWith,
   }
 }
