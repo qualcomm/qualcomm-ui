@@ -51,7 +51,10 @@ const collatorCache = i18nCache(Intl.Collator)
 
 export function createFilter(options?: FilterOptions): FilterReturn {
   const {fuzzyThreshold = 2, locale, ...rest} = options || {}
-  const collator = collatorCache(locale || "en-US", {usage: "search", ...rest})
+  const collator = collatorCache(locale || "en-US", {
+    ...rest,
+    usage: rest.usage ?? "search",
+  })
   const {ignorePunctuation} = collator.resolvedOptions()
 
   function normalize(string: string) {
