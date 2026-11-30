@@ -4,6 +4,7 @@
 import type {Cell, Header, Row, SortDirection} from "@qualcomm-ui/core/table"
 import type {QdsButtonApiProps} from "@qualcomm-ui/qds-core/button"
 import type {QdsInputContextProps} from "@qualcomm-ui/qds-core/input"
+import type {QdsPaginationApiProps} from "@qualcomm-ui/qds-core/pagination"
 import type {QdsTagApiProps} from "@qualcomm-ui/qds-core/tag"
 import type {BooleanDataAttr} from "@qualcomm-ui/utils/attributes"
 import type {JSX} from "@qualcomm-ui/utils/machine"
@@ -395,6 +396,11 @@ export interface QdsTableRootApi {
    * Props for the `Tag` of each applied filter value in the filter list.
    */
   getFilterBarTagProps(): QdsTagApiProps
+  /**
+   * Props for the `Pagination.Root` of the table pagination, sized to the
+   * table.
+   */
+  getPaginationProps(): QdsPaginationApiProps
   getPlaceholderActionBindings(): QdsTablePlaceholderActionBindings
   getPlaceholderBindings(): QdsTablePlaceholderRootBindings
   getPlaceholderButtonProps(): QdsButtonApiProps

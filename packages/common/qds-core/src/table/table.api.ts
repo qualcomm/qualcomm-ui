@@ -3,6 +3,7 @@
 
 import type {QdsButtonApiProps} from "@qualcomm-ui/qds-core/button"
 import type {QdsInputContextProps} from "@qualcomm-ui/qds-core/input"
+import type {QdsPaginationApiProps} from "@qualcomm-ui/qds-core/pagination"
 import type {QdsTagApiProps} from "@qualcomm-ui/qds-core/tag"
 import {booleanDataAttr} from "@qualcomm-ui/utils/attributes"
 import type {PropNormalizer} from "@qualcomm-ui/utils/machine"
@@ -282,6 +283,11 @@ export function createQdsTableRootApi(
         shape: "rounded",
         size: "md",
         variant: "dismissable",
+      }
+    },
+    getPaginationProps(): QdsPaginationApiProps {
+      return {
+        size: size === "lg" ? "md" : "sm",
       }
     },
     getPlaceholderActionBindings(): QdsTablePlaceholderActionBindings {

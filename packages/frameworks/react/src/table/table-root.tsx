@@ -25,13 +25,12 @@ export interface TableRootProps
  * @example
  * ```tsx
  * <Table.Root>
- *   <TableToolbar.Root>...</TableToolbar.Root>
  *   <Table.ScrollContainer>
  *     <Table.Table>...</Table.Table>
  *   </Table.ScrollContainer>
- *   <Table.Pagination {...paginationProps}>
+ *   <TablePagination {...paginationProps}>
  *     // pagination controls
- *   </Table.Pagination>
+ *   </TablePagination>
  * </Table.Root>
  * ```
  */
