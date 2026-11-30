@@ -3,9 +3,22 @@ import type {ReactNode} from "react"
 import {
   createColumnHelper,
   getCoreRowModel,
+  getPaginationRowModel,
   type TableInstance,
 } from "@qualcomm-ui/core/table"
-import {flexRender, Table, useReactTable} from "@qualcomm-ui/react/table"
+import {Button} from "@qualcomm-ui/react/button"
+import {Pagination} from "@qualcomm-ui/react/pagination"
+import {
+  flexRender,
+  Table,
+  type TableRootProps,
+  useReactTable,
+} from "@qualcomm-ui/react/table"
+import {
+  TablePagination,
+  useTablePagination,
+} from "@qualcomm-ui/react/table-pagination"
+import {TableToolbar} from "@qualcomm-ui/react/table-toolbar"
 
 interface Person {
   age: number
@@ -114,26 +127,46 @@ function TableBody({table}: Props) {
   )
 }
 
-export function SizesDemo(): ReactNode {
+function SizeExample({size}: Pick<TableRootProps, "size">) {
   const table = useReactTable({
     columns,
     data: defaultData,
     getCoreRowModel: getCoreRowModel(),
+    getPaginationRowModel: getPaginationRowModel(),
   })
+  const paginationProps = useTablePagination(table)
 
   return (
+    <Table.Root size={size}>
+      <TableToolbar.Root>
+        <TableToolbar.Start>
+          <Button variant="outline">Filters</Button>
+        </TableToolbar.Start>
+        <TableToolbar.End>
+          <Button variant="outline">Export</Button>
+        </TableToolbar.End>
+      </TableToolbar.Root>
+      <TableBody table={table} />
+      <TablePagination {...paginationProps}>
+        <Pagination.PageMetadata>
+          {({count, pageEnd, pageStart}) => (
+            <>
+              {pageStart}-{pageEnd} of {count} results
+            </>
+          )}
+        </Pagination.PageMetadata>
+        <Pagination.PageButtons />
+      </TablePagination>
+    </Table.Root>
+  )
+}
+
+export function SizesDemo(): ReactNode {
+  return (
     <div className="flex flex-col gap-4">
-      <Table.Root size="sm">
-        <TableBody table={table} />
-      </Table.Root>
-
-      <Table.Root>
-        <TableBody table={table} />
-      </Table.Root>
-
-      <Table.Root size="lg">
-        <TableBody table={table} />
-      </Table.Root>
+      <SizeExample size="sm" />
+      <SizeExample />
+      <SizeExample size="lg" />
     </div>
   )
 }
