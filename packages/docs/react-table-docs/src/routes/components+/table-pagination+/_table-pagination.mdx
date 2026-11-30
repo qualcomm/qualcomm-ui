@@ -1,0 +1,32 @@
+---
+title: Table Pagination
+---
+
+import {TypeDocProps} from "@qualcomm-ui/react-mdx/typedoc"
+import {Demo} from "~components/demo"
+import * as demos from "./demos"
+
+# {frontmatter.title}
+
+```tsx
+import {
+  TablePagination,
+  useTablePagination,
+} from "@qualcomm-ui/react/table-pagination"
+```
+
+`TablePagination` reads its size from the surrounding `Table.Root` and must be rendered inside it. Its children are the [Pagination](https://react.qui.qualcomm.com/components/pagination) parts. See the [Pagination Guide](/feature-guides/pagination) for server-side pagination.
+
+<Demo name="TablePaginationDemo" component={demos.TablePaginationDemo} />
+
+## API
+
+### \<TablePagination>
+
+<TypeDocProps name="TablePaginationProps" />
+
+### useTablePagination
+
+Takes the table instance and these options. Returns the `TablePagination` props except `children`. `useTablePagination` connects `TablePagination` to the table's pagination state.
+
+<TypeDocProps name="UseTablePaginationOptions" />

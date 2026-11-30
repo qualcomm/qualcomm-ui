@@ -1,0 +1,31 @@
+---
+title: Table Toolbar
+---
+
+import {TypeDocProps} from "@qualcomm-ui/react-mdx/typedoc"
+import {Demo} from "~components/demo"
+import * as demos from "./demos"
+
+# {frontmatter.title}
+
+```tsx
+import {TableToolbar} from "@qualcomm-ui/react/table-toolbar"
+```
+
+The toolbar reads its size from the surrounding `Table.Root` and must be rendered inside it. Buttons and inputs in the toolbar inherit their size from the table unless they set their own `size`.
+
+<Demo name="TableToolbarDemo" component={demos.TableToolbarDemo} />
+
+## API
+
+### \<TableToolbar.Root>
+
+<TypeDocProps name="TableToolbarRootProps" />
+
+### \<TableToolbar.Start>
+
+<TypeDocProps name="TableToolbarStartProps" />
+
+### \<TableToolbar.End>
+
+<TypeDocProps name="TableToolbarEndProps" />
