@@ -72,7 +72,7 @@ export class ComboboxVirtualContentDirective
       this.comboboxContext().collection.getItemValue(
         this.comboboxContext().collection.items.at(index),
       ) || "",
-    overscan: 5,
+    overscan: 20,
     scrollElement: this.positionerRef() || undefined,
     // Compensates for the positioner's 1px top and bottom borders.
     scrollPaddingEnd: 2,
