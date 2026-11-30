@@ -83,6 +83,7 @@
   }
 
   &[data-state="open"],
+  &[data-focus],
   &:focus,
   &:focus-visible {
     border-color: var(--color-utility-focus-border);
