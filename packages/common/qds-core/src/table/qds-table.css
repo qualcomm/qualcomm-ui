@@ -222,11 +222,20 @@
   cursor: col-resize;
 }
 
+.qui-table__root[data-size="sm"] {
+  .qui-table__pagination {
+    padding: var(--spacing-175) var(--cell-padding-x);
+  }
+  .qui-table__toolbar-root {
+    padding: var(--spacing-175) var(--cell-padding-x);
+  }
+}
+
 .qui-table__pagination {
   background: var(--color-background-neutral-02);
   display: flex;
   justify-content: space-between;
-  padding: var(--spacing-400) var(--cell-padding-x);
+  padding: var(--spacing-200) var(--cell-padding-x);
   width: 100%;
 }
 
@@ -311,7 +320,7 @@
   gap: var(--spacing-200);
   justify-content: space-between;
   min-height: var(--action-bar-height);
-  padding: var(--spacing-400) var(--cell-padding-x);
+  padding: var(--spacing-200) var(--cell-padding-x);
 }
 
 .qui-table__toolbar-start,
