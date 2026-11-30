@@ -17,6 +17,7 @@ import {
 import {
   QdsInputContextProvider,
   type QdsReactInputApi,
+  useInputPropsContext,
 } from "@qualcomm-ui/react/input"
 import type {Explicit} from "@qualcomm-ui/utils/guard"
 import {mergeProps} from "@qualcomm-ui/utils/merge-props"
@@ -39,9 +40,11 @@ export function SelectRoot({
   children,
   icon,
   selectionIndicator,
-  size,
+  size: sizeProp,
   ...props
 }: SelectRootProps): ReactElement {
+  const inputDefaults = useInputPropsContext()
+  const size = sizeProp ?? inputDefaults?.size
   const qdsSelectApi = useMemo(
     () =>
       createQdsSelectApi(

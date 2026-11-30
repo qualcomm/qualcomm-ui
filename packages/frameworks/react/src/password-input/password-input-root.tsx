@@ -21,6 +21,7 @@ import {
   QdsInputContextProvider,
   type QdsReactInputApi,
   type QdsReactInputApiProps,
+  useInputPropsContext,
 } from "@qualcomm-ui/react/input"
 import {mergeProps} from "@qualcomm-ui/utils/merge-props"
 
@@ -37,10 +38,12 @@ export interface PasswordInputRootProps
 
 export function PasswordInputRoot({
   children,
-  size,
+  size: sizeProp,
   startIcon,
   ...props
 }: PasswordInputRootProps): ReactElement {
+  const inputDefaults = useInputPropsContext()
+  const size = sizeProp ?? inputDefaults?.size
   const [textInputProps, localProps] = splitPasswordInputProps(props)
   const context = CorePasswordInput.usePasswordInput(textInputProps)
 
