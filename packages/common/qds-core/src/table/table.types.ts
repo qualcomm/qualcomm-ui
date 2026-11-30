@@ -382,6 +382,11 @@ export interface QdsTableRootApi {
   getFilterBarExpandTriggerBindings(
     props: QdsTableFilterBarExpandTriggerProps,
   ): QdsTableFilterBarExpandTriggerBindings
+  /**
+   * Props for the `Button` of the filter bar expand trigger. Its size doesn't
+   * change with the table size.
+   */
+  getFilterBarExpandTriggerProps(): QdsButtonApiProps
   getFilterBarFilterListBindings(
     props: QdsTableFilterBarFilterListProps,
   ): QdsTableFilterBarFilterListBindings

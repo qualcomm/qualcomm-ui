@@ -245,7 +245,7 @@ export function createQdsTableRootApi(
     getFilterBarButtonProps(): QdsButtonApiProps {
       return {
         density: "compact",
-        size: size === "lg" ? "md" : "sm",
+        size: "md",
         variant: "ghost",
       }
     },
@@ -262,6 +262,11 @@ export function createQdsTableRootApi(
         "data-expanded": booleanDataAttr(expandTriggerProps.expanded),
       })
     },
+    getFilterBarExpandTriggerProps(): QdsButtonApiProps {
+      return {
+        size: "md",
+      }
+    },
     getFilterBarFilterListBindings(
       filterListProps: QdsTableFilterBarFilterListProps,
     ): QdsTableFilterBarFilterListBindings {
@@ -274,7 +279,7 @@ export function createQdsTableRootApi(
       return {
         emphasis: "neutral-outline",
         shape: "rounded",
-        size: size === "lg" ? "md" : "sm",
+        size: "md",
         variant: "dismissable",
       }
     },
