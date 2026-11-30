@@ -5,11 +5,20 @@ import type {MigrationGroup} from "../types.js"
 
 import {reactEmphasisProps} from "./emphasis-props/emphasis-props.js"
 import {reactInlineIconButton} from "./inline-icon-button/inline-icon-button.js"
+import {reactTablePagination} from "./table-pagination/table-pagination.js"
+import {reactTableTitleBar} from "./table-title-bar/table-title-bar.js"
+import {reactTableToolbar} from "./table-toolbar/table-toolbar.js"
 
 export const react: MigrationGroup<"@qualcomm-ui/react"> = {
-  codemods: [reactEmphasisProps, reactInlineIconButton],
+  codemods: [
+    reactEmphasisProps,
+    reactInlineIconButton,
+    reactTableToolbar,
+    reactTablePagination,
+    reactTableTitleBar,
+  ],
   description:
-    "Upgrades @qualcomm-ui/react from v1 to v2. Replaces the deprecated emphasis props and values, and InlineIconButton.",
+    "Upgrades @qualcomm-ui/react from v1 to v2. Replaces the deprecated emphasis props and values, InlineIconButton, Table.ActionBar, Table.Pagination, and Table.TitleBar.",
   name: "react",
   packages: ["@qualcomm-ui/react"],
 }
