@@ -37,7 +37,14 @@ export const tableClasses = {
   rowSelectionIndicator: "qui-table__row-selection-indicator",
   scrollContainer: "qui-table__scroll-container",
   table: "qui-table__table",
+  /**
+   * @deprecated in next-release, replaced by `titleBarRoot`. Will be removed in
+   * the next major version.
+   */
   titleBar: "qui-table__title-bar",
+  titleBarDescription: "qui-table__title-bar-description",
+  titleBarHeading: "qui-table__title-bar-heading",
+  titleBarRoot: "qui-table__title-bar-root",
   toolbarEnd: "qui-table__toolbar-end",
   toolbarRoot: "qui-table__toolbar-root",
   toolbarStart: "qui-table__toolbar-start",

@@ -51,6 +51,9 @@ import type {
   QdsTableScrollContainerBindings,
   QdsTableTableBindings,
   QdsTableTitleBarBindings,
+  QdsTableTitleBarDescriptionBindings,
+  QdsTableTitleBarHeadingBindings,
+  QdsTableTitleBarRootBindings,
   QdsTableToolbarRootBindings,
   QdsTableToolbarEndBindings,
   QdsTableToolbarStartBindings,
@@ -316,6 +319,18 @@ export function createQdsTableRootApi(
         "data-show-column-divider": booleanDataAttr(props.showColumnDivider),
         "data-size": size,
       })
+    },
+    getTitleBarBindings(): QdsTableTitleBarRootBindings {
+      return normalize.element({
+        className: tableClasses.titleBarRoot,
+        "data-size": size,
+      })
+    },
+    getTitleBarDescriptionBindings(): QdsTableTitleBarDescriptionBindings {
+      return normalize.element({className: tableClasses.titleBarDescription})
+    },
+    getTitleBarHeadingBindings(): QdsTableTitleBarHeadingBindings {
+      return normalize.element({className: tableClasses.titleBarHeading})
     },
     getToolbarBindings(): QdsTableToolbarRootBindings {
       return normalize.element({

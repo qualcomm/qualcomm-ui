@@ -186,6 +186,11 @@ export interface QdsTableActionBarBindings {
   className: TableClasses["actionBar"]
 }
 
+/**
+ * @deprecated in next-release, replaced by
+ * {@link QdsTableTitleBarRootBindings}. Will be removed in the next major
+ * version.
+ */
 export interface QdsTableTitleBarBindings {
   className: TableClasses["titleBar"]
 }
@@ -309,7 +314,25 @@ export interface QdsTableApi {
   ): QdsTableRowExpandButtonBindings
   getScrollContainerBindings(): QdsTableScrollContainerBindings
   getTableBindings(): QdsTableTableBindings
+  /**
+   * @deprecated in next-release, replaced by
+   * {@link QdsTableRootApi.getTitleBarBindings}. Will be removed in the next
+   * major version.
+   */
   getTitleBarBindings(): QdsTableTitleBarBindings
+}
+
+export interface QdsTableTitleBarRootBindings {
+  className: TableClasses["titleBarRoot"]
+  "data-size": QdsTableSize
+}
+
+export interface QdsTableTitleBarHeadingBindings {
+  className: TableClasses["titleBarHeading"]
+}
+
+export interface QdsTableTitleBarDescriptionBindings {
+  className: TableClasses["titleBarDescription"]
 }
 
 export interface QdsTableToolbarRootBindings {
@@ -407,6 +430,9 @@ export interface QdsTableRootApi {
   getPlaceholderDescriptionBindings(): QdsTablePlaceholderDescriptionBindings
   getPlaceholderHeadingBindings(): QdsTablePlaceholderHeadingBindings
   getRootBindings(): QdsTableRootBindings
+  getTitleBarBindings(): QdsTableTitleBarRootBindings
+  getTitleBarDescriptionBindings(): QdsTableTitleBarDescriptionBindings
+  getTitleBarHeadingBindings(): QdsTableTitleBarHeadingBindings
   getToolbarBindings(): QdsTableToolbarRootBindings
   getToolbarButtonProps(): QdsButtonApiProps
   getToolbarEndBindings(): QdsTableToolbarEndBindings

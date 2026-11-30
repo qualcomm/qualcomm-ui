@@ -353,6 +353,10 @@ type TableComponent = {
    *   </Table.ScrollContainer>
    * </Table.Root>
    * ```
+   *
+   * @deprecated in next-release, replaced by `TableTitleBar` from
+   * `@qualcomm-ui/react/table-title-bar`. Will be removed in the next major
+   * version.
    */
   TitleBar: typeof TableTitleBar
 }
