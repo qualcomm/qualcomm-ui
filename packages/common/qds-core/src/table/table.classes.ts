@@ -3,7 +3,7 @@
 
 export const tableClasses = {
   /**
-   * @deprecated in next-release, replaced by `toolbarRoot`. Will be removed in
+   * @deprecated in 2.2.0, replaced by `toolbarRoot`. Will be removed in
    * the next major version.
    */
   actionBar: "qui-table__action-bar",

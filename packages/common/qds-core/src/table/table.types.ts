@@ -295,7 +295,7 @@ export interface QdsTableApi {
     props: QdsTableHeaderCellProps,
   ): QdsTableHeaderCellBindings
   getPaginationBindings(): QdsTablePaginationBindings
-  /** @deprecated since next-release. No longer used, migrate to {@link QdsTableRootApi} */
+  /** @deprecated since 2.2.0. No longer used, migrate to {@link QdsTableRootApi} */
   getRootBindings(props: QdsTableApiProps): QdsTableRootBindings
   getRowBindings(props: QdsTableRowProps): QdsTableRowBindings
   getRowDragPreviewBindings(): QdsTableRowDragPreviewBindings
