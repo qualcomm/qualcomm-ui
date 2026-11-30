@@ -196,8 +196,9 @@
     max-height: unset;
     min-height: 42px;
     min-width: var(--reference-width);
-    overflow: hidden;
     overscroll-behavior: unset;
+    padding-top: 0;
+    vertical-align: top;
   }
 
   &[data-focus-visible]:not([data-disabled]) {

@@ -19,6 +19,7 @@ import {
   ANGULAR_VIRTUALIZER_INSTANCE_TOKEN,
   type AngularVirtualizerOptions,
   injectVirtualizer,
+  observeElementOffset,
   type ScrollToOptions,
 } from "@qualcomm-ui/angular-core/virtual"
 import type {ComboboxScrollToIndexDetails} from "@qualcomm-ui/core/combobox"
@@ -30,6 +31,7 @@ import {useQdsComboboxContext} from "./qds-combobox-context.service"
   host: {
     "[style.--scrollbar-width]": "scrollbarWidth()",
     "[style.height.px]": "virtualizer.getTotalSize()",
+    "[style.overflow]": "'clip'",
   },
   providers: [
     {
@@ -62,6 +64,14 @@ export class ComboboxVirtualContentDirective
 
   protected readonly elementRef = inject<ElementRef<HTMLDivElement>>(ElementRef)
 
+  /**
+   * Notified with every scroll offset the virtualizer observes, including the ones
+   * that don't change the visible range and therefore don't trigger a render.
+   *
+   * @internal
+   */
+  readonly scrollOffsetListeners = new Set<(offset: number) => void>()
+
   protected readonly positionerRef = () =>
     this.elementRef.nativeElement?.parentElement
 
@@ -77,6 +87,16 @@ export class ComboboxVirtualContentDirective
     // Compensates for the positioner's 1px top and bottom borders.
     scrollPaddingEnd: 2,
     ...this.virtualOptions(),
+    observeElementOffset: (instance, callback) =>
+      (this.virtualOptions()?.observeElementOffset ?? observeElementOffset)(
+        instance,
+        (offset, isScrolling) => {
+          for (const listener of this.scrollOffsetListeners) {
+            listener(offset)
+          }
+          callback(offset, isScrolling)
+        },
+      ),
   }))
 
   protected readonly isMounted = useIsMounted()

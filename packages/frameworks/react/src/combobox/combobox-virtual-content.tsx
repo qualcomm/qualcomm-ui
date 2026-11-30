@@ -10,6 +10,7 @@ import {
 } from "react"
 
 import {
+  observeElementOffset,
   type ScrollToOptions,
   useVirtualizer,
   type VirtualizerOptions,
@@ -130,6 +131,7 @@ export function ComboboxVirtualContent<
     useComboboxContext()
   const qdsContext = useQdsComboboxContext()
   const localRef = useRef<HTMLDivElement>(null!)
+  const layerRef = useRef<HTMLDivElement>(null)
   const mergedRef = useMergedRef(ref, localRef)
 
   useEffect(() => {
@@ -164,6 +166,20 @@ export function ComboboxVirtualContent<
     // Compensates for the positioner's 1px top and bottom borders.
     scrollPaddingEnd: 2,
     ...virtualOptions,
+    /**
+     * The virtualizer only re-renders when the visible range changes, so the
+     * layer offset is written on every scroll event instead of on render.
+     */
+    observeElementOffset: (instance, callback) =>
+      (virtualOptions?.observeElementOffset ?? observeElementOffset)(
+        instance,
+        (offset, isScrolling) => {
+          if (layerRef.current) {
+            layerRef.current.style.transform = `translateY(${-offset}px)`
+          }
+          callback(offset, isScrolling)
+        },
+      ),
   })
 
   const mergedProps = mergeProps(
@@ -171,6 +187,7 @@ export function ComboboxVirtualContent<
     {
       style: {
         height: `${useNoMemo(() => virtualizer.getTotalSize())}px`,
+        overflow: "clip",
       } satisfies CSSProperties,
     },
     props,
@@ -207,27 +224,37 @@ export function ComboboxVirtualContent<
   return (
     <ComboboxContent {...mergedProps} ref={mergedRef} data-virtual>
       {children}
-      {virtualItems.map((virtualItem) => {
-        const item = collection.items.at(virtualItem.index)
-        const value = collection.getItemValue(item)
+      <div
+        ref={layerRef}
+        style={{
+          height: 0,
+          position: "sticky",
+          top: 0,
+          transform: `translateY(${-(virtualizer.scrollOffset ?? 0)}px)`,
+        }}
+      >
+        {virtualItems.map((virtualItem) => {
+          const item = collection.items.at(virtualItem.index)
+          const value = collection.getItemValue(item)
 
-        return renderItem ? (
-          <RenderedVirtualItem
-            key={value}
-            item={item}
-            renderItem={renderItem}
-            start={virtualItem.start}
-          />
-        ) : (
-          <VirtualItem
-            key={value}
-            item={item}
-            label={collection.stringifyItem(item)}
-            query={highlightMatchingText ? inputValue : undefined}
-            start={virtualItem.start}
-          />
-        )
-      })}
+          return renderItem ? (
+            <RenderedVirtualItem
+              key={value}
+              item={item}
+              renderItem={renderItem}
+              start={virtualItem.start}
+            />
+          ) : (
+            <VirtualItem
+              key={value}
+              item={item}
+              label={collection.stringifyItem(item)}
+              query={highlightMatchingText ? inputValue : undefined}
+              start={virtualItem.start}
+            />
+          )
+        })}
+      </div>
     </ComboboxContent>
   )
 }

@@ -455,6 +455,28 @@ const tests: MultiComponentTestCase[] = [
           .element(page.getByRole("option", {exact: true, name: "Item 1"}))
           .not.toBeInTheDocument()
       })
+      test("after scrolling, the row at that position is at the top of the list", async () => {
+        await render(getComponent())
+
+        const positioner = document.querySelector<HTMLElement>(
+          `[data-combobox-part="positioner"]`,
+        )!
+        await expect
+          .element(page.getByRole("option", {exact: true, name: "Item 1"}))
+          .toBeVisible()
+        positioner.scrollTop = 150 * 40
+
+        const row = page.getByRole("option", {exact: true, name: "Item 151"})
+        await expect
+          .poll(() => {
+            const rowTop = row.element().getBoundingClientRect().top
+            const viewportTop =
+              positioner.getBoundingClientRect().top + positioner.clientTop
+            return Math.abs(rowTop - viewportTop) <= 1
+          })
+          .toBe(true)
+        await expect.element(row).toBeVisible()
+      })
     },
   },
 ]
@@ -479,23 +501,59 @@ function FilteredCombobox() {
   )
 }
 
+function SlowResetCombobox() {
+  return (
+    <Combobox
+      collection={longCollection}
+      contentProps={{virtualOptions: {isScrollingResetDelay: 10_000}}}
+      defaultOpen
+      label="Label"
+      virtual
+    />
+  )
+}
+
 describe("Combobox - Virtual Content", () => {
   runTests(tests)
+
+  test("keeps rows aligned with small scroll steps inside one row", async () => {
+    await render(<SlowResetCombobox />)
+
+    const first = page.getByRole("option", {exact: true, name: "Item 1"})
+    await expect.element(first).toBeVisible()
+    const positioner = first
+      .element()
+      .closest<HTMLElement>(`[data-combobox-part="positioner"]`)!
+    const offsetFromViewport = () =>
+      first.element().getBoundingClientRect().top -
+      positioner.getBoundingClientRect().top -
+      positioner.clientTop
+
+    positioner.scrollTop = 10
+    await expect.poll(offsetFromViewport).toBeCloseTo(-10, 0)
+    positioner.scrollTop = 25
+    await expect.poll(offsetFromViewport).toBeCloseTo(-25, 0)
+  })
 
   test("moves a row to its new position when filtering reorders the list", async () => {
     await render(<FilteredCombobox />)
 
     const gamma = page.getByRole("option", {name: "Gamma"})
+    const offsetInList = () => {
+      const listTop = page
+        .getByRole("listbox")
+        .element()
+        .getBoundingClientRect().top
+      return gamma.element().getBoundingClientRect().top - listTop
+    }
     await expect.element(gamma).toBeVisible()
-    const topBefore = gamma.element().getBoundingClientRect().top
+    const offsetBefore = offsetInList()
 
     await userEvent.type(page.getByRole("combobox", {name: "Label"}), "ga")
 
     await expect
       .element(page.getByRole("option", {name: "Alpha"}))
       .not.toBeInTheDocument()
-    await expect
-      .poll(() => gamma.element().getBoundingClientRect().top)
-      .toBeLessThan(topBefore)
+    await expect.poll(offsetInList).toBeLessThan(offsetBefore)
   })
 })
