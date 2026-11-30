@@ -29,13 +29,12 @@ import {
   useFilterSet,
 } from "@qualcomm-ui/react/filters"
 import {Pagination} from "@qualcomm-ui/react/pagination"
-import {
-  flexRender,
-  Table,
-  useReactTable,
-  useTablePagination,
-} from "@qualcomm-ui/react/table"
+import {flexRender, Table, useReactTable} from "@qualcomm-ui/react/table"
 import {TableFilterBar} from "@qualcomm-ui/react/table-filters"
+import {
+  TablePagination,
+  useTablePagination,
+} from "@qualcomm-ui/react/table-pagination"
 
 import {type Device, useDeviceData} from "./use-data"
 
@@ -155,7 +154,7 @@ export function FiltersPanelDemo() {
               </Table.Body>
             </Table.Table>
           </Table.ScrollContainer>
-          <Table.Pagination {...paginationProps}>
+          <TablePagination {...paginationProps}>
             <Pagination.PageMetadata>
               {({count, pageEnd, pageStart}) => (
                 <>
@@ -164,7 +163,7 @@ export function FiltersPanelDemo() {
               )}
             </Pagination.PageMetadata>
             <Pagination.PageButtons />
-          </Table.Pagination>
+          </TablePagination>
         </Table.Root>
       </div>
     </FilterSetProvider>

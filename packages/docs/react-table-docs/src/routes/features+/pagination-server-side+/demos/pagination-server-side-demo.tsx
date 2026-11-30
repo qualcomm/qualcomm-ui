@@ -10,12 +10,12 @@ import {
 import {CodeHighlight} from "@qualcomm-ui/react-mdx/code-highlight"
 import {Pagination} from "@qualcomm-ui/react/pagination"
 import {ProgressRing} from "@qualcomm-ui/react/progress-ring"
+import {flexRender, Table, useReactTable} from "@qualcomm-ui/react/table"
 import {
-  flexRender,
-  Table,
-  useReactTable,
+  TablePagination,
   useTablePagination,
-} from "@qualcomm-ui/react/table"
+} from "@qualcomm-ui/react/table-pagination"
+import {TableToolbar} from "@qualcomm-ui/react/table-toolbar"
 
 import {fetchData, type User} from "./use-data"
 
@@ -90,13 +90,15 @@ export function PaginationServerSideDemo() {
   return (
     <div className="flex w-full flex-col gap-4 p-2">
       <Table.Root>
-        <Table.ActionBar>
-          <div className="text-neutral-primary font-body-sm flex items-center gap-1">
-            <span>Query:</span>
-            <span>{fetchStatus}</span>{" "}
-            {isFetching ? <ProgressRing className="ml-1" size="xs" /> : null}
-          </div>
-        </Table.ActionBar>
+        <TableToolbar.Root>
+          <TableToolbar.Start>
+            <div className="text-neutral-primary font-body-sm flex items-center gap-1">
+              <span>Query:</span>
+              <span>{fetchStatus}</span>{" "}
+              {isFetching ? <ProgressRing className="ml-1" size="xs" /> : null}
+            </div>
+          </TableToolbar.Start>
+        </TableToolbar.Root>
         <Table.ScrollContainer>
           <Table.Table>
             <Table.Header>
@@ -143,7 +145,7 @@ export function PaginationServerSideDemo() {
             </Table.Body>
           </Table.Table>
         </Table.ScrollContainer>
-        <Table.Pagination {...paginationProps}>
+        <TablePagination {...paginationProps}>
           <Pagination.PageMetadata>
             {({count, pageEnd, pageStart}) => (
               <>
@@ -156,7 +158,7 @@ export function PaginationServerSideDemo() {
             )}
           </Pagination.PageMetadata>
           <Pagination.PageButtons />
-        </Table.Pagination>
+        </TablePagination>
       </Table.Root>
 
       <CodeHighlight

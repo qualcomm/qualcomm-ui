@@ -31,16 +31,15 @@ import {
 import {Pagination} from "@qualcomm-ui/react/pagination"
 import {Popover} from "@qualcomm-ui/react/popover"
 import {ProgressRing} from "@qualcomm-ui/react/progress-ring"
-import {
-  flexRender,
-  Table,
-  useReactTable,
-  useTablePagination,
-} from "@qualcomm-ui/react/table"
+import {flexRender, Table, useReactTable} from "@qualcomm-ui/react/table"
 import {
   TableColumnFilterAction,
   TableFilterBar,
 } from "@qualcomm-ui/react/table-filters"
+import {
+  TablePagination,
+  useTablePagination,
+} from "@qualcomm-ui/react/table-pagination"
 import {ListCollection} from "@qualcomm-ui/utils/collection"
 
 import {
@@ -249,7 +248,7 @@ export function FiltersServerSideDemo() {
               </Table.Body>
             </Table.Table>
           </Table.ScrollContainer>
-          <Table.Pagination {...paginationProps}>
+          <TablePagination {...paginationProps}>
             <Pagination.PageMetadata>
               {({count, pageEnd, pageStart}) =>
                 isFetching ? (
@@ -262,7 +261,7 @@ export function FiltersServerSideDemo() {
               }
             </Pagination.PageMetadata>
             <Pagination.PageButtons />
-          </Table.Pagination>
+          </TablePagination>
         </Table.Root>
       </FilterSetProvider>
     </div>

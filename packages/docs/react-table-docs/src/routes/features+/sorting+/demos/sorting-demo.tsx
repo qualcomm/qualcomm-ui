@@ -12,6 +12,7 @@ import {CodeHighlight} from "@qualcomm-ui/react-mdx/code-highlight"
 import {Button} from "@qualcomm-ui/react/button"
 import {ProgressRing} from "@qualcomm-ui/react/progress-ring"
 import {flexRender, Table, useReactTable} from "@qualcomm-ui/react/table"
+import {TableToolbar} from "@qualcomm-ui/react/table-toolbar"
 
 import {type User, useUserData} from "./use-data"
 
@@ -77,12 +78,14 @@ export function SortingDemo() {
   return (
     <div className="flex w-full flex-col gap-4 p-2">
       <Table.Root>
-        <Table.ActionBar>
-          <Button onClick={() => void refreshData()} variant="outline">
-            Refresh Data
-          </Button>
-          {isFetching ? <ProgressRing size="xs" /> : null}
-        </Table.ActionBar>
+        <TableToolbar.Root>
+          <TableToolbar.End>
+            {isFetching ? <ProgressRing size="xs" /> : null}
+            <Button onClick={() => void refreshData()} variant="outline">
+              Refresh Data
+            </Button>
+          </TableToolbar.End>
+        </TableToolbar.Root>
         <Table.ScrollContainer>
           <Table.Table>
             <Table.Header>

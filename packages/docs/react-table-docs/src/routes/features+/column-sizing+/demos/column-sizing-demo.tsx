@@ -10,6 +10,7 @@ import {CodeHighlight} from "@qualcomm-ui/react-mdx/code-highlight"
 import {Button} from "@qualcomm-ui/react/button"
 import {Radio, RadioGroup} from "@qualcomm-ui/react/radio"
 import {flexRender, Table, useReactTable} from "@qualcomm-ui/react/table"
+import {TableToolbar} from "@qualcomm-ui/react/table-toolbar"
 
 import {type User, useUserData} from "./use-data"
 
@@ -73,35 +74,40 @@ export function ColumnSizingDemo() {
   return (
     <div className="flex w-full flex-col gap-4 p-2">
       <Table.Root showColumnDivider>
-        <Table.ActionBar className="gap-8">
-          <Button onClick={() => void refetch()} variant="outline">
-            Regenerate
-          </Button>
+        <TableToolbar.Root>
+          <TableToolbar.Start className="gap-8">
+            <RadioGroup
+              label="Resize"
+              onValueChange={(value) =>
+                setColumnResizeMode(value as ColumnResizeMode)
+              }
+              orientation="horizontal"
+              size="sm"
+              value={columnResizeMode}
+            >
+              <Radio label="onChange" value="onChange" />
+              <Radio label="onEnd" value="onEnd" />
+            </RadioGroup>
 
-          <RadioGroup
-            label="Resize"
-            onValueChange={(value) =>
-              setColumnResizeMode(value as ColumnResizeMode)
-            }
-            orientation="horizontal"
-            value={columnResizeMode}
-          >
-            <Radio label="onChange" value="onChange" />
-            <Radio label="onEnd" value="onEnd" />
-          </RadioGroup>
-
-          <RadioGroup
-            label="Direction"
-            onValueChange={(value) =>
-              setColumnResizeDirection(value as ColumnResizeDirection)
-            }
-            orientation="horizontal"
-            value={columnResizeDirection}
-          >
-            <Radio label="ltr" value="ltr" />
-            <Radio label="rtl" value="rtl" />
-          </RadioGroup>
-        </Table.ActionBar>
+            <RadioGroup
+              label="Direction"
+              onValueChange={(value) =>
+                setColumnResizeDirection(value as ColumnResizeDirection)
+              }
+              orientation="horizontal"
+              size="sm"
+              value={columnResizeDirection}
+            >
+              <Radio label="ltr" value="ltr" />
+              <Radio label="rtl" value="rtl" />
+            </RadioGroup>
+          </TableToolbar.Start>
+          <TableToolbar.End>
+            <Button onClick={() => void refetch()} variant="outline">
+              Regenerate
+            </Button>
+          </TableToolbar.End>
+        </TableToolbar.Root>
 
         <Table.ScrollContainer>
           <Table.Table
