@@ -73,9 +73,8 @@ export class ComboboxVirtualContentDirective
         this.comboboxContext().collection.items.at(index),
       ) || "",
     overscan: 5,
-    // account for 2px border
-    paddingEnd: 2,
     scrollElement: this.positionerRef() || undefined,
+    // Compensates for the positioner's 1px top and bottom borders.
     scrollPaddingEnd: 2,
     ...this.virtualOptions(),
   }))

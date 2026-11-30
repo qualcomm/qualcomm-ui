@@ -101,8 +101,7 @@ export function ComboboxVirtualContent<
       localRef.current.closest(`[data-combobox-part="positioner"]`) ||
       localRef.current,
     overscan: 5,
-    // account for 2px border
-    paddingEnd: 2,
+    // Compensates for the positioner's 1px top and bottom borders.
     scrollPaddingEnd: 2,
     ...virtualOptions,
   })
