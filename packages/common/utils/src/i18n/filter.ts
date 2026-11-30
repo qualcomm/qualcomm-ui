@@ -52,10 +52,11 @@ const collatorCache = i18nCache(Intl.Collator)
 export function createFilter(options?: FilterOptions): FilterReturn {
   const {fuzzyThreshold = 2, locale, ...rest} = options || {}
   const collator = collatorCache(locale || "en-US", {usage: "search", ...rest})
+  const {ignorePunctuation} = collator.resolvedOptions()
 
   function normalize(string: string) {
     string = string.normalize("NFC")
-    if (collator.resolvedOptions().ignorePunctuation) {
+    if (ignorePunctuation) {
       string = string.replace(/\p{P}/gu, "")
     }
     return string
