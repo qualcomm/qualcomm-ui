@@ -3,7 +3,7 @@
 
 import {
   type CSSProperties,
-  Fragment,
+  memo,
   type ReactElement,
   useEffect,
   useRef,
@@ -40,7 +40,9 @@ export interface ComboboxVirtualContentProps<
 
   /**
    * Customize the rendering of the combobox list items. You must forward the
-   * `style` prop to the item, otherwise it won't render properly.
+   * `style` prop to the item, otherwise it won't render properly. Rows only
+   * re-render when their item, position, or this function changes, so keep it
+   * stable (for example with `useCallback`) for smooth scrolling.
    */
   renderItem?: ComboboxItemRenderProp<T>
 
@@ -49,8 +51,66 @@ export interface ComboboxVirtualContentProps<
    * forwarded to the virtualizer.
    * @inheritDoc
    */
-  virtualOptions?: Partial<VirtualizerOptions<any, any>>
+  virtualOptions?: Partial<VirtualizerOptions<any, any>> & {
+    /**
+     * Requires `@tanstack/react-virtual` 3.13.15 or later.
+     */
+    useFlushSync?: boolean
+  }
 }
+
+interface VirtualItemProps {
+  item: CollectionItem
+  label: string | null | undefined
+  query: string | undefined
+  start: number
+}
+
+const VirtualItem = memo(function VirtualItem({
+  item,
+  label,
+  query,
+  start,
+}: VirtualItemProps): ReactElement {
+  return (
+    <ComboboxItem
+      data-virtual
+      item={item}
+      style={{"--virtual-item-start": `${start}px`} as CSSProperties}
+    >
+      <ComboboxItemText>
+        {query === undefined ? (
+          label
+        ) : (
+          <HighlightText ignoreCase query={query} text={label ?? ""} />
+        )}
+      </ComboboxItemText>
+      <ComboboxItemIndicator />
+    </ComboboxItem>
+  )
+})
+
+interface RenderedVirtualItemProps {
+  item: CollectionItem
+  renderItem: ComboboxItemRenderProp<any>
+  start: number
+}
+
+const RenderedVirtualItem = memo(function RenderedVirtualItem({
+  item,
+  renderItem,
+  start,
+}: RenderedVirtualItemProps): ReactElement {
+  return (
+    <>
+      {renderItem({
+        "data-virtual": "",
+        item,
+        style: {"--virtual-item-start": `${start}px`} as CSSProperties,
+      })}
+    </>
+  )
+})
 
 /**
  * Virtual scrolling container for efficiently rendering large lists of combobox
@@ -100,7 +160,7 @@ export function ComboboxVirtualContent<
     getScrollElement: () =>
       localRef.current.closest(`[data-combobox-part="positioner"]`) ||
       localRef.current,
-    overscan: 5,
+    overscan: 20,
     // Compensates for the positioner's 1px top and bottom borders.
     scrollPaddingEnd: 2,
     ...virtualOptions,
@@ -144,62 +204,28 @@ export function ComboboxVirtualContent<
 
   const virtualItems = useNoMemo(() => virtualizer.getVirtualItems())
 
-  if (renderItem) {
-    return (
-      <ComboboxContent {...mergedProps} ref={mergedRef} data-virtual>
-        {children}
-        {virtualItems.map((virtualItem) => {
-          const item = collection.items.at(virtualItem.index)
-          const value = collection.getItemValue(item)
-
-          return (
-            <Fragment key={value}>
-              {renderItem({
-                "data-virtual": "",
-                item,
-                style: {
-                  "--virtual-item-start": `${virtualItem.start}px`,
-                } as CSSProperties,
-              })}
-            </Fragment>
-          )
-        })}
-      </ComboboxContent>
-    )
-  }
-
   return (
     <ComboboxContent {...mergedProps} ref={mergedRef} data-virtual>
       {children}
       {virtualItems.map((virtualItem) => {
         const item = collection.items.at(virtualItem.index)
-        const label = collection.stringifyItem(item)
         const value = collection.getItemValue(item)
 
-        return (
-          <ComboboxItem
+        return renderItem ? (
+          <RenderedVirtualItem
             key={value}
-            data-virtual
             item={item}
-            style={
-              {
-                "--virtual-item-start": `${virtualItem.start}px`,
-              } as CSSProperties
-            }
-          >
-            <ComboboxItemText>
-              {highlightMatchingText ? (
-                <HighlightText
-                  ignoreCase
-                  query={inputValue}
-                  text={label ?? ""}
-                />
-              ) : (
-                label
-              )}
-            </ComboboxItemText>
-            <ComboboxItemIndicator />
-          </ComboboxItem>
+            renderItem={renderItem}
+            start={virtualItem.start}
+          />
+        ) : (
+          <VirtualItem
+            key={value}
+            item={item}
+            label={collection.stringifyItem(item)}
+            query={highlightMatchingText ? inputValue : undefined}
+            start={virtualItem.start}
+          />
         )
       })}
     </ComboboxContent>

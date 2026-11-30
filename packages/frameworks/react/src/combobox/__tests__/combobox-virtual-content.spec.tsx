@@ -1,8 +1,11 @@
+import {useState} from "react"
+
 import {describe, expect, test} from "vitest"
 import {render} from "vitest-browser-react"
-import {page} from "vitest/browser"
+import {page, userEvent} from "vitest/browser"
 
 import {comboboxCollection} from "@qualcomm-ui/core/combobox"
+import {useAsyncListCollection} from "@qualcomm-ui/react-core/collection"
 import {Portal} from "@qualcomm-ui/react-core/portal"
 import {Combobox} from "@qualcomm-ui/react/combobox"
 
@@ -31,6 +34,18 @@ const peopleCollection = comboboxCollection<Person>({
   ],
   itemValue: (item) => item.id,
 })
+
+const longCollection = comboboxCollection({
+  items: Array.from({length: 200}, (_, i) => `Item ${i + 1}`),
+})
+
+const queryCollection = comboboxCollection({
+  items: ["Alpha", "Abacus", "Beta"],
+})
+
+function openList() {
+  return page.getByRole("button", {name: /toggle suggestions/i}).click()
+}
 
 function renderCompositeVirtualCombobox() {
   return (
@@ -63,6 +78,12 @@ function renderCustomItem({item, ...itemProps}: any) {
       <Combobox.ItemIndicator />
     </Combobox.Item>
   )
+}
+
+function markedText(option: {element(): Element}): string {
+  return Array.from(option.element().querySelectorAll("mark"))
+    .map((mark) => mark.textContent)
+    .join("")
 }
 
 const tests: MultiComponentTestCase[] = [
@@ -221,8 +242,260 @@ const tests: MultiComponentTestCase[] = [
       })
     },
   },
+  {
+    composite() {
+      return (
+        <Combobox.Root collection={stringCollection}>
+          <Combobox.Label>Label</Combobox.Label>
+          <Combobox.Control>
+            <Combobox.Input />
+            <Combobox.Trigger />
+          </Combobox.Control>
+          <Portal>
+            <Combobox.Positioner>
+              <Combobox.VirtualContent />
+            </Combobox.Positioner>
+          </Portal>
+        </Combobox.Root>
+      )
+    },
+    simple() {
+      return <Combobox collection={stringCollection} label="Label" virtual />
+    },
+    testCase: (getComponent) => {
+      test("moves the highlight between rows with the arrow keys", async () => {
+        await render(getComponent())
+        await openList()
+
+        await userEvent.keyboard("{ArrowDown}")
+        await userEvent.keyboard("{ArrowDown}")
+
+        await expect
+          .element(page.getByRole("option", {name: "Option 2"}))
+          .toHaveAttribute("data-highlighted")
+        await expect
+          .element(page.getByRole("option", {name: "Option 1"}))
+          .not.toHaveAttribute("data-highlighted")
+      })
+
+      test("updates the selected row after the selection changes", async () => {
+        await render(getComponent())
+
+        await openList()
+        await page.getByRole("option", {name: "Option 1"}).click()
+        await openList()
+        await expect
+          .element(page.getByRole("option", {name: "Option 1"}))
+          .toHaveAttribute("aria-selected", "true")
+
+        await page.getByRole("option", {name: "Option 2"}).click()
+        await openList()
+        await expect
+          .element(page.getByRole("option", {name: "Option 2"}))
+          .toHaveAttribute("aria-selected", "true")
+        await expect
+          .element(page.getByRole("option", {name: "Option 1"}))
+          .not.toHaveAttribute("aria-selected", "true")
+      })
+    },
+  },
+  {
+    composite() {
+      return (
+        <Combobox.Root collection={peopleCollection}>
+          <Combobox.Label>People</Combobox.Label>
+          <Combobox.Control>
+            <Combobox.Input />
+            <Combobox.Trigger />
+          </Combobox.Control>
+          <Portal>
+            <Combobox.Positioner>
+              <Combobox.VirtualContent renderItem={renderCustomItem} />
+            </Combobox.Positioner>
+          </Portal>
+        </Combobox.Root>
+      )
+    },
+    simple() {
+      return (
+        <Combobox
+          collection={peopleCollection}
+          label="People"
+          renderItem={renderCustomItem}
+          virtual
+        />
+      )
+    },
+    testCase: (getComponent) => {
+      test("moves the highlight between rows rendered with renderItem", async () => {
+        await render(getComponent())
+        await openList()
+
+        await userEvent.keyboard("{ArrowDown}")
+        await userEvent.keyboard("{ArrowDown}")
+
+        await expect
+          .element(page.getByRole("option", {name: /Grace Hopper/}))
+          .toHaveAttribute("data-highlighted")
+        await expect
+          .element(page.getByRole("option", {name: /Ada Lovelace/}))
+          .not.toHaveAttribute("data-highlighted")
+      })
+
+      test("updates the selected row rendered with renderItem after the selection changes", async () => {
+        await render(getComponent())
+
+        await openList()
+        await page.getByRole("option", {name: /Ada Lovelace/}).click()
+        await openList()
+        await expect
+          .element(page.getByRole("option", {name: /Ada Lovelace/}))
+          .toHaveAttribute("aria-selected", "true")
+
+        await page.getByRole("option", {name: /Grace Hopper/}).click()
+        await openList()
+        await expect
+          .element(page.getByRole("option", {name: /Grace Hopper/}))
+          .toHaveAttribute("aria-selected", "true")
+        await expect
+          .element(page.getByRole("option", {name: /Ada Lovelace/}))
+          .not.toHaveAttribute("aria-selected", "true")
+      })
+    },
+  },
+  {
+    composite() {
+      return (
+        <Combobox.Root collection={queryCollection} defaultOpen>
+          <Combobox.Label>Label</Combobox.Label>
+          <Combobox.Control>
+            <Combobox.Input />
+            <Combobox.Trigger />
+          </Combobox.Control>
+          <Portal>
+            <Combobox.Positioner>
+              <Combobox.VirtualContent highlightMatchingText />
+            </Combobox.Positioner>
+          </Portal>
+        </Combobox.Root>
+      )
+    },
+    simple() {
+      return (
+        <Combobox
+          collection={queryCollection}
+          defaultOpen
+          highlightMatchingText
+          label="Label"
+          virtual
+        />
+      )
+    },
+    testCase: (getComponent) => {
+      test("updates the highlighted match as the query changes", async () => {
+        await render(getComponent())
+
+        await userEvent.type(page.getByRole("combobox", {name: /label/i}), "a")
+        const alpha = page.getByRole("option", {name: "Alpha"})
+        await expect.poll(() => markedText(alpha)).toBe("A")
+
+        await userEvent.keyboard("b")
+        const abacus = page.getByRole("option", {name: "Abacus"})
+        await expect.poll(() => markedText(abacus)).toBe("Ab")
+      })
+    },
+  },
+  {
+    composite() {
+      return (
+        <Combobox.Root collection={longCollection} defaultOpen>
+          <Combobox.Label>Label</Combobox.Label>
+          <Combobox.Control>
+            <Combobox.Input />
+            <Combobox.Trigger />
+          </Combobox.Control>
+          <Portal>
+            <Combobox.Positioner>
+              <Combobox.VirtualContent />
+            </Combobox.Positioner>
+          </Portal>
+        </Combobox.Root>
+      )
+    },
+    simple() {
+      return (
+        <Combobox
+          collection={longCollection}
+          defaultOpen
+          label="Label"
+          virtual
+        />
+      )
+    },
+    testCase: (getComponent) => {
+      test("renders the rows for the scrolled position", async () => {
+        await render(getComponent())
+
+        await expect
+          .element(page.getByRole("option", {exact: true, name: "Item 1"}))
+          .toBeVisible()
+        await expect
+          .element(page.getByRole("option", {exact: true, name: "Item 150"}))
+          .not.toBeInTheDocument()
+
+        const positioner = document.querySelector<HTMLElement>(
+          `[data-combobox-part="positioner"]`,
+        )!
+        positioner.scrollTop = 150 * 40
+
+        await expect
+          .element(page.getByRole("option", {exact: true, name: "Item 155"}))
+          .toBeInTheDocument()
+        await expect
+          .element(page.getByRole("option", {exact: true, name: "Item 1"}))
+          .not.toBeInTheDocument()
+      })
+    },
+  },
 ]
+
+function FilteredCombobox() {
+  const [inputValue, setInputValue] = useState("")
+  const {collection} = useAsyncListCollection<string>({
+    filter: (itemText, filterText) =>
+      itemText.toLowerCase().includes(filterText.toLowerCase()),
+    filterText: inputValue,
+    items: ["Alpha", "Beta", "Gamma"],
+  })
+  return (
+    <Combobox
+      collection={collection}
+      defaultOpen
+      inputValue={inputValue}
+      label="Label"
+      onInputValueChange={(details) => setInputValue(details.inputValue)}
+      virtual
+    />
+  )
+}
 
 describe("Combobox - Virtual Content", () => {
   runTests(tests)
+
+  test("moves a row to its new position when filtering reorders the list", async () => {
+    await render(<FilteredCombobox />)
+
+    const gamma = page.getByRole("option", {name: "Gamma"})
+    await expect.element(gamma).toBeVisible()
+    const topBefore = gamma.element().getBoundingClientRect().top
+
+    await userEvent.type(page.getByRole("combobox", {name: "Label"}), "ga")
+
+    await expect
+      .element(page.getByRole("option", {name: "Alpha"}))
+      .not.toBeInTheDocument()
+    await expect
+      .poll(() => gamma.element().getBoundingClientRect().top)
+      .toBeLessThan(topBefore)
+  })
 })
