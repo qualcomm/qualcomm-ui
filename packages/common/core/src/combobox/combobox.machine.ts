@@ -398,6 +398,7 @@ const comboboxMachineBase = {
           {
             actions: [
               "setInputValue",
+              "clearValueOnEmptyInput",
               "invokeOnOpen",
               "highlightFirstItemIfNeeded",
             ],
@@ -406,6 +407,7 @@ const comboboxMachineBase = {
           {
             actions: [
               "setInputValue",
+              "clearValueOnEmptyInput",
               "invokeOnOpen",
               "highlightFirstItemIfNeeded",
             ],
@@ -413,7 +415,7 @@ const comboboxMachineBase = {
             target: "suggesting",
           },
           {
-            actions: ["setInputValue"],
+            actions: ["setInputValue", "clearValueOnEmptyInput"],
           },
         ],
         "INPUT.CLICK": [
@@ -462,7 +464,7 @@ const comboboxMachineBase = {
           },
         ],
         "VALUE.CLEAR": {
-          actions: ["clearInputValue", "clearSelectedItems"],
+          actions: ["clearInputValue", "clearSelectedItems", "setInitialFocus"],
         },
       },
       tags: ["focused", "closed"],
@@ -581,12 +583,16 @@ const comboboxMachineBase = {
         ],
         "INPUT.CHANGE": [
           {
-            actions: ["setInputValue"],
+            actions: ["setInputValue", "clearValueOnEmptyInput"],
             guard: "autoComplete",
             target: "suggesting",
           },
           {
-            actions: ["clearHighlightedValue", "setInputValue"],
+            actions: [
+              "clearHighlightedValue",
+              "setInputValue",
+              "clearValueOnEmptyInput",
+            ],
             target: "suggesting",
           },
         ],
@@ -776,7 +782,7 @@ const comboboxMachineBase = {
           target: "interacting",
         },
         "INPUT.CHANGE": {
-          actions: ["setInputValue"],
+          actions: ["setInputValue", "clearValueOnEmptyInput"],
         },
         "INPUT.END": {
           actions: ["highlightLastItem"],
@@ -985,6 +991,17 @@ export const comboboxMachine: MachineConfig<ComboboxSchema> =
           })
           context.set("inputValue", inputValue)
         })
+      },
+      clearValueOnEmptyInput({context, event, prop}) {
+        if (
+          prop("multiple") ||
+          event.value !== "" ||
+          !context.get("value").length ||
+          (prop("inputValue") !== undefined && prop("value") !== undefined)
+        ) {
+          return
+        }
+        context.set("value", [])
       },
       highlightFirstItem({context, prop, scope}) {
         const exec = domEls.content(scope) ? queueMicrotask : raf
