@@ -60,6 +60,25 @@ export type TypeDocPropsProps = Omit<
 
   columnNames?: ColumnNames
 
+  /**
+   * For function types, list the properties of object parameters, such as an
+   * `options` argument, as nested rows below the parameter. Each object
+   * parameter gets a toggle to collapse its rows. When `false`, object
+   * parameters render as a single row with no toggle.
+   *
+   * @default false
+   */
+  expandObjectParams?: boolean
+
+  /**
+   * For function types, list the properties of a returned object as nested rows
+   * below the return row, with a toggle to collapse them. When `false`, the
+   * return renders as a single row with no toggle.
+   *
+   * @default true
+   */
+  expandObjectReturn?: boolean
+
   hideDefaultColumn?: boolean
 
   /**
@@ -135,6 +154,8 @@ export function TypeDocProps({
   changelogPathname,
   collapseRefs = false,
   columnNames,
+  expandObjectParams = false,
+  expandObjectReturn = true,
   hideDefaultColumn: hideDefaultColumnProp = false,
   linkifyPrimaryColumn = true,
   name,
@@ -319,7 +340,11 @@ export function TypeDocProps({
         <TypeDocContextProvider value={typeDocContext}>
           <TypeDocFunctionContent
             comment={firstValidPropTypes.comment}
+            declaration={firstValidPropTypes.declaration}
+            expandObjectParams={expandObjectParams}
+            expandObjectReturn={expandObjectReturn}
             resolvedType={firstValidPropTypes.resolvedType}
+            typeParameters={firstValidPropTypes.typeParameters}
           />
         </TypeDocContextProvider>
       )

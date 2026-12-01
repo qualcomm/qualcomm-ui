@@ -12,7 +12,7 @@ import {useDocsRuntimeContext} from "@qualcomm-ui/react-mdx/context"
 import {dummyTypePrefix} from "@qualcomm-ui/react-mdx/shiki"
 import type {QuiPropDeclaration} from "@qualcomm-ui/typedoc-common"
 
-import {displayedType} from "../internal/prop-types.utils.js"
+import {displayedType, writtenType} from "../internal/prop-types.utils.js"
 import {useHighlightedReferences} from "../internal/use-highlighted-references.js"
 import {useTypeDocContext} from "../use-typedoc-context.js"
 
@@ -24,7 +24,7 @@ import {TypeInfoPopup} from "./type-info-popup.js"
 interface Props {
   /**
    * Set to true to prevent reference types from expanding. This will cause them to
-   * render as the type reference name.
+   * render as written in source, keeping aliases and type arguments by name.
    */
   disableReferenceExpansion?: boolean | undefined
   prop: QuiPropDeclaration
@@ -43,7 +43,11 @@ export function PropType({disableReferenceExpansion, prop}: Props): ReactNode {
   const restPrefix = prop.rest ? "..." : ""
 
   const resolvedType = prop.resolvedType
-  const displayed = displayedType(resolvedType, collapseRefs)
+  const displayed =
+    disableReferenceExpansion && resolvedType.writtenPrettyType
+      ? // the one-line form is the expanded type, so it is left out.
+        {prettyType: writtenType(resolvedType), type: undefined}
+      : displayedType(resolvedType, collapseRefs)
 
   const prettyType = `${restPrefix}${displayed.prettyType ?? ""}`
   switch (resolvedType.baseType) {
