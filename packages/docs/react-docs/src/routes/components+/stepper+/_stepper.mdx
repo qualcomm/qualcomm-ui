@@ -128,6 +128,21 @@ Use the [pending](./#pending) prop to mark steps as pending. This is typically u
 
 <Demo component={demos.StepperPendingDemo} name="StepperPendingDemo" />
 
+### Lazy Mounted
+
+::: terms
+deferred rendering, conditional rendering, unmount inactive steps, multi-step form
+:::
+
+By default, every step's content is mounted and inactive steps are hidden. Use the [lazyMount](#lazyMount) and [unmountOnExit](#unmountOnExit) props to control render behavior for inactive steps.
+
+Set both to keep only the current step's content mounted. In a form spanning multiple steps, this limits validation to the current step when the form library only validates mounted fields.
+
+<Demo
+  name="StepperLazyMountedDemo"
+  component={demos.StepperLazyMountedDemo}
+/>
+
 ### Sizes
 
 The stepper comes in two [sizes](./#size): `sm` and `lg`. The default size is `lg`.
