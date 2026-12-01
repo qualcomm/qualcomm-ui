@@ -88,7 +88,7 @@
     "typescript": "catalog:",
     "vite": "catalog:",
     "vitest": "catalog:",
-    "vitest-browser-react": "^2.0.2"
+    "vitest-browser-react": "catalog:"
   },
   "peerDependencies": {
     "@floating-ui/react": ">=0.26.9 <1",

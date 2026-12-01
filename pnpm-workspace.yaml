@@ -73,10 +73,10 @@ catalog:
   "@typescript-eslint/rule-tester": 8.67.0
   "@typescript-eslint/utils": 8.67.0
   "@vitejs/plugin-react": 6.2.1
-  "@vitest/browser": 5.1.0
-  "@vitest/browser-playwright": 5.1.0
-  "@vitest/coverage-v8": 5.1.0
-  "@vitest/ui": 5.1.0
+  "@vitest/browser": 5.1.2
+  "@vitest/browser-playwright": 5.1.2
+  "@vitest/coverage-v8": 5.1.2
+  "@vitest/ui": 5.1.2
   autoprefixer: 10.4.22
   chalk: 5.6.2
   chokidar: 5.0.0
@@ -105,7 +105,8 @@ catalog:
   unified: 11.0.5
   vite: 8.3.5
   vite-plugin-static-copy: 4.1.0
-  vitest: 5.1.0
+  vitest: 5.1.2
+  vitest-browser-react: 2.3.0
 
 minimumReleaseAge: 1440
 
