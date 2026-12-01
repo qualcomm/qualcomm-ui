@@ -82,6 +82,16 @@ const testCases: MultiComponentTest[] = [
 
         expect(input).toHaveValue("SecurePass123!")
       })
+
+      test(`keeps the cursor in place when editing mid-text — ${component.name}`, async () => {
+        await render(component)
+
+        const input = page.getByLabelText(demoLabel)
+        await userEvent.type(input, "ac")
+        await userEvent.keyboard("{ArrowLeft}bd")
+
+        await expect.element(input).toHaveValue("abdc")
+      })
     },
   },
   {
@@ -563,6 +573,148 @@ const testCases: MultiComponentTest[] = [
 
         await userEvent.click(page.getByTestId("set-value"))
         await expect.element(input).toHaveValue("ProgrammaticPass!")
+      })
+
+      test(`reactive forms: keeps the cursor in place when editing mid-text — ${component.name}`, async () => {
+        await render(component)
+
+        const input = page.getByLabelText(demoLabel)
+        await userEvent.type(input, "ac")
+        await userEvent.keyboard("{ArrowLeft}bd")
+
+        await expect.element(input).toHaveValue("abdc")
+      })
+    },
+  },
+  {
+    composite() {
+      @Component({
+        imports: [PasswordInputModule, ReactiveFormsModule],
+        template: `
+          <div q-password-input-root [formControl]="formControl">
+            <label q-password-input-label>{{ demoLabel }}</label>
+            <div q-password-input-input-group>
+              <input q-password-input-input />
+              <button q-password-input-visibility-trigger></button>
+            </div>
+          </div>
+        `,
+      })
+      class CompositeComponent {
+        protected readonly demoLabel = demoLabel
+        readonly formControl = new FormControl("ab")
+
+        constructor() {
+          this.formControl.valueChanges.subscribe((value) => {
+            const digitless = (value ?? "").replace(/\d/g, "")
+            if (digitless !== value) {
+              this.formControl.setValue(digitless, {emitEvent: false})
+            }
+          })
+        }
+      }
+      return CompositeComponent
+    },
+    simple() {
+      @Component({
+        imports: [PasswordInputModule, ReactiveFormsModule],
+        template: `
+          <q-password-input [formControl]="formControl" [label]="demoLabel" />
+        `,
+      })
+      class SimpleComponent {
+        protected readonly demoLabel = demoLabel
+        readonly formControl = new FormControl("ab")
+
+        constructor() {
+          this.formControl.valueChanges.subscribe((value) => {
+            const digitless = (value ?? "").replace(/\d/g, "")
+            if (digitless !== value) {
+              this.formControl.setValue(digitless, {emitEvent: false})
+            }
+          })
+        }
+      }
+      return SimpleComponent
+    },
+    testCase(component) {
+      test(`restores the input when the form control rejects a change — ${component.name}`, async () => {
+        await render(component)
+
+        const input = page.getByLabelText(demoLabel)
+        await expect.element(input).toHaveValue("ab")
+
+        await userEvent.type(input, "{End}1")
+        await expect.element(input).toHaveValue("ab")
+      })
+    },
+  },
+  {
+    composite() {
+      @Component({
+        imports: [PasswordInputModule, ReactiveFormsModule],
+        template: `
+          <div q-password-input-root [formControl]="formControl">
+            <label q-password-input-label>{{ demoLabel }}</label>
+            <div q-password-input-input-group>
+              <input q-password-input-input />
+              <button q-password-input-visibility-trigger></button>
+            </div>
+          </div>
+          <output>{{ words().join(", ") }}</output>
+        `,
+      })
+      class CompositeComponent {
+        protected readonly demoLabel = demoLabel
+        readonly formControl = new FormControl("")
+        readonly words = signal<string[]>([])
+
+        constructor() {
+          this.formControl.valueChanges.subscribe((value) => {
+            if (value?.endsWith(" ")) {
+              this.words.update((words) => [...words, value.trim()])
+              this.formControl.setValue("", {emitEvent: false})
+            }
+          })
+        }
+      }
+      return CompositeComponent
+    },
+    simple() {
+      @Component({
+        imports: [PasswordInputModule, ReactiveFormsModule],
+        template: `
+          <q-password-input [formControl]="formControl" [label]="demoLabel" />
+          <output>{{ words().join(", ") }}</output>
+        `,
+      })
+      class SimpleComponent {
+        protected readonly demoLabel = demoLabel
+        readonly formControl = new FormControl("")
+        readonly words = signal<string[]>([])
+
+        constructor() {
+          this.formControl.valueChanges.subscribe((value) => {
+            if (value?.endsWith(" ")) {
+              this.words.update((words) => [...words, value.trim()])
+              this.formControl.setValue("", {emitEvent: false})
+            }
+          })
+        }
+      }
+      return SimpleComponent
+    },
+    testCase(component) {
+      test(`keeps the input cleared by the form control while typing continues — ${component.name}`, async () => {
+        await render(component)
+
+        const input = page.getByLabelText(demoLabel)
+        await userEvent.type(input, "one two three ")
+
+        await expect
+          .element(page.getByRole("status"))
+          .toHaveTextContent("one, two, three")
+        await expect.element(input).toHaveValue("")
       })
     },
   },

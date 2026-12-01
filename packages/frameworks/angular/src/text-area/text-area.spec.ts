@@ -180,6 +180,16 @@ const tests: MultiComponentTest[] = [
           .element(input)
           .toHaveAttribute("placeholder", demoPlaceholder)
       })
+
+      test(`keeps the cursor in place when editing mid-text - ${component.name}`, async () => {
+        await render(component, {inputs: {label: demoLabel}})
+
+        const input = page.getByLabelText(demoLabel)
+        await userEvent.type(input, "ac")
+        await userEvent.keyboard("{ArrowLeft}bd")
+
+        await expect.element(input).toHaveValue("abdc")
+      })
     },
   },
   {
@@ -617,6 +627,142 @@ const formTests: MultiComponentTest[] = [
 
         await userEvent.click(page.getByTestId("set-value"))
         await expect.element(input).toHaveValue("programmatic")
+      })
+
+      test(`reactive forms: keeps the cursor in place when editing mid-text - ${component.name}`, async () => {
+        await render(component)
+
+        const input = page.getByLabelText(demoLabel)
+        await userEvent.type(input, "ac")
+        await userEvent.keyboard("{ArrowLeft}bd")
+
+        await expect.element(input).toHaveValue("abdc")
+      })
+    },
+  }),
+  () => ({
+    composite() {
+      @Component({
+        imports: [TextAreaModule, ReactiveFormsModule],
+        template: `
+          <div q-text-area-root [formControl]="formControl">
+            <label q-text-area-label>{{ label }}</label>
+            <textarea q-text-area-input></textarea>
+          </div>
+        `,
+      })
+      class CompositeComponent {
+        protected readonly label = demoLabel
+        readonly formControl = new FormControl("ab")
+
+        constructor() {
+          this.formControl.valueChanges.subscribe((value) => {
+            const digitless = (value ?? "").replace(/\d/g, "")
+            if (digitless !== value) {
+              this.formControl.setValue(digitless, {emitEvent: false})
+            }
+          })
+        }
+      }
+      return CompositeComponent
+    },
+    simple() {
+      @Component({
+        imports: [TextAreaModule, ReactiveFormsModule],
+        template: `
+          <q-text-area [formControl]="formControl" [label]="label" />
+        `,
+      })
+      class SimpleComponent {
+        protected readonly label = demoLabel
+        readonly formControl = new FormControl("ab")
+
+        constructor() {
+          this.formControl.valueChanges.subscribe((value) => {
+            const digitless = (value ?? "").replace(/\d/g, "")
+            if (digitless !== value) {
+              this.formControl.setValue(digitless, {emitEvent: false})
+            }
+          })
+        }
+      }
+      return SimpleComponent
+    },
+    testCase(component) {
+      test(`restores the input when the form control rejects a change - ${component.name}`, async () => {
+        await render(component)
+
+        const input = page.getByLabelText(demoLabel)
+        await expect.element(input).toHaveValue("ab")
+
+        await userEvent.type(input, "{End}1")
+        await expect.element(input).toHaveValue("ab")
+      })
+    },
+  }),
+  () => ({
+    composite() {
+      @Component({
+        imports: [TextAreaModule, ReactiveFormsModule],
+        template: `
+          <div q-text-area-root [formControl]="formControl">
+            <label q-text-area-label>{{ label }}</label>
+            <textarea q-text-area-input></textarea>
+          </div>
+          <output>{{ words().join(", ") }}</output>
+        `,
+      })
+      class CompositeComponent {
+        protected readonly label = demoLabel
+        readonly formControl = new FormControl("")
+        readonly words = signal<string[]>([])
+
+        constructor() {
+          this.formControl.valueChanges.subscribe((value) => {
+            if (value?.endsWith(" ")) {
+              this.words.update((words) => [...words, value.trim()])
+              this.formControl.setValue("", {emitEvent: false})
+            }
+          })
+        }
+      }
+      return CompositeComponent
+    },
+    simple() {
+      @Component({
+        imports: [TextAreaModule, ReactiveFormsModule],
+        template: `
+          <q-text-area [formControl]="formControl" [label]="label" />
+          <output>{{ words().join(", ") }}</output>
+        `,
+      })
+      class SimpleComponent {
+        protected readonly label = demoLabel
+        readonly formControl = new FormControl("")
+        readonly words = signal<string[]>([])
+
+        constructor() {
+          this.formControl.valueChanges.subscribe((value) => {
+            if (value?.endsWith(" ")) {
+              this.words.update((words) => [...words, value.trim()])
+              this.formControl.setValue("", {emitEvent: false})
+            }
+          })
+        }
+      }
+      return SimpleComponent
+    },
+    testCase(component) {
+      test(`keeps the input cleared by the form control while typing continues - ${component.name}`, async () => {
+        await render(component)
+
+        const input = page.getByLabelText(demoLabel)
+        await userEvent.type(input, "one two three ")
+
+        await expect
+          .element(page.getByRole("status"))
+          .toHaveTextContent("one, two, three")
+        await expect.element(input).toHaveValue("")
       })
     },
   }),

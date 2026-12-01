@@ -290,8 +290,13 @@ export abstract class AbstractInputFormControlDirective
 
   registerOnChange(fn: (value: any) => void): void {
     this.onChange = (_value) => {
-      fn(_value)
+      /**
+       * Set the local value first. The form control can rewrite the value while
+       * handling `fn` (for example, a `valueChanges` subscriber calling
+       * `setValue`), which arrives through `writeValue` and must win.
+       */
       this.value.set(_value)
+      fn(_value)
     }
   }
 
