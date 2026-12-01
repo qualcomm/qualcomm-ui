@@ -1,5 +1,17 @@
 # @qualcomm-ui/react-core Changelog
 
+## 1.12.1
+
+Dec 1st, 2026
+
+### Bug Fixes
+
+* [use-filter]: keep the same filter across renders when the options are passed inline ([57327eb](https://github.com/qualcomm/qualcomm-ui/commit/57327ebf6d17c000bf9e300d120d3e3fb3fc74ca))
+
+### Miscellaneous Chores
+
+* **deps:** update dependencies [@qualcomm-ui/core@1.16.1, @qualcomm-ui/utils@1.8.0, @qualcomm-ui/dom@1.3.6]
+
 ## 1.12.0
 
 Nov 24th, 2026

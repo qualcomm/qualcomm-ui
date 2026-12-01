@@ -36,7 +36,7 @@ export class CoreRadioGroupDirective
    * Accessible name of the radio group. Use when the group has no
    * `q-radio-group-label`.
    *
-   * @since next-release
+   * @since '@qualcomm-ui/angular-core@3.7.0'
    */
   readonly ariaLabel = input<string | undefined>(undefined, {
     alias: "aria-label",
@@ -46,7 +46,7 @@ export class CoreRadioGroupDirective
    * ID of an external element that labels the radio group. Takes precedence
    * over {@link ariaLabel} and the `q-radio-group-label` element.
    *
-   * @since next-release
+   * @since '@qualcomm-ui/angular-core@3.7.0'
    */
   readonly ariaLabelledby = input<string | undefined>(undefined, {
     alias: "aria-labelledby",

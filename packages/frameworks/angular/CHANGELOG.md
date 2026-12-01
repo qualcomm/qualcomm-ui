@@ -1,5 +1,36 @@
 # @qualcomm-ui/angular Changelog
 
+## 4.3.0
+
+Dec 1st, 2026
+
+### Features
+
+* [filter-panel]: add the Angular filter panel ([b0566ff](https://github.com/qualcomm/qualcomm-ui/commit/b0566ff))
+* [filters]: add the Angular filter controls ([3d19a11](https://github.com/qualcomm/qualcomm-ui/commit/3d19a11))
+* [radio]: add aria-label inputs to the radio group ([38fdf1b](https://github.com/qualcomm/qualcomm-ui/commit/38fdf1b))
+* [tree]: add aria-label inputs to the tree root ([b3c4cb4](https://github.com/qualcomm/qualcomm-ui/commit/b3c4cb4))
+
+### Bug Fixes
+
+* [combobox]: frame the virtual list scroll container so its bottom border and scrollbar stay inside the frame ([54fd2ed](https://github.com/qualcomm/qualcomm-ui/commit/54fd2ed86e21ab0f90c31b0aff9cfba768630e9b))
+* [combobox]: keep virtual list rows on screen while dragging the scrollbar or scrolling fast, instead of showing a blank list ([6213bb2](https://github.com/qualcomm/qualcomm-ui/commit/6213bb2158ec776eebcd6b7f78634e04a61e7123))
+* [collapsible]: let a controlled closed state override defaultOpen ([ad90e93](https://github.com/qualcomm/qualcomm-ui/commit/ad90e93))
+* [slider]: show thumbs when the value is bound with Angular forms ([cf7733f](https://github.com/qualcomm/qualcomm-ui/commit/cf7733f))
+
+### Performance Improvements
+
+* [combobox]: render more virtual rows ahead, so fast scrolling through long lists no longer shows blank frames ([a2fe847](https://github.com/qualcomm/qualcomm-ui/commit/a2fe8476a0386fccbd7377c9e76d2db2a8c03233))
+
+### Tests
+
+* [filters]: add tests for the Angular filter controls ([96f1691](https://github.com/qualcomm/qualcomm-ui/commit/96f1691))
+* [filter-panel]: add tests for the Angular filter panel ([9286c4a](https://github.com/qualcomm/qualcomm-ui/commit/9286c4a))
+
+### Miscellaneous Chores
+
+* **deps:** update dependencies [@qualcomm-ui/qds-core@2.3.0, @qualcomm-ui/angular-core@3.7.0, @qualcomm-ui/core@1.16.1, @qualcomm-ui/utils@1.8.0]
+
 ## 4.2.3
 
 Nov 24th, 2026

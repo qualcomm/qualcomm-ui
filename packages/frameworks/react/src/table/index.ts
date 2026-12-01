@@ -245,7 +245,7 @@ type TableComponent = {
    * Wrapper for pagination controls. This is a convenience component that wraps
    * `Pagination.Root` with table-specific styling and bindings.
    *
-   * @deprecated in next-release, replaced by `TablePagination` from
+   * @deprecated in 2.4.0, replaced by `TablePagination` from
    * `@qualcomm-ui/react/table-pagination`. Will be removed in the next major
    * version.
    */
@@ -354,7 +354,7 @@ type TableComponent = {
    * </Table.Root>
    * ```
    *
-   * @deprecated in next-release, replaced by `TableTitleBar` from
+   * @deprecated in 2.4.0, replaced by `TableTitleBar` from
    * `@qualcomm-ui/react/table-title-bar`. Will be removed in the next major
    * version.
    */

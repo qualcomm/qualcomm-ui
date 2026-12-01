@@ -1,5 +1,13 @@
 # @qualcomm-ui/mdx-common Changelog
 
+## 2.8.1
+
+Dec 1st, 2026
+
+### Miscellaneous Chores
+
+* **deps:** update dependencies [@qualcomm-ui/typedoc-common@1.3.0]
+
 ## 2.8.0
 
 Nov 23rd, 2026

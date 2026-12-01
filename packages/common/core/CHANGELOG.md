@@ -1,5 +1,20 @@
 # @qualcomm-ui/core Changelog
 
+## 1.16.1
+
+Dec 1st, 2026
+
+### Bug Fixes
+
+* [combobox]: clear the value when the user empties the input in single selection. Previously, blurring an emptied input restored the selected label. Not applied when both `value` and `inputValue` are controlled. ([9fd4101](https://github.com/qualcomm/qualcomm-ui/commit/9fd4101583f1989e18e3bce5248ec0a9e27b2f80))
+* [combobox]: make the clear trigger reachable with the Tab key, like the text input clear trigger ([9fd4101](https://github.com/qualcomm/qualcomm-ui/commit/9fd4101583f1989e18e3bce5248ec0a9e27b2f80))
+* [stepper]: step triggers no longer submit an enclosing form ([51e4c2b](https://github.com/qualcomm/qualcomm-ui/commit/51e4c2bbc48321793b554fbe939893a59fe36a25))
+* [collapsible]: let a controlled closed state override defaultOpen ([ad90e93](https://github.com/qualcomm/qualcomm-ui/commit/ad90e93))
+
+### Miscellaneous Chores
+
+* **deps:** update dependencies [@qualcomm-ui/utils@1.8.0, @qualcomm-ui/dom@1.3.6]
+
 ## 1.16.0
 
 Nov 24th, 2026

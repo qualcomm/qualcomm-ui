@@ -1,5 +1,25 @@
 # @qualcomm-ui/codemod Changelog
 
+## 1.6.0
+
+Dec 1st, 2026
+
+### Features
+
+* add table-toolbar, table-pagination, and table-title-bar codemods ([05815f0](https://github.com/qualcomm/qualcomm-ui/commit/05815f0))
+
+### Tests
+
+* cover the table codemods ([ed29df6](https://github.com/qualcomm/qualcomm-ui/commit/ed29df6))
+
+### Code Refactoring
+
+* share the named import lookup between codemods ([4995009](https://github.com/qualcomm/qualcomm-ui/commit/4995009))
+
+### Miscellaneous Chores
+
+* **deps:** update dependencies [@qualcomm-ui/utils@1.8.0]
+
 ## 1.5.3
 
 Nov 24th, 2026

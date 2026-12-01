@@ -41,7 +41,7 @@ function getCount<TData extends object>(
 }
 
 /**
- * @deprecated in next-release, import `useTablePagination` from
+ * @deprecated in 2.4.0, import `useTablePagination` from
  * `@qualcomm-ui/react/table-pagination`. Will be removed in the next major
  * version.
  */

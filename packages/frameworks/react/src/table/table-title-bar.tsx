@@ -12,7 +12,7 @@ import {mergeProps} from "@qualcomm-ui/utils/merge-props"
 import {qdsTableApi} from "./qds-table-context.js"
 
 /**
- * @deprecated in next-release, replaced by `TableTitleBar` from
+ * @deprecated in 2.4.0, replaced by `TableTitleBar` from
  * `@qualcomm-ui/react/table-title-bar`. Will be removed in the next major
  * version.
  */
@@ -39,7 +39,7 @@ export interface TableTitleBarProps extends ElementRenderProp<"div"> {
  * </Table.Root>
  * ```
  *
- * @deprecated in next-release, replaced by `TableTitleBar` from
+ * @deprecated in 2.4.0, replaced by `TableTitleBar` from
  * `@qualcomm-ui/react/table-title-bar`. Will be removed in the next major
  * version.
  */
