@@ -4,6 +4,10 @@ import {
   provideZonelessChangeDetection,
 } from "@angular/core"
 import {provideRouter} from "@angular/router"
+import {
+  provideQueryClient,
+  QueryClient,
+} from "@tanstack/angular-query-experimental"
 
 import {provideQdsTheme} from "@qualcomm-ui/angular/theme"
 
@@ -14,6 +18,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
     provideRouter(routes),
+    provideQueryClient(new QueryClient()),
     provideQdsTheme(),
   ],
 }

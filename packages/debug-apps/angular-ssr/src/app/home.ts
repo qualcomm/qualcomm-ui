@@ -63,6 +63,8 @@ export class Home {
     {name: "Divider", path: "/divider"},
     {name: "Drawer", path: "/drawer"},
     {name: "File Input", path: "/file-input"},
+    {name: "Filter Controls", path: "/filter-controls"},
+    {name: "Filter Panel", path: "/filter-panel"},
     {name: "Header Bar", path: "/header-bar"},
     {name: "Icon", path: "/icon"},
     {name: "Icon Button", path: "/icon-button"},
