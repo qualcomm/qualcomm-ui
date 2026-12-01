@@ -6,7 +6,7 @@ title: Loading and Empty States
 
 Loading state is part of the table experience, but not every loading state belongs inside a cell. Treat initial loading, background refetching, empty results, and row-specific pending work as different states with different surfaces.
 
-## Put Refetch Loading UI in the Action Bar
+## Put Refetch Loading UI in the Toolbar
 
 ### Concern
 
@@ -57,7 +57,7 @@ It also makes the column array change whenever fetch state changes. Every refetc
 
 ### Preferred Pattern
 
-Keep loaded rows visible during refetch and place a predictable loading indicator in `<Table.ActionBar>`, usually next to a refresh button. Reserve body-level placeholders for the initial load, when there are no real rows to preserve.
+Keep loaded rows visible during refetch and place a predictable loading indicator in `<TableToolbar.End>`, usually next to a refresh button. Reserve body-level placeholders for the initial load, when there are no real rows to preserve.
 
 Separate those states before rendering:
 
@@ -91,17 +91,18 @@ function UsersTable() {
 
   return (
     <Table.Root>
-      <Table.ActionBar>
-        <Button
-          disabled={query.isFetching}
-          onClick={() => void query.refetch()}
-          size="sm"
-          variant="outline"
-        >
-          Refresh
-        </Button>
-        {isRefetching ? <ProgressRing size="xs" /> : null}
-      </Table.ActionBar>
+      <TableToolbar.Root>
+        <TableToolbar.End>
+          {isRefetching ? <ProgressRing size="xs" /> : null}
+          <Button
+            disabled={query.isFetching}
+            onClick={() => void query.refetch()}
+            variant="outline"
+          >
+            Refresh
+          </Button>
+        </TableToolbar.End>
+      </TableToolbar.Root>
 
       <Table.Table>
         <Table.Body>
@@ -137,7 +138,7 @@ function UsersTable() {
 }
 ```
 
-In this version, the columns stay stable because cell renderers do not depend on query flags. Refetch state appears once in the action bar, and the body only switches to a loading indicator when there is no loaded data to show.
+In this version, the columns stay stable because cell renderers do not depend on query flags. Refetch state appears once in the toolbar, and the body only switches to a loading indicator when there is no loaded data to show.
 
 Empty state is also distinct from loading state. Show the empty row after the initial load completes and the row model has no rows. Do not show an empty result while the first request is still pending.
 

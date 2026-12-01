@@ -13,6 +13,7 @@ import {
 import {
   QdsInputContextProvider,
   type QdsReactInputApiProps,
+  useInputPropsContext,
 } from "@qualcomm-ui/react/input"
 import {mergeProps} from "@qualcomm-ui/utils/merge-props"
 
@@ -23,10 +24,12 @@ export interface NumberInputRootProps
 
 export function NumberInputRoot({
   endIcon,
-  size,
+  size: sizeProp,
   startIcon,
   ...props
 }: NumberInputRootProps): ReactElement {
+  const inputDefaults = useInputPropsContext()
+  const size = sizeProp ?? inputDefaults?.size
   const qdsContext = useMemo(
     () => createQdsInputApi({endIcon, size, startIcon}, normalizeProps),
     [endIcon, size, startIcon],

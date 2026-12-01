@@ -3,16 +3,15 @@
 
 import type {TableInstance} from "@qualcomm-ui/core/table"
 import type {PaginationRootProps} from "@qualcomm-ui/react/pagination"
+import type {UseTablePaginationOptions} from "@qualcomm-ui/react/table-pagination"
 import {defined} from "@qualcomm-ui/utils/guard"
 import {warnOnce} from "@qualcomm-ui/utils/warning"
 
-export interface UseTablePaginationOptions {
-  /**
-   * The total number of data items. When using manual pagination, you must provide
-   * this for accurate page counts.
-   */
-  totalCount?: number
-}
+/**
+ * The options type lives in `table-pagination`. A type-only import is erased at
+ * runtime, so it doesn't create an import cycle between the two modules.
+ */
+export type {UseTablePaginationOptions}
 
 function getCount<TData extends object>(
   table: TableInstance<TData>,
@@ -41,6 +40,11 @@ function getCount<TData extends object>(
   return table.getPrePaginationRowModel().rows.length
 }
 
+/**
+ * @deprecated in next-release, import `useTablePagination` from
+ * `@qualcomm-ui/react/table-pagination`. Will be removed in the next major
+ * version.
+ */
 export function useTablePagination<TData extends object = NonNullable<unknown>>(
   table: TableInstance<TData>,
   opts: UseTablePaginationOptions = {},

@@ -86,6 +86,33 @@ export function getTopLevelBindings(sourceFile: SourceFile): Set<string> {
 }
 
 /**
+ * Returns the local names of the named imports of `module`, keyed by export
+ * name. Type-only imports are included only when `includeTypes` is set.
+ */
+export function getImportedLocals(
+  sourceFile: SourceFile,
+  module: string,
+  includeTypes: boolean,
+): Map<string, string> {
+  const locals = new Map<string, string>()
+  for (const decl of sourceFile.getImportDeclarations()) {
+    if (decl.getModuleSpecifierValue() !== module) {
+      continue
+    }
+    for (const specifier of decl.getNamedImports()) {
+      if (!includeTypes && (decl.isTypeOnly() || specifier.isTypeOnly())) {
+        continue
+      }
+      locals.set(
+        specifier.getName(),
+        specifier.getAliasNode()?.getText() ?? specifier.getName(),
+      )
+    }
+  }
+  return locals
+}
+
+/**
  * Renames every reference to an import binding. Shorthand properties and local
  * exports keep their original key and exported name, so the file's own API
  * doesn't change.

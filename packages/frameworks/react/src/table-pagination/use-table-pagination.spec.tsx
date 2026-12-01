@@ -10,12 +10,12 @@ import {
   getPaginationRowModel,
 } from "@qualcomm-ui/core/table"
 import {Pagination} from "@qualcomm-ui/react/pagination"
+import {Table, useReactTable} from "@qualcomm-ui/react/table"
 import {
-  Table,
-  useReactTable,
+  TablePagination,
   useTablePagination,
   type UseTablePaginationOptions,
-} from "@qualcomm-ui/react/table"
+} from "@qualcomm-ui/react/table-pagination"
 
 interface Device {
   id: number
@@ -46,14 +46,14 @@ const columns = [
 function PaginationFooter(props: ReturnType<typeof useTablePagination>) {
   return (
     <Table.Root>
-      <Table.Pagination {...props}>
+      <TablePagination {...props}>
         <Pagination.PageMetadata>
           {({count, pageEnd, pageStart}) =>
             `${pageStart}-${pageEnd} of ${count} results`
           }
         </Pagination.PageMetadata>
         <Pagination.NextTrigger />
-      </Table.Pagination>
+      </TablePagination>
     </Table.Root>
   )
 }

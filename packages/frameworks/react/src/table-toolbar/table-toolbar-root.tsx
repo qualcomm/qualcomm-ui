@@ -8,6 +8,7 @@ import {
   PolymorphicElement,
 } from "@qualcomm-ui/react-core/system"
 import {ButtonPropsContextProvider} from "@qualcomm-ui/react/button"
+import {InputPropsContextProvider} from "@qualcomm-ui/react/input"
 import {useQdsTableRootContext} from "@qualcomm-ui/react/table"
 import {mergeProps} from "@qualcomm-ui/utils/merge-props"
 
@@ -15,8 +16,8 @@ export interface TableToolbarRootProps extends ElementRenderProp<"div"> {}
 
 /**
  * The root element of the toolbar. Must be rendered within a `Table.Root`.
- * Buttons rendered inside the toolbar inherit a size derived from the table
- * size. Renders a `<div>` element by default.
+ * Buttons and inputs rendered inside the toolbar inherit a size derived from
+ * the table size. Renders a `<div>` element by default.
  */
 export function TableToolbarRoot(props: TableToolbarRootProps): ReactElement {
   const qdsContext = useQdsTableRootContext()
@@ -24,7 +25,9 @@ export function TableToolbarRoot(props: TableToolbarRootProps): ReactElement {
   const mergedProps = mergeProps(qdsContext.getToolbarBindings(), props)
   return (
     <ButtonPropsContextProvider value={qdsContext.getToolbarButtonProps()}>
-      <PolymorphicElement as="div" {...mergedProps} />
+      <InputPropsContextProvider value={qdsContext.getToolbarInputProps()}>
+        <PolymorphicElement as="div" {...mergedProps} />
+      </InputPropsContextProvider>
     </ButtonPropsContextProvider>
   )
 }

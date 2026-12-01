@@ -245,23 +245,9 @@ type TableComponent = {
    * Wrapper for pagination controls. This is a convenience component that wraps
    * `Pagination.Root` with table-specific styling and bindings.
    *
-   * @example
-   * ```tsx
-   * import {Pagination} from "@qualcomm-ui/react/pagination"
-   * import {useTablePagination, Table} from "@qualcomm-ui/react/table"
-   *
-   * const paginationProps = useTablePagination(table)
-   *
-   * <Table.Root>
-   *   <Table.ScrollContainer>...</Table.ScrollContainer>
-   *   <Table.Pagination {...paginationProps}>
-   *     <Pagination.PageMetadata>
-   *       {({pageStart, pageEnd, count}) => `${pageStart}-${pageEnd} of ${count}`}
-   *     </Pagination.PageMetadata>
-   *     <Pagination.PageButtons />
-   *   </Table.Pagination>
-   * </Table.Root>
-   * ```
+   * @deprecated in next-release, replaced by `TablePagination` from
+   * `@qualcomm-ui/react/table-pagination`. Will be removed in the next major
+   * version.
    */
   Pagination: typeof TablePagination
   /**
@@ -274,9 +260,9 @@ type TableComponent = {
    *   <Table.ScrollContainer>
    *     <Table.Table>...</Table.Table>
    *   </Table.ScrollContainer>
-   *   <Table.Pagination {...paginationProps}>
+   *   <TablePagination {...paginationProps}>
    *     // pagination controls
-   *   </Table.Pagination>
+   *   </TablePagination>
    * </Table.Root>
    * ```
    */
@@ -367,6 +353,10 @@ type TableComponent = {
    *   </Table.ScrollContainer>
    * </Table.Root>
    * ```
+   *
+   * @deprecated in next-release, replaced by `TableTitleBar` from
+   * `@qualcomm-ui/react/table-title-bar`. Will be removed in the next major
+   * version.
    */
   TitleBar: typeof TableTitleBar
 }

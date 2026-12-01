@@ -42,6 +42,7 @@ export function TableFilterBarExpandTrigger({
   const {expanded, hiddenCount} = overflowList
 
   const mergedProps = mergeProps(
+    qdsContext.getFilterBarExpandTriggerProps(),
     overflowList.getTriggerBindings({
       id: useControlledId(id),
       onDestroy: useOnDestroy(),

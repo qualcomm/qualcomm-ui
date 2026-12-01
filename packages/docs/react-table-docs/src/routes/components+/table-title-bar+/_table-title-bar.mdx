@@ -1,0 +1,31 @@
+---
+title: Table Title Bar
+---
+
+import {TypeDocProps} from "@qualcomm-ui/react-mdx/typedoc"
+import {Demo} from "~components/demo"
+import * as demos from "./demos"
+
+# {frontmatter.title}
+
+```tsx
+import {TableTitleBar} from "@qualcomm-ui/react/table-title-bar"
+```
+
+Use the title bar to show a heading above the table, with an optional description. The title bar must be rendered inside `Table.Root`. The heading and description sizes follow the table size.
+
+<Demo name="TableTitleBarDemo" component={demos.TableTitleBarDemo} />
+
+## API
+
+### \<TableTitleBar.Root>
+
+<TypeDocProps name="TableTitleBarRootProps" />
+
+### \<TableTitleBar.Heading>
+
+<TypeDocProps name="TableTitleBarHeadingProps" />
+
+### \<TableTitleBar.Description>
+
+<TypeDocProps name="TableTitleBarDescriptionProps" />

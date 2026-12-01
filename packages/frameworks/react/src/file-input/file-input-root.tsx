@@ -14,6 +14,7 @@ import {QdsFileUploadContextProvider} from "@qualcomm-ui/react/file-upload"
 import {
   QdsInputContextProvider,
   type QdsReactInputApiProps,
+  useInputPropsContext,
 } from "@qualcomm-ui/react/input"
 import {mergeProps} from "@qualcomm-ui/utils/merge-props"
 
@@ -23,10 +24,12 @@ export interface FileInputRootProps
 export function FileInputRoot({
   endIcon,
   invalid,
-  size,
+  size: sizeProp,
   startIcon,
   ...props
 }: FileInputRootProps): ReactElement {
+  const inputDefaults = useInputPropsContext()
+  const size = sizeProp ?? inputDefaults?.size
   const qdsContext = useMemo(
     () => createQdsInputApi({endIcon, size, startIcon}, normalizeProps),
     [endIcon, size, startIcon],
