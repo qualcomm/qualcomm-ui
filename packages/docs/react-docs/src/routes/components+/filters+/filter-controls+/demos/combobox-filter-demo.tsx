@@ -38,7 +38,7 @@ export function ComboboxFilterDemo(): ReactElement {
         onValueChange={setValue}
       >
         <FilterPanel.Filter filter={filters.owner}>
-          <ComboboxFilter />
+          <ComboboxFilter placeholder="Search owners" />
         </FilterPanel.Filter>
       </FilterPanel.Root>
       {/* preview */}

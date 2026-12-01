@@ -57,7 +57,7 @@ export function FilterPanelDrawerDemo(): ReactElement {
                 <CheckboxGroupFilter />
               </FilterPanel.Filter>
               <FilterPanel.Filter filter={filterSet.filters.owner}>
-                <ComboboxFilter />
+                <ComboboxFilter placeholder="Search owners" />
               </FilterPanel.Filter>
             </FilterPanel.RootProvider>
           </Drawer.Body>

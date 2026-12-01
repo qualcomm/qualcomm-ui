@@ -46,7 +46,7 @@ export function FilterPanelControlledStateDemo(): ReactElement {
           <CheckboxGroupFilter />
         </FilterPanel.Filter>
         <FilterPanel.Filter filter={filters.owner}>
-          <ComboboxFilter />
+          <ComboboxFilter placeholder="Search owners" />
         </FilterPanel.Filter>
       </FilterPanel.Root>
       {/* preview */}
