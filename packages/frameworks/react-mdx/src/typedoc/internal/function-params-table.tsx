@@ -147,9 +147,7 @@ export function FunctionParamsTable({
                 <ParamRows
                   expand={expandObjectReturn}
                   label={
-                    <span className="doc-function__returns-label">
-                      Returns
-                    </span>
+                    <span className="doc-function__returns-label">Returns</span>
                   }
                   param={functionReturn}
                 />
