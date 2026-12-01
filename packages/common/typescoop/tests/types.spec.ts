@@ -687,6 +687,142 @@ function getTestCases(parseResult: ParseResult): TestCase[] {
         expected: {publicOnly: true, undocumented: false},
       },
     ],
+    [
+      "function declaration includes type parameters",
+      {
+        actual: interfaces.searchItems.declaration,
+        expected:
+          "function searchItems<\n  T extends Record<string, unknown> = Record<string, string>,\n>(options: SearchItemsOptions<T>, limit?: number): T[]",
+      },
+    ],
+    [
+      "function type parameters with @template comment",
+      {
+        actual: interfaces.searchItems.typeParameters,
+        expected: [
+          {
+            constraint: "Record<string, unknown>",
+            defaultValue: "Record<string, string>",
+            name: "T",
+            summary: [{kind: "text", text: "the item type"}],
+            type: "Record<string, unknown>",
+          },
+        ],
+      },
+    ],
+    [
+      "function declaration names destructured parameters options",
+      {
+        actual: interfaces.countItems.declaration,
+        expected:
+          "function countItems(options: SearchItemsOptions<string>): number",
+      },
+    ],
+    [
+      "non-generic function has no type parameters",
+      {
+        actual: "typeParameters" in interfaces.countItems,
+        expected: false,
+      },
+    ],
+    [
+      "function declaration keeps aliases as written",
+      {
+        actual: interfaces.updateItem.declaration,
+        expected:
+          "function updateItem(value: ItemValue, updater: ValueOrFn<unknown>): ItemValue",
+      },
+    ],
+    [
+      "function parameter keeps an alias of any as written",
+      {
+        actual: interfaces.updateItem.resolvedType?.functionParameters?.map(
+          (parameter) => [
+            parameter.resolvedType.prettyType,
+            parameter.resolvedType.writtenPrettyType,
+          ],
+        ),
+        expected: [
+          ["any", "ItemValue"],
+          ["unknown", "ValueOrFn<unknown>"],
+        ],
+      },
+    ],
+    [
+      "function parameter omits the written type when it is displayed",
+      {
+        actual:
+          interfaces.searchItems.resolvedType?.functionParameters?.[0]
+            ?.resolvedType.writtenPrettyType,
+        expected: undefined,
+      },
+    ],
+    [
+      "@returns drops a JSDoc type",
+      {
+        actual: interfaces.searchItems.comment?.blockTags?.find(
+          (tag) => tag.tag === "@returns",
+        )?.content,
+        expected: [{kind: "text", text: "the matched items"}],
+      },
+    ],
+    [
+      "@returns keeps a leading link",
+      {
+        actual: interfaces.countItems.comment?.blockTags
+          ?.find((tag) => tag.tag === "@returns")
+          ?.content?.map((part) => part.kind),
+        expected: ["inline-tag", "text"],
+      },
+    ],
+    [
+      "function return lists the members of a returned interface",
+      {
+        actual: (() => {
+          const functionReturn =
+            interfaces.searchWithTotal.resolvedType?.functionReturn
+          return {
+            args: functionReturn?.args?.map((arg) => [
+              arg.name,
+              arg.resolvedType.prettyType,
+              arg.comment?.summary?.[0]?.text,
+            ]),
+            prettyType: functionReturn?.resolvedType.prettyType,
+            referencedType: functionReturn?.resolvedType.referencedType,
+          }
+        })(),
+        expected: {
+          args: [
+            ["items", "T[]", "The matched items."],
+            ["total", "number", "The number of matches."],
+          ],
+          prettyType: "SearchResult<T>",
+          referencedType: "SearchResult",
+        },
+      },
+    ],
+    [
+      "function return of a primitive has no members",
+      {
+        actual: interfaces.countItems.resolvedType?.functionReturn,
+        expected: {
+          name: "returns",
+          resolvedType: {
+            baseType: "intrinsic",
+            name: "returns",
+            prettyType: "number",
+            type: "number",
+          },
+        },
+      },
+    ],
+    [
+      "arrow function declaration",
+      {
+        actual: interfaces.publicOnlyFunction.declaration,
+        expected: "function publicOnlyFunction(): number",
+      },
+    ],
   ]
 }
 

@@ -156,6 +156,12 @@ export interface SerializedType extends SerializedTypeBase {
    */
   functionParameters?: QuiPropDeclaration[]
   /**
+   * For function declarations, the return value as a prop declaration. Its
+   * type is printed as written in source, and the members of a returned
+   * documented interface are listed in `args`.
+   */
+  functionReturn?: QuiPropDeclaration
+  /**
    * The small object types considered for inlining, in the order they appear
    * in {@link prettyType}. Offsets index into {@link prettyType}.
    */
@@ -171,6 +177,14 @@ export interface SerializedType extends SerializedTypeBase {
   returnType?: string
   typeArgs?: SerializedType[] | undefined
   url?: string
+
+  /**
+   * For function parameters, the {@link prettyType} as written in source, with
+   * aliases and type arguments kept by name, such as `ValueOrFn<unknown>` in
+   * place of `unknown`. Only present when it differs from
+   * {@link collapsedPrettyType}, or from {@link prettyType} when that is absent.
+   */
+  writtenPrettyType?: string
 }
 
 export interface QuiPropDeclaration {
@@ -217,6 +231,13 @@ export interface AngularInstanceProperties {
 export interface QuiPropTypes
   extends Omit<QuiPropDeclaration, "resolvedType">, AngularInstanceProperties {
   /**
+   * For function declarations, the formatted declaration with its type
+   * parameters, such as `function useList<T>(props: ListProps<T>): List<T>`.
+   * Referenced types keep their names.
+   */
+  declaration?: string
+
+  /**
    * Props for all other cases. This may be undefined if the entity is an Angular
    * component, directive, or service.
    */
@@ -225,7 +246,7 @@ export interface QuiPropTypes
   resolvedType?: SerializedType
 
   /**
-   * The type parameters of a generic interface, such as `Key` in
+   * The type parameters of a generic interface or function, such as `Key` in
    * `FacetIndexConfig<Key extends string = 'id'>`.
    */
   typeParameters?: SerializedParameters[]

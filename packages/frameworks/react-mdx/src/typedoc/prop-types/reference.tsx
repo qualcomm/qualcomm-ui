@@ -15,7 +15,7 @@ import type {QuiPropDeclaration} from "@qualcomm-ui/typedoc-common"
 import {pascalCase} from "@qualcomm-ui/utils/change-case"
 
 import {DocsExternalLink} from "../docs-external-link.js"
-import {displayedType} from "../internal/prop-types.utils.js"
+import {displayedType, writtenType} from "../internal/prop-types.utils.js"
 import {useHighlightedReferences} from "../internal/use-highlighted-references.js"
 import {usePropsContext} from "../use-props-context.js"
 import {useTypeDocContext} from "../use-typedoc-context.js"
@@ -23,7 +23,7 @@ import {useTypeDocContext} from "../use-typedoc-context.js"
 interface Props {
   /**
    * Set to true to prevent reference types from expanding. This will cause them to
-   * render as the type reference name.
+   * render as written in source, keeping aliases and type arguments by name.
    */
   disableReferenceExpansion?: boolean | undefined
   prop: QuiPropDeclaration
@@ -74,16 +74,10 @@ export function Reference({disableReferenceExpansion, prop}: Props): ReactNode {
     )
   }
 
-  const {
-    docLink,
-    inheritDoc,
-    name,
-    reference,
-    referencedType,
-    referenceLink,
-    typeArgs,
-  } = prop.resolvedType
+  const {docLink, inheritDoc, name, reference, referenceLink, typeArgs} =
+    prop.resolvedType
   const {prettyType = "", type} = displayedType(prop.resolvedType, collapseRefs)
+  const unexpandedType = writtenType(prop.resolvedType) || name
 
   if (referenceLink) {
     if (inheritDoc) {
@@ -91,9 +85,7 @@ export function Reference({disableReferenceExpansion, prop}: Props): ReactNode {
         <pre className="qui-docs-code font-code-demo fit">
           <Link render={<RenderLink href={referenceLink} />}>
             {restPrefix}
-            {disableReferenceExpansion
-              ? referencedType || name
-              : prettyType || type}
+            {disableReferenceExpansion ? unexpandedType : prettyType || type}
           </Link>
         </pre>
       )
@@ -107,9 +99,7 @@ export function Reference({disableReferenceExpansion, prop}: Props): ReactNode {
         <pre className="qui-docs-code font-code-demo fit">
           <Link render={<RenderLink href={docLink} />}>
             {restPrefix}
-            {disableReferenceExpansion
-              ? referencedType || name
-              : prettyType || type}
+            {disableReferenceExpansion ? unexpandedType : prettyType || type}
           </Link>
         </pre>
       )
@@ -188,7 +178,7 @@ export function Reference({disableReferenceExpansion, prop}: Props): ReactNode {
       ) : (
         <CodeHighlight
           className="qui-docs-code fit"
-          code={`${dummyTypePrefix}${restPrefix}${disableReferenceExpansion ? referencedType || name : prettyType}`}
+          code={`${dummyTypePrefix}${restPrefix}${disableReferenceExpansion ? unexpandedType : prettyType}`}
           disableCopy
           highlightedReferences={references}
           language="tsx"

@@ -144,6 +144,19 @@ export function displayedType(
   }
 }
 
+/**
+ * The type of a function parameter as written in source, such as
+ * `ValueOrFn<unknown>` or `ListProps<T>`. Aliases, type arguments, and inlined
+ * refs keep their names.
+ */
+export function writtenType(resolvedType: SerializedType): string | undefined {
+  return (
+    resolvedType.writtenPrettyType ??
+    displayedType(resolvedType, true).prettyType ??
+    undefined
+  )
+}
+
 export function findFirstComponentJsdoc(
   names: string[],
   propContext: Record<string, QuiPropTypes>,
