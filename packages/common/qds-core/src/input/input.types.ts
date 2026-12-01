@@ -30,6 +30,18 @@ export interface QdsInputApiProps<IconType> {
   startIcon?: IconType
 }
 
+/**
+ * The input props that a surrounding component, such as a table toolbar, can
+ * pass down to the inputs within it. An input's own props take precedence.
+ */
+export interface QdsInputContextProps {
+  /**
+   * The size of the inputs within the surrounding component. Governs properties
+   * like font size, item padding, and icon sizes.
+   */
+  size?: QdsInputSize
+}
+
 type InputClasses = typeof inputClasses
 
 type PartName = AnatomyPartName<typeof qdsInputAnatomy>

@@ -25,7 +25,7 @@ export function TextInputFilterDemo(): ReactElement {
         onValueChange={setValue}
       >
         <FilterPanel.Filter filter={filters.buildPath}>
-          <TextInputFilter />
+          <TextInputFilter placeholder="Search build paths" />
         </FilterPanel.Filter>
       </FilterPanel.Root>
       {/* preview */}

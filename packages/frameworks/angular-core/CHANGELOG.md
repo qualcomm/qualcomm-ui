@@ -1,5 +1,28 @@
 # @qualcomm-ui/angular-core Changelog
 
+## 3.7.0
+
+Dec 1st, 2026
+
+### Features
+
+* [filter-panel]: add the Angular core filter panel ([72d9d2f](https://github.com/qualcomm/qualcomm-ui/commit/72d9d2f))
+* [filter-set]: add the Angular filter set ([3e227b9](https://github.com/qualcomm/qualcomm-ui/commit/3e227b9))
+* [radio]: add aria-label inputs to the radio group ([38fdf1b](https://github.com/qualcomm/qualcomm-ui/commit/38fdf1b))
+* [tree]: add aria-label inputs to the tree root ([b3c4cb4](https://github.com/qualcomm/qualcomm-ui/commit/b3c4cb4))
+
+### Code Refactoring
+
+* [collapsible]: add a root base without render strategy inputs ([67a9260](https://github.com/qualcomm/qualcomm-ui/commit/67a9260))
+
+### Bug Fixes
+
+* [slider]: show thumbs when the value is bound with Angular forms ([cf7733f](https://github.com/qualcomm/qualcomm-ui/commit/cf7733f))
+
+### Miscellaneous Chores
+
+* **deps:** update dependencies [@qualcomm-ui/core@1.16.1, @qualcomm-ui/utils@1.8.0, @qualcomm-ui/dom@1.3.6]
+
 ## 3.6.0
 
 Nov 24th, 2026

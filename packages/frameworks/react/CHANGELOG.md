@@ -1,5 +1,38 @@
 # @qualcomm-ui/react Changelog
 
+## 2.4.0
+
+Dec 1st, 2026
+
+### Features
+
+* [table-pagination]: add TablePagination, deprecate Table.Pagination ([c8ed34b](https://github.com/qualcomm/qualcomm-ui/commit/c8ed34b))
+* [table-toolbar]: size inputs in the toolbar to the table ([f83bfdd](https://github.com/qualcomm/qualcomm-ui/commit/f83bfdd))
+* [table-title-bar]: add TableTitleBar and deprecate Table.TitleBar ([64ee3b2](https://github.com/qualcomm/qualcomm-ui/commit/64ee3b2))
+* [input]: let surrounding components set the input size ([8c2b595](https://github.com/qualcomm/qualcomm-ui/commit/8c2b595))
+
+### Tests
+
+* [table-toolbar]: cover toolbar button and input sizes ([8823d80](https://github.com/qualcomm/qualcomm-ui/commit/8823d80))
+* [input]: cover input sizes from the input props context ([8c2ab21](https://github.com/qualcomm/qualcomm-ui/commit/8c2ab21))
+* [table-pagination]: cover useTablePagination from its new module ([65afdce](https://github.com/qualcomm/qualcomm-ui/commit/65afdce))
+
+### Bug Fixes
+
+* [table-filters]: use a fixed size for filter bar controls ([76692bf](https://github.com/qualcomm/qualcomm-ui/commit/76692bf))
+* [combobox]: frame the virtual list scroll container so its bottom border and scrollbar stay inside the frame ([54fd2ed](https://github.com/qualcomm/qualcomm-ui/commit/54fd2ed86e21ab0f90c31b0aff9cfba768630e9b))
+* [combobox]: accept `useFlushSync` in `virtualOptions`, and `virtualOptions` in the simple Combobox `contentProps` ([0281819](https://github.com/qualcomm/qualcomm-ui/commit/0281819248ff23fe074b716ce86126be1c2b01d5))
+* [combobox]: keep virtual list rows on screen while dragging the scrollbar or scrolling fast, instead of showing a blank list ([6213bb2](https://github.com/qualcomm/qualcomm-ui/commit/6213bb2158ec776eebcd6b7f78634e04a61e7123))
+* [collapsible]: let a controlled closed state override defaultOpen ([ad90e93](https://github.com/qualcomm/qualcomm-ui/commit/ad90e93))
+
+### Performance Improvements
+
+* [combobox]: memoise virtual rows and render more rows ahead, so fast scrolling through long lists no longer shows blank frames ([0281819](https://github.com/qualcomm/qualcomm-ui/commit/0281819248ff23fe074b716ce86126be1c2b01d5))
+
+### Miscellaneous Chores
+
+* **deps:** update dependencies [@qualcomm-ui/qds-core@2.3.0, @qualcomm-ui/core@1.16.1, @qualcomm-ui/utils@1.8.0, @qualcomm-ui/react-core@1.12.1]
+
 ## 2.3.0
 
 Nov 24th, 2026

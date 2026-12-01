@@ -82,7 +82,7 @@ export function FilterPanelFilterCountsDemo(): ReactElement {
         {...facetProps}
       >
         <FilterPanel.Filter filter={filters.name}>
-          <TextInputFilter />
+          <TextInputFilter placeholder="Search by name" />
         </FilterPanel.Filter>
         <FilterPanel.Filter filter={filters.status}>
           <CheckboxGroupFilter />

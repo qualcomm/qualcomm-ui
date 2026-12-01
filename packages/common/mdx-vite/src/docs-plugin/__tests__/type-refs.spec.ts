@@ -12,6 +12,7 @@ const refs: Record<string, SerializedRef> = {
   DateValue: {prettyType: "type DateValue = CalendarDate"},
   ListFilterDefinition: {prettyType: "interface ListFilterDefinition {}"},
   Unused: {prettyType: "interface Unused {}"},
+  ValueOrFn: {prettyType: "type ValueOrFn<T> = T | ((prev: T) => T)"},
 }
 
 const pageProps: Record<string, QuiPropTypes> = {
@@ -38,13 +39,37 @@ const pageProps: Record<string, QuiPropTypes> = {
       },
     ],
   },
+  setValue: {
+    name: "setValue",
+    resolvedType: {
+      functionParameters: [
+        {
+          name: "updater",
+          resolvedType: {
+            name: "updater",
+            prettyType: "unknown",
+            type: "unknown",
+            writtenPrettyType: "ValueOrFn<unknown>",
+          },
+        },
+      ],
+      name: "setValue",
+      prettyType: "(updater: unknown) => void",
+      type: "signature",
+    },
+  },
 }
 
 describe("selectTypeRefs", () => {
   test("selects the refs that displayed types name", () => {
     expect(
       Object.keys(selectTypeRefs({"/picker": pageProps}, refs)).sort(),
-    ).toEqual(["AutoUpdateOptions", "DateValue", "ListFilterDefinition"])
+    ).toEqual([
+      "AutoUpdateOptions",
+      "DateValue",
+      "ListFilterDefinition",
+      "ValueOrFn",
+    ])
   })
 
   test("pages without doc props select no refs", () => {

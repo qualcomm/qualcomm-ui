@@ -207,10 +207,13 @@ Border radius replacements apply only to `--border-radius-*`:
 
 Packages: `@qualcomm-ui/react`
 
-| Codemod              | Versions                     | Description                                                                                                                                            |
-| -------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `emphasis-props`     | `@qualcomm-ui/react` v1 → v2 | Replaces the deprecated `variant` prop of Slider and SegmentedControl with `emphasis`, deprecated `emphasis` values, and deprecated variant type names |
-| `inline-icon-button` | `@qualcomm-ui/react` v1 → v2 | Replaces the deprecated InlineIconButton with the compact ghost IconButton (`<IconButton density="compact" variant="ghost">`)                          |
+| Codemod              | Versions                     | Description                                                                                                                                                                                                                        |
+| -------------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `emphasis-props`     | `@qualcomm-ui/react` v1 → v2 | Replaces the deprecated `variant` prop of Slider and SegmentedControl with `emphasis`, deprecated `emphasis` values, and deprecated variant type names                                                                             |
+| `inline-icon-button` | `@qualcomm-ui/react` v1 → v2 | Replaces the deprecated InlineIconButton with the compact ghost IconButton (`<IconButton density="compact" variant="ghost">`)                                                                                                      |
+| `table-toolbar`      | `@qualcomm-ui/react` v2      | Replaces the deprecated `Table.ActionBar` with `TableToolbar.Root` and wraps its children in `TableToolbar.Start`                                                                                                                  |
+| `table-pagination`   | `@qualcomm-ui/react` v2      | Replaces the deprecated `Table.Pagination` with `TablePagination` and moves `TablePaginationProps`, `useTablePagination`, and `UseTablePaginationOptions` from `@qualcomm-ui/react/table` to `@qualcomm-ui/react/table-pagination` |
+| `table-title-bar`    | `@qualcomm-ui/react` v2      | Replaces the deprecated `Table.TitleBar` with `TableTitleBar.Root` and moves `TableTitleBarProps` to `TableTitleBarRootProps` from `@qualcomm-ui/react/table-title-bar`                                                            |
 
 Run the migration:
 
@@ -218,7 +221,11 @@ Run the migration:
 npx @qualcomm-ui/codemod@latest migrate react
 ```
 
-The deprecated props, values, types, and InlineIconButton remain supported in v2. Run both codemods before or after upgrading. Detected v1 dependencies are updated to v2 in `package.json`. Running them again makes no changes.
+The deprecated props, values, types, InlineIconButton, `Table.ActionBar`, `Table.Pagination`, `Table.TitleBar`, and the pagination exports of `@qualcomm-ui/react/table` remain supported in v2. Run all five codemods before or after upgrading. Detected v1 dependencies are updated to v2 in `package.json`. Running them again makes no changes.
+
+`table-toolbar` requires `TableToolbar`, added to `@qualcomm-ui/react` in 2.3.0. `table-pagination` and `table-title-bar` require `@qualcomm-ui/react/table-pagination` and `@qualcomm-ui/react/table-title-bar`, added in the minor release after 2.3.0. The migration does not update 2.x ranges, and it bumps a v1 `~` range to `~2.0.0`, which stays on 2.0.x. Projects on an earlier release, or with a `~2.0.0` range after the bump, must update the `@qualcomm-ui/react` range in `package.json` to allow these releases, or the new imports will not resolve.
+
+All five codemods scan ts, tsx, mts, cts, js, jsx, mjs, and cjs files. They ignore `node_modules`, `dist`, `build`, `coverage`, and `.react-router`. Edits preserve formatting. New attributes go on their own lines when the element's attributes are already on separate lines. Edited props are not re-sorted, and edited code is not reformatted, so run your formatter afterward.
 
 #### emphasis-props
 
@@ -271,7 +278,64 @@ It reports the following for manual update instead of rewriting them:
 
 `Menu.InlineIconButton` is not deprecated and is not rewritten. Spread props are not rewritten. A spread containing InlineIconButton's `variant` fails type checking against IconButton. CSS targeting InlineIconButton classes or data attributes is not rewritten. Update it manually.
 
-Both codemods scan ts, tsx, mts, cts, js, jsx, mjs, and cjs files. They ignore `node_modules`, `dist`, `build`, `coverage`, and `.react-router`. Edits preserve formatting. New attributes go on their own lines when the element's attributes are already on separate lines. Edited props are not re-sorted, so run your formatter afterward.
+#### table-toolbar
+
+`table-toolbar` matches `Table` imported from `@qualcomm-ui/react/table`, including aliased imports. A `Table` from another library and shadowed local bindings are ignored.
+
+`<Table.ActionBar>` becomes `<TableToolbar.Root>`, and its props stay on Root. Its children are wrapped in `<TableToolbar.Start>`. TableToolbar.Root lays out its children with `justify-content: space-between`, so unwrapped children would spread across the toolbar. Start keeps them start-aligned, matching the old action bar. Multiline children are indented one level, unless they contain a string or template literal that spans lines. Self-closing and empty elements are not wrapped.
+
+Layout utilities on the old action bar that spaced its children, such as `gap-*`, stay on Root and now space Start and End. Move them to `TableToolbar.Start` manually.
+
+It imports `TableToolbar` from `@qualcomm-ui/react/table-toolbar` after the Table import, merging into an existing import. An existing `TableToolbar` import, aliased or not, is reused. If another declaration uses `TableToolbar`, the import is aliased to `QuiTableToolbar`. `typeof Table.ActionBar` becomes `typeof TableToolbar.Root`. When `Table.ActionBar` only appears in type queries, `TableToolbar` is imported type-only.
+
+`TableActionBarProps` is renamed to `TableToolbarRootProps`, including its references, and its import moves to `@qualcomm-ui/react/table-toolbar`. Aliased imports keep their local name. An existing `TableToolbarRootProps` import, aliased or not, is reused. If another declaration uses `TableToolbarRootProps`, the import keeps the old local name (`TableToolbarRootProps as TableActionBarProps`).
+
+It reports the following for manual update:
+
+- `Table.ActionBar` used outside JSX, such as passing it as a value. It is renamed, but its children can't be wrapped. Wrap them in `TableToolbar.Start` where it's rendered.
+- A `Table.ActionBar` element with no `Table.Root` ancestor in the same file. It is renamed. `TableToolbar.Root` reads the table root context and throws outside `Table.Root`, which `Table.ActionBar` didn't. Check that it's rendered within one.
+- Namespace imports of `@qualcomm-ui/react/table` (`ns.Table.ActionBar`, `ns.TableActionBarProps`). They are left unchanged.
+- Re-exports of `TableActionBarProps` from `@qualcomm-ui/react/table`. They are left unchanged.
+
+Button and IconButton default to `size="md"`, including inside `Table.ActionBar`. Inside `TableToolbar.Root`, they default to `size="sm"` in `sm` and `md` tables and to `size="md"` in `lg` tables. Tables default to `md`. An explicit `size` takes precedence, so buttons without one render smaller in `sm` and `md` tables. The codemod does not add `size`. Set `size="md"` on buttons that should keep their previous size.
+
+CSS targeting `.qui-table__action-bar` is not rewritten. Update it to target `.qui-table__toolbar-root` manually.
+
+#### table-pagination
+
+`table-pagination` matches `Table` the same way as `table-toolbar`. `<Table.Pagination>` becomes `<TablePagination>`. Props and children are kept as is, with no wrapping. `typeof Table.Pagination` becomes `typeof TablePagination`.
+
+`TablePaginationProps`, `useTablePagination`, and `UseTablePaginationOptions` keep their names and local aliases. They move with `TablePagination` into one `@qualcomm-ui/react/table-pagination` import, added the same way as the `table-toolbar` import. This includes reusing an existing `TablePagination` import and importing it type-only when `Table.Pagination` only appears in type queries. If another declaration uses `TablePagination`, such as a wrapper component, the import is aliased to `QuiTablePagination`.
+
+It reports the following for manual update:
+
+- A `Table.Pagination` element with no `Table.Root` ancestor in the same file. It is renamed. Like `TableToolbar.Root`, `TablePagination` throws outside `Table.Root`, which `Table.Pagination` didn't. Check that it's rendered within one.
+- `Table.Pagination` used outside JSX, such as passing it as a value. It is renamed, but the codemod can't check whether it's rendered within `Table.Root`.
+- Namespace imports of `@qualcomm-ui/react/table` (`ns.Table.Pagination`, `ns.useTablePagination`). They are left unchanged.
+- Re-exports of the moved names from `@qualcomm-ui/react/table`. They are left unchanged.
+
+`TablePagination` sets the Pagination `size` from the table size, `md` in `lg` tables and `sm` otherwise. Pagination defaults to `sm`, so only `lg` tables change. An explicit `size` takes precedence. The codemod does not add `size`. Set `size="sm"` on `TablePagination` in `lg` tables to keep the previous size.
+
+The `.qui-table__pagination` class is unchanged.
+
+#### table-title-bar
+
+`table-title-bar` matches `Table` and adds its import the same way as `table-toolbar`. `<Table.TitleBar>` becomes `<TableTitleBar.Root>`, and `typeof Table.TitleBar` becomes `typeof TableTitleBar.Root`. If another declaration uses `TableTitleBar`, the import is aliased to `QuiTableTitleBar`. `TableTitleBarProps` is renamed to `TableTitleBarRootProps` and moved to `@qualcomm-ui/react/table-title-bar` the same way as `TableActionBarProps`.
+
+Props and children are kept as is. Children are not wrapped in `TableTitleBar.Heading`. Add `TableTitleBar.Heading` and `TableTitleBar.Description` manually to get typography that follows the table size.
+
+`TableTitleBar.Root` lays out its children in a column, where `Table.TitleBar` was a plain block. Inline siblings, such as text next to a badge, now stack. Wrap them in one element or in `TableTitleBar.Heading`.
+
+`TableTitleBar.Root` has padding and a bottom border. Padding and borders added to the old title bar or its content can duplicate them. Remove them manually.
+
+It reports the following for manual update:
+
+- A `Table.TitleBar` element with no `Table.Root` ancestor in the same file. It is renamed. Like `TableToolbar.Root`, `TableTitleBar.Root` throws outside `Table.Root`, which `Table.TitleBar` didn't. Check that it's rendered within one.
+- `Table.TitleBar` used outside JSX, such as passing it as a value. It is renamed, but the codemod can't check whether it's rendered within `Table.Root`.
+- Namespace imports of `@qualcomm-ui/react/table` (`ns.Table.TitleBar`, `ns.TableTitleBarProps`). They are left unchanged.
+- Re-exports of `TableTitleBarProps` from `@qualcomm-ui/react/table`. They are left unchanged.
+
+CSS targeting `.qui-table__title-bar` is not rewritten. Update it to target `.qui-table__title-bar-root` manually.
 
 ### angular
 

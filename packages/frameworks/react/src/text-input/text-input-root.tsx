@@ -20,6 +20,7 @@ import {
 import {
   QdsInputContextProvider,
   type QdsReactInputApiProps,
+  useInputPropsContext,
 } from "@qualcomm-ui/react/input"
 import {mergeProps} from "@qualcomm-ui/utils/merge-props"
 
@@ -40,10 +41,12 @@ export interface TextInputRootProps
 export function TextInputRoot({
   children,
   endIcon,
-  size,
+  size: sizeProp,
   startIcon,
   ...props
 }: TextInputRootProps): ReactElement {
+  const inputDefaults = useInputPropsContext()
+  const size = sizeProp ?? inputDefaults?.size
   const [textInputProps, localProps] = splitTextInputProps(props)
   const context = useTextInput(textInputProps)
 

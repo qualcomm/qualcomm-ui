@@ -1,5 +1,21 @@
 # @qualcomm-ui/react-mdx Changelog
 
+## 3.6.0
+
+Dec 1st, 2026
+
+### Features
+
+* [typedoc]: show function signatures and returns in the parameter table ([7d44542](https://github.com/qualcomm/qualcomm-ui/commit/7d44542))
+
+### Bug Fixes
+
+* [spoiler]: use the body bold font for the trigger ([ebf0a40](https://github.com/qualcomm/qualcomm-ui/commit/ebf0a40))
+
+### Miscellaneous Chores
+
+* **deps:** update dependencies [@qualcomm-ui/react@2.4.0, @qualcomm-ui/core@1.16.1, @qualcomm-ui/utils@1.8.0, @qualcomm-ui/react-core@1.12.1, @qualcomm-ui/mdx-common@2.8.1]
+
 ## 3.5.1
 
 Nov 24th, 2026

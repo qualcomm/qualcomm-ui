@@ -16,6 +16,7 @@ import {
 import {
   applyEdits,
   type Edit,
+  getImportedLocals,
   getTopLevelBindings,
   moveNamedImports,
   parseSource,
@@ -36,33 +37,6 @@ const RENAMES: Readonly<Record<string, string>> = {
 }
 
 const REPLACEMENT_NAMES = new Set(Object.values(RENAMES))
-
-/**
- * Returns the local names of the named imports of `module`, keyed by export
- * name. Type-only imports are included only when `includeTypes` is set.
- */
-function getImportedLocals(
-  sourceFile: SourceFile,
-  module: string,
-  includeTypes: boolean,
-): Map<string, string> {
-  const locals = new Map<string, string>()
-  for (const decl of sourceFile.getImportDeclarations()) {
-    if (decl.getModuleSpecifierValue() !== module) {
-      continue
-    }
-    for (const specifier of decl.getNamedImports()) {
-      if (!includeTypes && (decl.isTypeOnly() || specifier.isTypeOnly())) {
-        continue
-      }
-      locals.set(
-        specifier.getName(),
-        specifier.getAliasNode()?.getText() ?? specifier.getName(),
-      )
-    }
-  }
-  return locals
-}
 
 /**
  * Whether the reference is a JSX tag name or a type query (`typeof X`), the

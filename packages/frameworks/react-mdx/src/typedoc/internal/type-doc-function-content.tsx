@@ -12,46 +12,78 @@ import {ExternalLink} from "lucide-react"
 
 import {CodeHighlight} from "@qualcomm-ui/react-mdx/code-highlight"
 import {Github} from "@qualcomm-ui/react-mdx/icons"
-import {
-  SpoilerContent,
-  SpoilerRoot,
-  SpoilerSummary,
-} from "@qualcomm-ui/react-mdx/spoiler"
+import {dummyTypePrefix} from "@qualcomm-ui/react-mdx/shiki"
 import {Link} from "@qualcomm-ui/react/link"
-import type {QuiComment, SerializedType} from "@qualcomm-ui/typedoc-common"
+import type {
+  QuiComment,
+  SerializedParameters,
+  SerializedType,
+} from "@qualcomm-ui/typedoc-common"
 import {mergeProps} from "@qualcomm-ui/utils/merge-props"
 
 import {
   PropDescriptionBlockTags,
+  PropDescriptionFunctionArgs,
   PropDescriptionSummary,
 } from "../prop-description/index.js"
 import {usePropsLayoutContext} from "../use-props-layout-context.js"
-import {useTypeDocContext} from "../use-typedoc-context.js"
 
 import {FunctionParamsList} from "./function-params-list.js"
 import {FunctionParamsTable} from "./function-params-table.js"
-import {FunctionReturns} from "./function-returns.js"
+import {getFunctionReturn} from "./function-params-utils.js"
 import {displayedType} from "./prop-types.utils.js"
-import {useHighlightedReferences} from "./use-highlighted-references.js"
 
 export interface TypeDocFunctionContentProps extends Omit<
   ComponentPropsWithRef<"div">,
   "children"
 > {
   comment?: QuiComment
+
+  /**
+   * The formatted declaration of the function, such as
+   * `function useList<T>(props: ListProps<T>): List<T>`. Falls back to the
+   * arrow form of {@link resolvedType} when absent.
+   */
+  declaration?: string
+
+  /**
+   * Render the members of object parameters as collapsible nested rows.
+   *
+   * @default false
+   */
+  expandObjectParams?: boolean
+
+  /**
+   * Render the members of an object return type as collapsible nested rows.
+   *
+   * @default true
+   */
+  expandObjectReturn?: boolean
+
   resolvedType: SerializedType
+
+  typeParameters?: SerializedParameters[]
 }
 
 export function TypeDocFunctionContent({
   comment,
+  declaration,
+  expandObjectParams = false,
+  expandObjectReturn = true,
   resolvedType,
+  typeParameters,
   ...props
 }: TypeDocFunctionContentProps): ReactNode {
   const parameters = resolvedType.functionParameters ?? []
   const {propsLayout} = usePropsLayoutContext()
-  const {collapseRefs} = useTypeDocContext()
-  const references = useHighlightedReferences()
-  const {prettyType} = displayedType(resolvedType, collapseRefs)
+  // refs keep their names, matching how the signature is written in source.
+  const arrowSignature = displayedType(resolvedType, true).prettyType
+  // the arrow form only highlights as a type, so it needs the dummy prefix.
+  const signature = declaration
+    ? declaration
+    : arrowSignature
+      ? `${dummyTypePrefix}${arrowSignature}`
+      : undefined
 
   const {descriptionComment, exampleTags, returnsTag} = useMemo(() => {
     const blockTags = comment?.blockTags ?? []
@@ -74,6 +106,11 @@ export function TypeDocFunctionContent({
       returnsTag: returns,
     }
   }, [comment])
+
+  const functionReturn = useMemo(
+    () => getFunctionReturn(resolvedType, returnsTag),
+    [resolvedType, returnsTag],
+  )
 
   return (
     <div {...mergeProps({className: "doc-function__root"}, props)}>
@@ -101,44 +138,43 @@ export function TypeDocFunctionContent({
         </Link>
       ) : null}
 
-      {parameters.length ? (
+      {signature ? (
+        <div className="doc-function__signature">
+          <CodeHighlight code={signature} disableCopy language="tsx" />
+          {typeParameters?.some((parameter) => parameter.summary?.length) ? (
+            <PropDescriptionFunctionArgs functionArgs={typeParameters} />
+          ) : null}
+        </div>
+      ) : null}
+
+      {parameters.length || functionReturn ? (
         propsLayout === "table" ? (
           <>
             <div className="docs-table__wrapper">
               <FunctionParamsTable
+                expandObjectParams={expandObjectParams}
+                expandObjectReturn={expandObjectReturn}
+                functionReturn={functionReturn}
                 params={parameters}
-                returns={
-                  <FunctionReturns
-                    resolvedType={resolvedType}
-                    returnsTag={returnsTag}
-                  />
-                }
               />
             </div>
             <div className="docs-list-wrapper">
-              <FunctionParamsList params={parameters} />
+              <FunctionParamsList
+                expandObjectParams={expandObjectParams}
+                expandObjectReturn={expandObjectReturn}
+                functionReturn={functionReturn}
+                params={parameters}
+              />
             </div>
           </>
         ) : (
-          <FunctionParamsList params={parameters} />
+          <FunctionParamsList
+            expandObjectParams={expandObjectParams}
+            expandObjectReturn={expandObjectReturn}
+            functionReturn={functionReturn}
+            params={parameters}
+          />
         )
-      ) : null}
-
-      {prettyType ? (
-        <div className="doc-function__signature">
-          <SpoilerRoot>
-            <SpoilerSummary>Signature</SpoilerSummary>
-            <SpoilerContent>
-              <CodeHighlight
-                className="doc-function__signature"
-                code={prettyType}
-                disableCopy
-                highlightedReferences={references}
-                language="tsx"
-              />
-            </SpoilerContent>
-          </SpoilerRoot>
-        </div>
       ) : null}
 
       {exampleTags.length ? (

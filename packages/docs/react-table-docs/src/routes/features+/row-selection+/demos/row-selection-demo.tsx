@@ -13,12 +13,12 @@ import {Button} from "@qualcomm-ui/react/button"
 import {Checkbox} from "@qualcomm-ui/react/checkbox"
 import {Pagination} from "@qualcomm-ui/react/pagination"
 import {ProgressRing} from "@qualcomm-ui/react/progress-ring"
+import {flexRender, Table, useReactTable} from "@qualcomm-ui/react/table"
 import {
-  flexRender,
-  Table,
-  useReactTable,
+  TablePagination,
   useTablePagination,
-} from "@qualcomm-ui/react/table"
+} from "@qualcomm-ui/react/table-pagination"
+import {TableToolbar} from "@qualcomm-ui/react/table-toolbar"
 import {TextInput} from "@qualcomm-ui/react/text-input"
 
 import {type User, useUserData} from "./use-data"
@@ -132,19 +132,23 @@ export function RowSelectionDemo() {
   return (
     <div className="flex w-full flex-col gap-4 p-2">
       <Table.Root>
-        <Table.ActionBar>
-          <TextInput
-            aria-label="Search every column"
-            className="w-56"
-            onValueChange={setGlobalFilter}
-            placeholder="Search every column..."
-            value={globalFilter}
-          />
-          <Button onClick={() => void refreshData()} variant="outline">
-            Refresh Data
-          </Button>
-          {isFetching ? <ProgressRing size="xs" /> : null}
-        </Table.ActionBar>
+        <TableToolbar.Root>
+          <TableToolbar.Start>
+            <TextInput
+              aria-label="Search every column"
+              className="w-56"
+              onValueChange={setGlobalFilter}
+              placeholder="Search every column..."
+              value={globalFilter}
+            />
+          </TableToolbar.Start>
+          <TableToolbar.End>
+            {isFetching ? <ProgressRing size="xs" /> : null}
+            <Button onClick={() => void refreshData()} variant="outline">
+              Refresh Data
+            </Button>
+          </TableToolbar.End>
+        </TableToolbar.Root>
         <Table.ScrollContainer>
           <Table.Table>
             <Table.Header>
@@ -188,7 +192,7 @@ export function RowSelectionDemo() {
             </Table.Body>
           </Table.Table>
         </Table.ScrollContainer>
-        <Table.Pagination {...paginationProps}>
+        <TablePagination {...paginationProps}>
           <Pagination.PageMetadata>
             {({count, pageEnd, pageStart}) => (
               <>
@@ -197,7 +201,7 @@ export function RowSelectionDemo() {
             )}
           </Pagination.PageMetadata>
           <Pagination.PageButtons />
-        </Table.Pagination>
+        </TablePagination>
       </Table.Root>
 
       <Button

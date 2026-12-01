@@ -115,9 +115,11 @@ interface DataTableProps {
 function DataTable({isLoading, isRefetching, table}: DataTableProps) {
   return (
     <Table.Root>
-      <Table.ActionBar>
-        {isRefetching ? <ProgressRing size="xs" /> : null}
-      </Table.ActionBar>
+      <TableToolbar.Root>
+        <TableToolbar.End>
+          {isRefetching ? <ProgressRing size="xs" /> : null}
+        </TableToolbar.End>
+      </TableToolbar.Root>
 
       <Table.ScrollContainer>{/* ...rest of example */}</Table.ScrollContainer>
     </Table.Root>
@@ -133,24 +135,21 @@ Our designer has finished the next feature and wants to add some actions above t
 
 ```tsx
 interface DataTableProps {
-  actionBar?: ReactNode
   isLoading?: boolean
   isRefetching?: boolean
   table: TableInstance
+  toolbar?: ReactNode
 }
 
-function DataTable({
-  actionBar,
-  isLoading,
-  isRefetching,
-  table,
-}: DataTableProps) {
+function DataTable({isLoading, isRefetching, table, toolbar}: DataTableProps) {
   return (
     <Table.Root>
-      <Table.ActionBar>
-        {isRefetching ? <ProgressRing size="xs" /> : null}
-        {actionBar}
-      </Table.ActionBar>
+      <TableToolbar.Root>
+        {toolbar}
+        <TableToolbar.End>
+          {isRefetching ? <ProgressRing size="xs" /> : null}
+        </TableToolbar.End>
+      </TableToolbar.Root>
 
       <Table.ScrollContainer>{/* ...rest of example */}</Table.ScrollContainer>
     </Table.Root>
@@ -160,7 +159,7 @@ function DataTable({
 
 ### Cornered
 
-But now we've painted ourselves into a corner. The `actionBar` prop conflicts with the refetch indicator, which was previously positioned in the same `Table.ActionBar` that the new workflow needs.
+But now we've painted ourselves into a corner. The `toolbar` prop conflicts with the refetch indicator, which was previously positioned in the same `TableToolbar.End` group that the new workflow's actions need.
 
 At this point, `DataTable` is too generic in some ways and too specific in others. Adding another feature means changing the shared component or working around it. The more components that use the single abstraction, the more risk each change brings. There are better ways to manage complexity and reuse.
 

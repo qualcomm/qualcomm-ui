@@ -13,12 +13,12 @@ import {ActionGroup} from "@qualcomm-ui/react/action-group"
 import {Button} from "@qualcomm-ui/react/button"
 import {Pagination} from "@qualcomm-ui/react/pagination"
 import {ProgressRing} from "@qualcomm-ui/react/progress-ring"
+import {flexRender, Table, useReactTable} from "@qualcomm-ui/react/table"
 import {
-  flexRender,
-  Table,
-  useReactTable,
+  TablePagination,
   useTablePagination,
-} from "@qualcomm-ui/react/table"
+} from "@qualcomm-ui/react/table-pagination"
+import {TableToolbar} from "@qualcomm-ui/react/table-toolbar"
 import {TextInput} from "@qualcomm-ui/react/text-input"
 
 import {type User, useUserData} from "./use-data"
@@ -86,26 +86,24 @@ export function PaginationClientSideDemo() {
   return (
     <div className="flex w-full flex-col gap-4">
       <Table.Root>
-        <Table.ActionBar>
-          <TextInput
-            className="w-56"
-            inputProps={{
-              "aria-label": "Global filter",
-            }}
-            placeholder="Search..."
-            size="sm"
-            startIcon={Search}
-            value={globalFilter}
-          />
-          <Button
-            onClick={() => void regenerateData()}
-            size="sm"
-            variant="outline"
-          >
-            Regenerate
-          </Button>
-          {isFetching ? <ProgressRing size="xs" /> : null}
-        </Table.ActionBar>
+        <TableToolbar.Root>
+          <TableToolbar.Start>
+            <TextInput
+              aria-label="Global filter"
+              className="w-56"
+              onValueChange={setGlobalFilter}
+              placeholder="Search..."
+              startIcon={Search}
+              value={globalFilter}
+            />
+          </TableToolbar.Start>
+          <TableToolbar.End>
+            {isFetching ? <ProgressRing size="xs" /> : null}
+            <Button onClick={() => void regenerateData()} variant="outline">
+              Regenerate
+            </Button>
+          </TableToolbar.End>
+        </TableToolbar.Root>
         <Table.ScrollContainer>
           <Table.Table>
             <Table.Header>
@@ -149,7 +147,7 @@ export function PaginationClientSideDemo() {
             </Table.Body>
           </Table.Table>
         </Table.ScrollContainer>
-        <Table.Pagination {...paginationProps}>
+        <TablePagination {...paginationProps}>
           <Pagination.PageMetadata>
             {({count, pageEnd, pageStart}) => (
               <>
@@ -163,7 +161,7 @@ export function PaginationClientSideDemo() {
               <Pagination.PageSizeLabel>Page size</Pagination.PageSizeLabel>
             </Pagination.PageSize>
           </ActionGroup>
-        </Table.Pagination>
+        </TablePagination>
       </Table.Root>
 
       <CodeHighlight

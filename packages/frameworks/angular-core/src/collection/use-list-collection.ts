@@ -28,6 +28,7 @@ export interface UseListCollectionProps<T> extends Omit<
    * @option `endsWith` - Checks if string ends with substring using locale-aware exact matching
    * @option `startsWith` - Checks if string starts with substring using locale-aware exact matching
    * @option `fuzzyContains` - Checks if string contains substring within Levenshtein distance threshold
+   * @option `simpleContains` - Checks if string contains substring, ignoring case and accents. Faster than `contains` on long lists, but not locale-aware
    */
   filter:
     | keyof FilterReturn
