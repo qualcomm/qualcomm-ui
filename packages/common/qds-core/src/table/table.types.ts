@@ -187,7 +187,7 @@ export interface QdsTableActionBarBindings {
 }
 
 /**
- * @deprecated in next-release, replaced by
+ * @deprecated in 2.3.0, replaced by
  * {@link QdsTableTitleBarRootBindings}. Will be removed in the next major
  * version.
  */
@@ -315,7 +315,7 @@ export interface QdsTableApi {
   getScrollContainerBindings(): QdsTableScrollContainerBindings
   getTableBindings(): QdsTableTableBindings
   /**
-   * @deprecated in next-release, replaced by
+   * @deprecated in 2.3.0, replaced by
    * {@link QdsTableRootApi.getTitleBarBindings}. Will be removed in the next
    * major version.
    */

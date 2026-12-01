@@ -1,5 +1,21 @@
 # @qualcomm-ui/utils Changelog
 
+## 1.8.0
+
+Dec 1st, 2026
+
+### Features
+
+* [filter]: add simpleContains, a faster case- and accent-insensitive matcher for long lists ([44b9d46](https://github.com/qualcomm/qualcomm-ui/commit/44b9d466d627f010ee1ac46becaaec6d955b5035))
+
+### Performance Improvements
+
+* [filter]: read the collator options once per filter instead of on every comparison ([81fdc95](https://github.com/qualcomm/qualcomm-ui/commit/81fdc953c55526cdb492fdb8c1fde25bf390ee56))
+
+### Bug Fixes
+
+* [use-filter]: keep the same filter across renders when the options are passed inline ([57327eb](https://github.com/qualcomm/qualcomm-ui/commit/57327ebf6d17c000bf9e300d120d3e3fb3fc74ca))
+
 ## 1.7.0
 
 Nov 24th, 2026

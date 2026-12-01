@@ -1,5 +1,17 @@
 # @qualcomm-ui/typescoop
 
+## 1.2.0
+
+Dec 1st, 2026
+
+### Features
+
+* [serializer]: document function declarations, type parameters, and returns ([15b791c](https://github.com/qualcomm/qualcomm-ui/commit/15b791c))
+
+### Miscellaneous Chores
+
+* **deps:** update dependencies [@qualcomm-ui/typedoc-common@1.3.0]
+
 ## 1.1.0
 
 Nov 23rd, 2026

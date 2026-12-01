@@ -59,7 +59,7 @@ export abstract class CoreTreeRootBaseDirective<T extends TreeNode = TreeNode>
   /**
    * Accessible name of the tree. Use when the tree has no `q-tree-label`.
    *
-   * @since next-release
+   * @since 3.7.0
    *
    * @default "Tree View"
    */
@@ -71,7 +71,7 @@ export abstract class CoreTreeRootBaseDirective<T extends TreeNode = TreeNode>
    * ID of an external element that labels the tree. Takes precedence over
    * {@link ariaLabel} and the `q-tree-label` element.
    *
-   * @since next-release
+   * @since 3.7.0
    */
   readonly ariaLabelledby = input<string | undefined>(undefined, {
     alias: "aria-labelledby",
