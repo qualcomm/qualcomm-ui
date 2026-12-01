@@ -7,22 +7,25 @@ import {
   createAngularTable,
   TableModule,
 } from "@qualcomm-ui/angular/table"
+import {TableToolbarModule} from "@qualcomm-ui/angular/table-toolbar"
 import {getCoreRowModel} from "@qualcomm-ui/core/table"
 
 import {columns, createUserQuery, type User} from "./data"
 
 @Component({
-  imports: [TableModule, ButtonModule, ProgressRingModule],
+  imports: [TableModule, TableToolbarModule, ButtonModule, ProgressRingModule],
   selector: "column-grouping-demo",
   template: `
     <div q-table-root>
-      <div q-table-action-bar>
-        <button q-button variant="outline" (click)="query.refetch()">
-          Regenerate
-        </button>
-        @if (query.isFetching()) {
-          <div q-progress-ring size="xs"></div>
-        }
+      <div q-table-toolbar-root>
+        <div q-table-toolbar-end>
+          @if (query.isFetching()) {
+            <div q-progress-ring size="xs"></div>
+          }
+          <button q-button variant="outline" (click)="query.refetch()">
+            Regenerate
+          </button>
+        </div>
       </div>
       <div q-table-scroll-container>
         <table q-table-table>

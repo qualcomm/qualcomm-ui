@@ -15,6 +15,7 @@ import {
   provideQdsInputContext,
   type QdsAngularInputApiProps,
   QdsInputContextService,
+  useQdsInputPropsContext,
 } from "@qualcomm-ui/angular/input"
 import {createQdsInputApi, type QdsInputSize} from "@qualcomm-ui/qds-core/input"
 
@@ -64,6 +65,18 @@ export class PasswordInputRootDirective
 
   protected readonly qdsInputService = inject(QdsInputContextService)
 
+  protected readonly inputPropsContext = useQdsInputPropsContext({
+    optional: true,
+  })
+
+  /**
+   * The input's own size, falling back to the size set by a surrounding
+   * component, such as a table toolbar.
+   */
+  protected readonly resolvedSize = computed(
+    () => this.size() ?? this.inputPropsContext?.()?.size,
+  )
+
   constructor() {
     super()
     this.trackBindings.extendWith(() =>
@@ -77,7 +90,7 @@ export class PasswordInputRootDirective
     this.qdsInputService.init(
       computed(() =>
         createQdsInputApi(
-          {size: this.size(), startIcon: this.startIcon()},
+          {size: this.resolvedSize(), startIcon: this.startIcon()},
           normalizeProps,
         ),
       ),

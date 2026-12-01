@@ -23,6 +23,7 @@ import {
   provideQdsInputContext,
   type QdsAngularInputApiProps,
   QdsInputContextService,
+  useQdsInputPropsContext,
 } from "@qualcomm-ui/angular/input"
 import {createQdsFileUploadApi} from "@qualcomm-ui/qds-core/file-upload"
 import {createQdsInputApi, type QdsInputSize} from "@qualcomm-ui/qds-core/input"
@@ -81,6 +82,18 @@ export class FileInputRootDirective
 
   protected readonly coreFileUploadContext = inject(FileUploadContextService)
   protected readonly qdsInputService = inject(QdsInputContextService)
+
+  protected readonly inputPropsContext = useQdsInputPropsContext({
+    optional: true,
+  })
+
+  /**
+   * The input's own size, falling back to the size set by a surrounding
+   * component, such as a table toolbar.
+   */
+  protected readonly resolvedSize = computed(
+    () => this.size() ?? this.inputPropsContext?.()?.size,
+  )
   protected readonly qdsFileUploadService = inject(QdsFileUploadContextService)
 
   protected override readonly trackBindings = useTrackBindings(() =>
@@ -100,7 +113,7 @@ export class FileInputRootDirective
         createQdsInputApi(
           {
             endIcon: this.endIcon(),
-            size: this.size(),
+            size: this.resolvedSize(),
             startIcon: this.startIcon(),
           },
           normalizeProps,
@@ -112,7 +125,7 @@ export class FileInputRootDirective
       computed(() =>
         createQdsFileUploadApi(
           {
-            size: this.size(),
+            size: this.resolvedSize(),
           },
           normalizeProps,
         ),

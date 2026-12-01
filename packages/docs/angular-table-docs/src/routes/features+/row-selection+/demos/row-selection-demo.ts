@@ -12,6 +12,7 @@ import {
   createTablePagination,
   TableModule,
 } from "@qualcomm-ui/angular/table"
+import {TableToolbarModule} from "@qualcomm-ui/angular/table-toolbar"
 import {TextInputModule} from "@qualcomm-ui/angular/text-input"
 import {
   getCoreRowModel,
@@ -25,6 +26,7 @@ import {createUserQuery, type User, userColumns} from "./data"
 @Component({
   imports: [
     TableModule,
+    TableToolbarModule,
     TextInputModule,
     FormsModule,
     ButtonModule,
@@ -36,28 +38,29 @@ import {createUserQuery, type User, userColumns} from "./data"
   template: `
     <div class="flex w-full flex-col gap-4 p-2">
       <div q-table-root>
-        <div q-table-action-bar>
-          <q-text-input
-            aria-label="Search columns"
-            class="w-56"
-            placeholder="Search every column..."
-            size="sm"
-            startIcon="Search"
-            [(ngModel)]="globalFilter"
-          />
-          <button
-            q-button
-            size="sm"
-            variant="outline"
-            [disabled]="query.isFetching()"
-            (click)="query.refetch()"
-          >
-            Refresh Data
-          </button>
-
-          @if (query.isFetching()) {
-            <div q-progress-ring size="xs"></div>
-          }
+        <div q-table-toolbar-root>
+          <div q-table-toolbar-start>
+            <q-text-input
+              aria-label="Search columns"
+              class="w-56"
+              placeholder="Search every column..."
+              startIcon="Search"
+              [(ngModel)]="globalFilter"
+            />
+          </div>
+          <div q-table-toolbar-end>
+            @if (query.isFetching()) {
+              <div q-progress-ring size="xs"></div>
+            }
+            <button
+              q-button
+              variant="outline"
+              [disabled]="query.isFetching()"
+              (click)="query.refetch()"
+            >
+              Refresh Data
+            </button>
+          </div>
         </div>
         <div q-table-scroll-container>
           <table q-table-table>

@@ -1,0 +1,30 @@
+---
+title: Table Toolbar
+---
+
+import {TypeDocProps} from "@qualcomm-ui/react-mdx/typedoc"
+import {QdsDemo} from "~components/demo"
+
+# {frontmatter.title}
+
+```ts
+import {TableToolbarModule} from "@qualcomm-ui/angular/table-toolbar"
+```
+
+The toolbar reads its size from the surrounding `q-table-root` and must be rendered inside it. Buttons and inputs in the toolbar inherit their size from the table unless they set their own `size`.
+
+<QdsDemo name="TableToolbarDemo" />
+
+## API
+
+### q-table-toolbar-root
+
+<TypeDocProps name="TableToolbarRootDirective" />
+
+### q-table-toolbar-start
+
+<TypeDocProps name="TableToolbarStartDirective" />
+
+### q-table-toolbar-end
+
+<TypeDocProps name="TableToolbarEndDirective" />

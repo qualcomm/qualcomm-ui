@@ -1,0 +1,71 @@
+---
+title: Table Filters
+---
+
+import {TypeDocProps} from "@qualcomm-ui/react-mdx/typedoc"
+
+# {frontmatter.title}
+
+```ts
+import {TableModule} from "@qualcomm-ui/angular/table"
+import {TableFiltersModule} from "@qualcomm-ui/angular/table-filters"
+```
+
+`q-table-column-filter-action` is part of the `TableModule`. The filter bar parts are part of the `TableFiltersModule`. The filter bar reads the filter set from a surrounding `q-filter-set-provider` or filter panel. See [Column Header Filters](/features/filters-client-side/column-header-filters) for an example.
+
+## API
+
+### q-table-column-filter-action
+
+<TypeDocProps name="TableColumnFilterActionDirective" />
+
+### q-table-filter-bar
+
+The simple `q-table-filter-bar` renders the root, filter list, expand trigger, and clear trigger. It accepts the inputs and outputs of [q-table-filter-bar-root](#q-table-filter-bar-root).
+
+```angular-html
+<ng-container q-filter-set-provider [value]="filterSet()">
+  <div q-table-root>
+    <div q-table-filter-bar></div>
+    <div q-table-scroll-container>...</div>
+  </div>
+</ng-container>
+```
+
+## Composite API
+
+```angular-html
+<div q-table-filter-bar-root>
+  <div q-table-filter-bar-filter-list>
+    <button q-table-filter-bar-expand-trigger></button>
+  </div>
+  <button q-table-filter-bar-clear-trigger></button>
+</div>
+```
+
+### q-table-filter-bar-root
+
+<TypeDocProps name="TableFilterBarRootDirective" />
+
+### q-table-filter-bar-filter-list
+
+<TypeDocProps name="TableFilterBarFilterListComponent" />
+
+### q-table-filter-bar-expand-trigger
+
+The trigger is exported as `tableFilterBarExpandTrigger`. Use a template reference to read its `expanded()` and `hiddenCount()` signals in custom content.
+
+```angular-html
+<button
+  #trigger="tableFilterBarExpandTrigger"
+  q-table-filter-bar-expand-trigger
+>
+  {{ trigger.expanded() ? "Fewer" : trigger.hiddenCount() + " more" }}
+</button>
+```
+
+<TypeDocProps name="TableFilterBarExpandTriggerComponent" />
+
+### q-table-filter-bar-clear-trigger
+
+<TypeDocProps name="TableFilterBarClearTriggerComponent" />

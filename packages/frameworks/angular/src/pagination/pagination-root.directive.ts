@@ -36,6 +36,12 @@ export class PaginationRootDirective
 
   protected readonly paginationService = inject(QdsPaginationContextService)
 
+  /**
+   * The size passed to the QDS pagination API. Subclasses may supply a
+   * fallback.
+   */
+  protected readonly resolvedSize = computed(() => this.size())
+
   constructor() {
     super()
     this.trackBindings.extendWith(
@@ -50,7 +56,7 @@ export class PaginationRootDirective
       computed(() =>
         createQdsPaginationApi(
           {
-            size: this.size(),
+            size: this.resolvedSize(),
           },
           normalizeProps,
         ),

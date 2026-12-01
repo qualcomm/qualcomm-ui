@@ -85,6 +85,10 @@ const navConfig: NavConfig[] = [
     title: "Feature Examples",
   },
   {
+    expanded: true,
+    id: "components",
+  },
+  {
     children: [
       {
         children: [{id: "core"}],

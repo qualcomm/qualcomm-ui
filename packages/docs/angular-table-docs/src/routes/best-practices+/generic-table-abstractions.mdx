@@ -122,10 +122,12 @@ export class DataTable<TData extends RowData> {
 ```
 
 ```angular-html
-<div q-table-action-bar>
-  @if (isRefetching()) {
-    <div q-progress-ring size="xs"></div>
-  }
+<div q-table-toolbar-root>
+  <div q-table-toolbar-end>
+    @if (isRefetching()) {
+      <div q-progress-ring size="xs"></div>
+    }
+  </div>
 </div>
 ```
 
@@ -136,18 +138,19 @@ export class DataTable<TData extends RowData> {
 The next workflow needs actions above the table. So we expose projected content for that wrapper API:
 
 ```angular-html
-<div q-table-action-bar>
-  @if (isRefetching()) {
-    <div q-progress-ring size="xs"></div>
-  }
-
-  <ng-content select="[app-table-actions]" />
+<div q-table-toolbar-root>
+  <ng-content select="[app-table-toolbar]" />
+  <div q-table-toolbar-end>
+    @if (isRefetching()) {
+      <div q-progress-ring size="xs"></div>
+    }
+  </div>
 </div>
 ```
 
 ### Cornered
 
-But now we've painted ourselves into a corner. The projected `app-table-actions` content conflicts with the refetch indicator, which was previously positioned in the same `q-table-action-bar` that the new workflow needs.
+But now we've painted ourselves into a corner. The projected `app-table-toolbar` content conflicts with the refetch indicator, which was previously positioned in the same `q-table-toolbar-end` group that the new workflow's actions need.
 
 At this point, `DataTable` is too generic in some ways and too specific in others. Adding another feature means changing the shared component or working around it. The more components that use the single abstraction, the more risk each change brings. There are better ways to manage complexity and reuse.
 

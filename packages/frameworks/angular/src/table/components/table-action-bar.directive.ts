@@ -7,6 +7,11 @@ import {useTrackBindings} from "@qualcomm-ui/angular-core/machine"
 
 import {qdsTableApi} from "./qds-table-api"
 
+/**
+ * @deprecated in 4.4.0, replaced by `q-table-toolbar-root` from
+ * `@qualcomm-ui/angular/table-toolbar`. Will be removed in the next major
+ * version.
+ */
 @Directive({
   selector: "[q-table-action-bar]",
   standalone: false,

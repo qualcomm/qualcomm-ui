@@ -7,6 +7,11 @@ import {useTrackBindings} from "@qualcomm-ui/angular-core/machine"
 
 import {qdsTableApi} from "./qds-table-api"
 
+/**
+ * @deprecated in 4.4.0, replaced by `q-table-title-bar-root` from
+ * `@qualcomm-ui/angular/table-title-bar`. Will be removed in the next major
+ * version.
+ */
 @Directive({
   selector: "[q-table-title-bar]",
   standalone: false,

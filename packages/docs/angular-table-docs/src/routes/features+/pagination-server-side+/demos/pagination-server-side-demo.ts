@@ -9,22 +9,32 @@ import {
   createTablePagination,
   TableModule,
 } from "@qualcomm-ui/angular/table"
+import {TableToolbarModule} from "@qualcomm-ui/angular/table-toolbar"
 import {getCoreRowModel, type PaginationState} from "@qualcomm-ui/core/table"
 
 import {fetchData, type FetchResult, type User, userColumns} from "./data"
 
 @Component({
-  imports: [TableModule, ProgressRingModule, PaginationModule],
+  imports: [
+    TableModule,
+    TableToolbarModule,
+    ProgressRingModule,
+    PaginationModule,
+  ],
   selector: "pagination-controlled-demo",
   template: `
     <div q-table-root>
-      <div q-table-action-bar>
-        <div class="text-neutral-primary font-body-sm flex items-center gap-1">
-          <span>Query:</span>
-          <div class="mr-1">{{ query.fetchStatus() }}</div>
-          @if (query.isFetching()) {
-            <div q-progress-ring size="xs"></div>
-          }
+      <div q-table-toolbar-root>
+        <div q-table-toolbar-start>
+          <div
+            class="text-neutral-primary font-body-sm flex items-center gap-1"
+          >
+            <span>Query:</span>
+            <div class="mr-1">{{ query.fetchStatus() }}</div>
+            @if (query.isFetching()) {
+              <div q-progress-ring size="xs"></div>
+            }
+          </div>
         </div>
       </div>
       <div q-table-scroll-container>
