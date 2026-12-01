@@ -3,8 +3,10 @@
 
 import {DOCUMENT} from "@angular/common"
 import {
+  afterNextRender,
   computed,
   Directive,
+  ElementRef,
   inject,
   input,
   type OnInit,
@@ -25,11 +27,17 @@ import {
   type FocusChangeDetails,
   type SliderApiProps,
   sliderMachine,
+  type SliderSchema,
   type ValueChangeDetails,
   type ValueTextDetails,
 } from "@qualcomm-ui/core/slider"
+import {trackElementRect} from "@qualcomm-ui/dom/dom-query"
+import {observeChildren} from "@qualcomm-ui/dom/query"
 import type {Direction} from "@qualcomm-ui/utils/direction"
+import {isEqual} from "@qualcomm-ui/utils/equal"
 import type {Explicit} from "@qualcomm-ui/utils/guard"
+import type {Machine} from "@qualcomm-ui/utils/machine"
+import {pick} from "@qualcomm-ui/utils/object"
 
 import {SliderContextService} from "./slider-context.service"
 
@@ -164,6 +172,8 @@ export class CoreSliderRootDirective
 
   protected readonly document = inject(DOCUMENT)
 
+  protected readonly elementRef = inject(ElementRef)
+
   protected readonly sliderContextService = inject(SliderContextService)
 
   protected readonly isMounted = useIsMounted()
@@ -248,5 +258,73 @@ export class CoreSliderRootDirective
     )
 
     this.trackBindings()
+    this.trackThumbSize(machine)
+  }
+
+  /**
+   * The machine measures the thumbs one frame after it starts. Template-driven
+   * forms write the value asynchronously, so with `ngModel` the thumbs render
+   * after that measurement and stay hidden under `thumbAlignment: "contain"`.
+   * Tracking follows the thumbs as they render, so late or replaced thumbs are
+   * still measured.
+   */
+  private trackThumbSize(machine: Machine<SliderSchema>) {
+    if (
+      machine.prop("thumbAlignment") !== "contain" ||
+      machine.prop("thumbSize")
+    ) {
+      return
+    }
+
+    const hostEl: HTMLElement = this.elementRef.nativeElement
+    let thumbEls: HTMLElement[] = []
+    let cleanupRect: VoidFunction | undefined
+    let cleanupChildren: VoidFunction | undefined
+
+    const trackThumbs = () => {
+      const nextThumbEls = Array.from(
+        hostEl.querySelectorAll<HTMLElement>("[role=slider]"),
+      )
+      if (
+        nextThumbEls.length === thumbEls.length &&
+        nextThumbEls.every((el, index) => el === thumbEls[index])
+      ) {
+        return
+      }
+      thumbEls = nextThumbEls
+      cleanupRect?.()
+      cleanupRect = trackElementRect(thumbEls, {
+        box: "border-box",
+        measure: (el) => ({
+          height: el.offsetHeight,
+          left: el.offsetLeft,
+          top: el.offsetTop,
+          width: el.offsetWidth,
+        }),
+        onEntry: ({rects}) => {
+          if (rects.length === 0) {
+            return
+          }
+          const size = pick(rects[0], ["width", "height"])
+          if (isEqual(machine.context.get("thumbSize"), size)) {
+            return
+          }
+          machine.context.set("thumbSize", size)
+        },
+      })
+    }
+
+    afterNextRender(
+      () => {
+        trackThumbs()
+        cleanupChildren = observeChildren(hostEl, {callback: trackThumbs})
+      },
+      {injector: this.injector},
+    )
+
+    this.onDestroy(() => {
+      cleanupChildren?.()
+      cleanupRect?.()
+    })
   }
 }
