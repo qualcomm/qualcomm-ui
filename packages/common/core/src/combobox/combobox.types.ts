@@ -396,6 +396,7 @@ export interface ComboboxSchema<T extends CollectionItem = CollectionItem> {
     | "clearInputValue"
     | "clearItem"
     | "clearSelectedItems"
+    | "clearValueOnEmptyInput"
     | "highlightFirstItem"
     | "highlightFirstItemIfNeeded"
     | "highlightFirstOrSelectedItem"
@@ -773,7 +774,6 @@ export interface ComboboxClearTriggerBindings extends Part<"clearTrigger"> {
   id: string
   onClick: JSX.MouseEventHandler
   onPointerDown: JSX.PointerEventHandler
-  tabIndex: -1
   type: "button"
 }
 

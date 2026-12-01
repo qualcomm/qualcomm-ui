@@ -182,7 +182,6 @@ export function createComboboxApi(
           }
           event.preventDefault()
         },
-        tabIndex: -1,
         type: "button",
       })
     },

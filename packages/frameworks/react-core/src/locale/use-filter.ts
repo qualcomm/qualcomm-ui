@@ -15,8 +15,42 @@ export interface UseFilterProps extends FilterOptions {}
 
 export interface UseFilterReturn extends FilterReturn {}
 
-export function useFilter(props: UseFilterProps): UseFilterReturn {
+export function useFilter({
+  caseFirst,
+  collation,
+  fuzzyThreshold,
+  ignorePunctuation,
+  locale: localeProp,
+  localeMatcher,
+  numeric,
+  sensitivity,
+  usage,
+}: UseFilterProps = {}): UseFilterReturn {
   const env = useLocaleContext()
-  const locale = props.locale ?? env.locale
-  return useMemo(() => createFilter({...props, locale}), [locale, props])
+  const locale = localeProp ?? env.locale
+  return useMemo(
+    () =>
+      createFilter({
+        caseFirst,
+        collation,
+        fuzzyThreshold,
+        ignorePunctuation,
+        locale,
+        localeMatcher,
+        numeric,
+        sensitivity,
+        usage,
+      }),
+    [
+      caseFirst,
+      collation,
+      fuzzyThreshold,
+      ignorePunctuation,
+      locale,
+      localeMatcher,
+      numeric,
+      sensitivity,
+      usage,
+    ],
+  )
 }
