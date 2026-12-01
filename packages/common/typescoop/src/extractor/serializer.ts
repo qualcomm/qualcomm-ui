@@ -45,6 +45,7 @@ import {
 import type {PackageResolver} from "./package-info.js"
 import {
   namedParameters,
+  prettyDeclaration,
   prettyType,
   prettyTypeWithSpans,
   withoutNamedParameters,
@@ -369,14 +370,29 @@ export class Serializer {
           this.checker.getTypeOfSymbol(symbol),
           ts.SignatureKind.Call,
         )
+        const typeParameters = this.typeParameters(declaration, entity.comment)
+        const resolvedType = await this.serializeSignature(
+          signature,
+          name,
+          entity.comment,
+        )
+        const functionReturn = await this.serializeFunctionReturn(
+          signature,
+          entity.comment,
+        )
         return omitUndefined({
           comment,
-          name,
-          resolvedType: await this.serializeSignature(
+          declaration: await this.printFunctionDeclaration(
             signature,
             name,
+            typeParameters,
             entity.comment,
           ),
+          name,
+          resolvedType: functionReturn
+            ? {...resolvedType, functionReturn}
+            : resolvedType,
+          typeParameters: nonEmpty(typeParameters),
         })
       }
       case "variable": {
@@ -1351,6 +1367,15 @@ export class Serializer {
       printCollapsed: () =>
         printer.print(type, {collapseRefs: true, stripUndefined: optional}),
       printed: printer.print(type, {inlineRefs, stripUndefined: optional}),
+      /**
+       * The written annotation is printed from source because the checker can
+       * drop an alias from the type itself, such as `TreeNode` when it aliases
+       * `any`, or `ValueOrFn<unknown>`, which reduces to `unknown`.
+       */
+      printWritten: () =>
+        typeNode
+          ? typeNode.getText()
+          : printer.print(type, {keepNames: true, stripUndefined: optional}),
       reference,
       rest,
       type,
@@ -1419,6 +1444,105 @@ export class Serializer {
         })
       }),
     )
+  }
+
+  /**
+   * The declaration of a function with its type parameters, such as
+   * `function useList<T>(props: ListProps<T>): List<T>`. Aliases and type
+   * arguments keep their names, as in source. Destructured parameters are named
+   * `options`, matching the parameter tables of the docs UI.
+   */
+  private async printFunctionDeclaration(
+    signature: ts.Signature | undefined,
+    name: string,
+    typeParameters: SerializedParameters[],
+    comment: ParsedComment,
+  ): Promise<string | undefined> {
+    if (!signature) {
+      return undefined
+    }
+    const generics = typeParameters.length
+      ? `<${typeParameters
+          .map(
+            ({constraint, defaultValue, name}) =>
+              `${name}${constraint ? ` extends ${constraint}` : ""}${defaultValue ? ` = ${defaultValue}` : ""}`,
+          )
+          .join(", ")}>`
+      : ""
+    const parameters = signature
+      .getParameters()
+      .map((parameter) => {
+        const info = this.parameterInfo(parameter)
+        const parameterName = this.parameterName(parameter)
+        return `${info.rest ? "..." : ""}${parameterName === namedParameters ? "options" : parameterName}${info.optional ? "?" : ""}: ${info.printWritten()}`
+      })
+      .join(", ")
+    return prettyDeclaration(
+      `function ${name}${generics}(${parameters}): ${this.printWrittenReturnType(signature, comment)}`,
+    )
+  }
+
+  /**
+   * The return type of a signature as written in source, or as overridden by
+   * `@custom`.
+   */
+  private printWrittenReturnType(
+    signature: ts.Signature,
+    comment: ParsedComment,
+  ): string {
+    const typeNode = (
+      signature.getDeclaration() as ts.SignatureDeclaration | undefined
+    )?.type
+    return (
+      findTag(comment, "@custom")?.text ??
+      typeNode?.getText() ??
+      this.printer.printReturnType(signature, {keepNames: true})
+    )
+  }
+
+  /**
+   * The return value of a function declaration as a prop declaration, so that
+   * a returned object can be documented member by member like an option object
+   * parameter.
+   */
+  private async serializeFunctionReturn(
+    signature: ts.Signature | undefined,
+    comment: ParsedComment,
+  ): Promise<QuiPropDeclaration | undefined> {
+    if (!signature) {
+      return undefined
+    }
+    const {checker} = this
+    const typeNode = (
+      signature.getDeclaration() as ts.SignatureDeclaration | undefined
+    )?.type
+    const type = checker.getReturnTypeOfSignature(signature)
+    const custom = findTag(comment, "@custom")?.text
+    const printed = this.printWrittenReturnType(signature, comment)
+    const baseType = kindOf(typeNode, type, checker)
+    const reference =
+      !custom && baseType === "reference"
+        ? this.referenceOf(typeNode, type)
+        : undefined
+    const members = this.referencedMembers(reference)
+    const name = "returns"
+    return omitUndefined({
+      args: members
+        ? await Promise.all(
+            members.map((member) =>
+              this.serializeMember(member, "interface", []),
+            ),
+          )
+        : undefined,
+      name,
+      resolvedType: omitUndefined({
+        baseType,
+        name,
+        prettyType: await prettyType(printed),
+        referencedType: reference?.name,
+        type: withoutNamedParameters(printed.replace(/\s+/g, " ")),
+      }),
+    })
   }
 
   private async serializeSignature(
@@ -1497,6 +1621,7 @@ export class Serializer {
       info.inlineRefs,
       info.printCollapsed,
     )
+    const written = await prettyType(info.printWritten())
 
     return omitUndefined({
       args: members
@@ -1517,6 +1642,10 @@ export class Serializer {
         referencedType: info.reference?.name,
         required: !info.optional,
         type: withoutNamedParameters(info.printed),
+        writtenPrettyType:
+          written === (collapsed.collapsedPrettyType ?? pretty.prettyType)
+            ? undefined
+            : written,
       }),
       rest: info.rest || undefined,
     })

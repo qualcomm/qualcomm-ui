@@ -137,6 +137,15 @@ export function parseCommentText(raw: string): ParsedComment {
       tags.push({name: paramMatch?.[1], tag, text: paramMatch?.[2] ?? ""})
       continue
     }
+    if (tag === "@returns" || tag === "@return") {
+      // JSDoc types, such as `{Array} - the sorted items`, repeat the return
+      // type that the docs already show. `{@link}` tags are kept.
+      tags.push({
+        tag,
+        text: text.replace(/^(?:\{(?!@)[^}]*\}\s*)?(?:-\s+)?/, ""),
+      })
+      continue
+    }
     tags.push({tag, text})
   }
 
