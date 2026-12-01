@@ -105,7 +105,7 @@ export function FiltersPanelDemo() {
             <CheckboxGroupFilter />
           </FilterPanel.Filter>
           <FilterPanel.Filter filter={filters.model}>
-            <ComboboxFilter />
+            <ComboboxFilter placeholder="Search models" />
           </FilterPanel.Filter>
           <FilterPanel.Filter filter={filters.batteryLevel}>
             <SliderFilter />

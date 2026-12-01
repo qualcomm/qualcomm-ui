@@ -1,4 +1,5 @@
-import {Component, input, output} from "@angular/core"
+import {Component, input, output, signal} from "@angular/core"
+import {FormControl, FormsModule, ReactiveFormsModule} from "@angular/forms"
 import {render} from "@testing-library/angular"
 import {describe, expect, test, vi} from "vitest"
 import {page, userEvent} from "vitest/browser"
@@ -1641,4 +1642,62 @@ const formTests: MultiComponentTest[] = [
 describe("Slider", () => {
   runTests(testCases)
   runTests(formTests)
+
+  /**
+   * Angular forms write the value after the first render, so these thumbs
+   * render after the slider starts.
+   */
+  describe("Angular forms", () => {
+    test("thumbs bound with ngModel are visible and write the model", async () => {
+      @Component({
+        imports: [SliderModule, FormsModule],
+        template: `
+          <button type="button">Focus target</button>
+          <q-slider label="Range" [(ngModel)]="value" />
+          <output>{{ value() }}</output>
+        `,
+      })
+      class TemplateFormSlider {
+        readonly value = signal([30, 70])
+      }
+      await render(TemplateFormSlider)
+
+      const thumbs = page.getByRole("slider", {name: "Range"})
+      await expect.element(thumbs.nth(0), {timeout: 1000}).toBeVisible()
+      await expect.element(thumbs.nth(1), {timeout: 1000}).toBeVisible()
+      await expect.element(thumbs.nth(0)).toHaveAttribute("aria-valuenow", "30")
+      await expect.element(thumbs.nth(1)).toHaveAttribute("aria-valuenow", "70")
+
+      await focusSliderThumb(0)
+      await userEvent.keyboard("{ArrowRight}")
+
+      await expect.element(page.getByRole("status")).toHaveTextContent("31,70")
+    })
+
+    test("thumbs bound with a reactive form control are visible and write the control", async () => {
+      const control = new FormControl([30, 70])
+      @Component({
+        imports: [SliderModule, ReactiveFormsModule],
+        template: `
+          <button type="button">Focus target</button>
+          <q-slider label="Range" [formControl]="control" />
+        `,
+      })
+      class ReactiveFormSlider {
+        readonly control = control
+      }
+      await render(ReactiveFormSlider)
+
+      const thumbs = page.getByRole("slider", {name: "Range"})
+      await expect.element(thumbs.nth(0), {timeout: 1000}).toBeVisible()
+      await expect.element(thumbs.nth(1), {timeout: 1000}).toBeVisible()
+      await expect.element(thumbs.nth(0)).toHaveAttribute("aria-valuenow", "30")
+      await expect.element(thumbs.nth(1)).toHaveAttribute("aria-valuenow", "70")
+
+      await focusSliderThumb(1)
+      await userEvent.keyboard("{ArrowLeft}")
+
+      await expect.poll(() => control.value).toEqual([30, 69])
+    })
+  })
 })

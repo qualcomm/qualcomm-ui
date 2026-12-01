@@ -73,6 +73,26 @@ const tests: MultiComponentTest[] = [
   },
   {
     composite() {
+      return (
+        <Collapsible.Root defaultOpen open={false}>
+          <Collapsible.Trigger>{triggerLabel}</Collapsible.Trigger>
+          <Collapsible.Content>{contentText}</Collapsible.Content>
+        </Collapsible.Root>
+      )
+    },
+    testCase: (getComponent) => {
+      test("controlled open={false} takes precedence over defaultOpen", async () => {
+        await render(getComponent())
+
+        await expect.element(page.getByText(contentText)).not.toBeVisible()
+        await expect
+          .element(page.getByRole("button", {name: triggerLabel}))
+          .toHaveAttribute("aria-expanded", "false")
+      })
+    },
+  },
+  {
+    composite() {
       function Component() {
         const [open, setOpen] = useState(false)
         return (

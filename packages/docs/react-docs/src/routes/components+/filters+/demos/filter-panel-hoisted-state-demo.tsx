@@ -39,7 +39,7 @@ export function FilterPanelHoistedStateDemo(): ReactElement {
           <CheckboxGroupFilter />
         </FilterPanel.Filter>
         <FilterPanel.Filter filter={filters.owner}>
-          <ComboboxFilter />
+          <ComboboxFilter placeholder="Search owners" />
         </FilterPanel.Filter>
       </FilterPanel.RootProvider>
       <div className="flex min-w-60 flex-1 flex-wrap gap-2">
