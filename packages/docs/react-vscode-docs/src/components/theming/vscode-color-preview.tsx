@@ -1,34 +1,10 @@
-import {type ReactElement, useEffect, useId, useRef, useState} from "react"
+import {type ReactElement, useEffect, useRef, useState} from "react"
 
-import {atom, useAtom, useAtomValue} from "jotai"
+import {useAtomValue} from "jotai"
 
-import {vscodePreviewThemes} from "../themes/preview-themes"
+import {previewThemeAtom} from "./vscode-preview-theme"
 
 import "./vscode-color-preview.css"
-
-const previewThemeAtom = atom("dark-modern")
-
-export function VscodeColorThemeSelector(): ReactElement {
-  const [theme, setTheme] = useAtom(previewThemeAtom)
-  const themeId = useId()
-
-  return (
-    <div className="vscode-demo-toolbar">
-      <label htmlFor={themeId}>VS Code theme</label>
-      <select
-        id={themeId}
-        onChange={(event) => setTheme(event.target.value)}
-        value={theme}
-      >
-        {vscodePreviewThemes.map(({id, label}) => (
-          <option key={id} value={id}>
-            {label}
-          </option>
-        ))}
-      </select>
-    </div>
-  )
-}
 
 export function VscodeColorPreview({
   variable,

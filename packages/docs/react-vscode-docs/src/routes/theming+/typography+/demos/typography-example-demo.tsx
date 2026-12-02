@@ -2,7 +2,7 @@ import type {ReactElement} from "react"
 
 export function TypographyExampleDemo(): ReactElement {
   return (
-    <div className="flex w-full flex-col gap-3">
+    <div className="qui-vscode flex w-full flex-col gap-3">
       <h2
         style={{
           color: "var(--color-text-normal)",

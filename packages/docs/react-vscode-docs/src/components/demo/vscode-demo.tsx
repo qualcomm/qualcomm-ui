@@ -1,4 +1,4 @@
-import {type ReactNode, useEffect, useId, useState} from "react"
+import {type ReactNode, useEffect, useState} from "react"
 
 import {getDemo} from "virtual:qui-demo-scope/auto"
 
@@ -6,10 +6,16 @@ import type {ReactDemoData} from "@qualcomm-ui/mdx-common"
 import {ReactDemo, type ReactDemoProps} from "@qualcomm-ui/react-mdx/code-demo"
 import {Theme, useTheme} from "@qualcomm-ui/react-router-utils/client"
 
-import {vscodePreviewThemes} from "../../themes/preview-themes"
+import {
+  getPreviewFontSize,
+  VscodePreviewControls,
+} from "./vscode-preview-controls"
 
 interface Props extends Omit<ReactDemoProps, "demo" | "colorScheme"> {
-  onFontSizeChange?: (fontSize: number) => void
+  fontSize?: string
+  onFontSizeChange?: (fontSize: string) => void
+  onThemeChange?: (theme: string) => void
+  previewTheme?: string
   showFontSizeControl?: boolean
 }
 
@@ -18,20 +24,21 @@ interface Props extends Omit<ReactDemoProps, "demo" | "colorScheme"> {
  * Each demo's theme is independent of the documentation site's QDS theme.
  */
 export function VscodeDemo({
+  fontSize,
   onFontSizeChange,
+  onThemeChange,
+  previewTheme: previewThemeProp,
   showFontSizeControl,
   wrapperProps,
   ...props
 }: Props): ReactNode {
   const [siteTheme] = useTheme()
-  const [previewTheme, setPreviewTheme] = useState("dark-modern")
-  const [baseFontSize, setBaseFontSize] = useState("13")
+  const [localPreviewTheme, setPreviewTheme] = useState("dark-modern")
+  const [localFontSize, setBaseFontSize] = useState("13")
+  const previewTheme = previewThemeProp ?? localPreviewTheme
+  const baseFontSize = fontSize ?? localFontSize
   const [demo, setDemo] = useState<ReactDemoData>(getDemo(props.name))
-  const themeId = useId()
-  const fontSizeId = useId()
-  const parsedFontSize = Number(baseFontSize)
-  const previewFontSize =
-    Number.isFinite(parsedFontSize) && parsedFontSize > 0 ? parsedFontSize : 13
+  const previewFontSize = getPreviewFontSize(baseFontSize)
 
   useEffect(() => {
     if (!import.meta.hot) {
@@ -67,39 +74,18 @@ export function VscodeDemo({
       }
       {...props}
     >
-      <div className="vscode-demo-toolbar">
-        <label htmlFor={themeId}>VS Code theme</label>
-        <select
-          id={themeId}
-          onChange={(event) => setPreviewTheme(event.target.value)}
-          value={previewTheme}
-        >
-          {vscodePreviewThemes.map(({id, label}) => (
-            <option key={id} value={id}>
-              {label}
-            </option>
-          ))}
-        </select>
-        {showFontSizeControl ? (
-          <>
-            <label htmlFor={fontSizeId}>Base font size (px)</label>
-            <input
-              id={fontSizeId}
-              min={1}
-              onChange={(event) => {
-                const value = event.target.valueAsNumber
-                setBaseFontSize(event.target.value)
-                onFontSizeChange?.(
-                  Number.isFinite(value) && value > 0 ? value : 13,
-                )
-              }}
-              step="any"
-              type="number"
-              value={baseFontSize}
-            />
-          </>
-        ) : null}
-      </div>
+      <VscodePreviewControls
+        fontSize={showFontSizeControl ? baseFontSize : undefined}
+        onFontSizeChange={(value) => {
+          setBaseFontSize(value)
+          onFontSizeChange?.(value)
+        }}
+        onThemeChange={(value) => {
+          setPreviewTheme(value)
+          onThemeChange?.(value)
+        }}
+        theme={previewTheme}
+      />
     </ReactDemo>
   )
 }

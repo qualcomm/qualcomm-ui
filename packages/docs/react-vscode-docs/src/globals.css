@@ -102,19 +102,14 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  padding: 12px 16px;
+  justify-content: flex-end;
+  padding: 0 12px;
+}
 
-  select,
-  input {
-    background: var(--color-background-neutral-00);
-    border: 1px solid var(--color-border-neutral-01);
-    border-radius: var(--border-radius-100);
-    color: var(--color-text-neutral-primary);
-    font: inherit;
-    padding: 4px 8px;
-  }
+.vscode-preview-table {
+  margin-block: 32px;
 
-  input {
-    width: 80px;
+  > .mdx.table-wrapper {
+    margin-block: 0;
   }
 }

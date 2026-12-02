@@ -3,7 +3,15 @@ title: Typography
 description: Apply VS Code fonts through CSS variables or the optional Tailwind adapter.
 ---
 
-import {TypographyDemo, TypographyPreview, TypographySize} from "./typography-preview"
+import {
+  bodyTypography,
+  headingTypography,
+  labelTypography,
+  markdownTypography,
+  sizeUtilities,
+} from "../../../data/typography"
+import {TypographyDemo, TypographyPreview} from "../../../components/theming/vscode-typography-preview"
+import {VscodeTypographyTable} from "../../../components/theming/vscode-typography-table"
 
 export default TypographyPreview
 
@@ -30,55 +38,28 @@ Interface sizes scale with `--vscode-font-size`. The tables update with the prev
 
 Use heading styles for page and section titles.
 
-| Tailwind class | CSS variable | Size at <TypographySize size={13} /> base | Weight |
-| --- | --- | --- | --- |
-| `font-heading-xxl` | `--font-static-heading-xxl` | <TypographySize size={26} /> | 600 |
-| `font-heading-xl` | `--font-static-heading-xl` | <TypographySize size={14} /> | 500 |
-| `font-heading-lg` | `--font-static-heading-lg-default` | <TypographySize size={13} /> | 800 |
-| `font-heading-md` | `--font-static-heading-md-default` | <TypographySize size={11} /> | 700 |
-| `font-heading-sm` | `--font-static-heading-sm-default` | <TypographySize size={11} /> | 500 |
-| `font-heading-xs` | `--font-static-heading-xs-default` | <TypographySize size={11} /> | 800 |
+<VscodeTypographyTable data={headingTypography} />
 
 ### Body
 
 Use body styles for interface prose and supporting content.
 
-| Tailwind class | CSS variable | Size at <TypographySize size={13} /> base | Weight |
-| --- | --- | --- | --- |
-| `font-body-md` | `--font-static-body-md-default` | <TypographySize size={13} /> | 500 |
-| `font-body-sm` | `--font-static-body-sm-default` | <TypographySize size={12} /> | 500 |
-| `font-paragraph-md` | `--font-static-paragraph-md-default` | <TypographySize size={13} /> | 500 |
+<VscodeTypographyTable data={bodyTypography} />
 
 ### Label
 
 Use label styles to distinguish control labels and compact supporting information.
 
-| Tailwind class | CSS variable | Size at <TypographySize size={13} /> base | Weight |
-| --- | --- | --- | --- |
-| `font-label-lg` | `--font-static-label-lg-default` | <TypographySize size={14} /> | 500 |
-| `font-label-md` | `--font-static-label-md-default` | <TypographySize size={12} /> | 700 |
-| `font-label-sm` | `--font-static-label-sm-default` | <TypographySize size={11} /> | 500 |
-| `font-label-xs` | `--font-static-label-xs-default` | <TypographySize size={9} /> | 700 |
+<VscodeTypographyTable data={labelTypography} />
 
 ### Markdown
 
 Use markdown styles for a heading hierarchy within rendered documentation or rich text.
 
-| Tailwind class | CSS variable | Size at <TypographySize size={13} /> base | Weight |
-| --- | --- | --- | --- |
-| `font-markdown-xxl` | `--font-static-markdown-xxl` | <TypographySize size={26} /> | 600 |
-| `font-markdown-xl` | `--font-static-markdown-xl` | <TypographySize size={20} /> | 600 |
-| `font-markdown-lg` | `--font-static-markdown-lg-default` | <TypographySize size={15} /> | 600 |
-| `font-markdown-md` | `--font-static-markdown-md-default` | <TypographySize size={13} /> | 800 |
-| `font-markdown-sm` | `--font-static-markdown-sm-default` | <TypographySize size={11} /> | 800 |
-| `font-markdown-xs` | `--font-static-markdown-xs-default` | <TypographySize size={8} /> | 800 |
+<VscodeTypographyTable data={markdownTypography} />
 
 ### Size utilities
 
 Size utilities set font size and normal line height while inheriting the surrounding family and weight.
 
-| Tailwind class | CSS variable | Size at <TypographySize size={13} /> base |
-| --- | --- | --- |
-| `text-xs` | `--type-font-size-xs` | <TypographySize size={11} /> |
-| `text-sm` | `--type-font-size-sm` | <TypographySize size={12} /> |
-| `text-base` | `--type-font-size-md` | <TypographySize size={13} /> |
+<VscodeTypographyTable data={sizeUtilities} showWeight={false} />
