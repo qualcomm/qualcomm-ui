@@ -38,6 +38,13 @@ const tests: MultiComponentTestCase[] = [
           .element(page.getByTestId(testIds.input))
           .toHaveAttribute("placeholder", demoPlaceholder)
       })
+      test(`keeps the cursor in place when editing mid-text - ${component.name}`, async () => {
+        await render(component())
+        const input = page.getByTestId(testIds.input)
+        await userEvent.type(input, "ac")
+        await userEvent.keyboard("{ArrowLeft}bd")
+        await expect.element(input).toHaveValue("abdc")
+      })
     },
   },
   {
@@ -338,6 +345,113 @@ const controlledStateTests: MultiComponentTestCase[] = [
         const input = page.getByTestId(testIds.input)
         await input.fill("test input")
         await expect.element(input).toHaveValue("test input")
+      })
+      test(`controlled value keeps the cursor in place when editing mid-text - ${component.name}`, async () => {
+        await render(component())
+        const input = page.getByTestId(testIds.input)
+        await userEvent.type(input, "ac")
+        await userEvent.keyboard("{ArrowLeft}bd")
+        await expect.element(input).toHaveValue("abdc")
+      })
+    },
+  },
+  {
+    composite: () => {
+      const TestComponent = () => {
+        const [value, setValue] = useState("ab")
+        return (
+          <CompositeTextArea
+            label={demoLabel}
+            onValueChange={(next) => setValue(next.replace(/\d/g, ""))}
+            value={value}
+          />
+        )
+      }
+      return <TestComponent />
+    },
+    simple: () => {
+      const TestComponent = () => {
+        const [value, setValue] = useState("ab")
+        return (
+          <SimpleTextArea
+            label={demoLabel}
+            onValueChange={(next) => setValue(next.replace(/\d/g, ""))}
+            value={value}
+          />
+        )
+      }
+      return <TestComponent />
+    },
+    testCase(component) {
+      test(`controlled value is restored when the parent rejects a change - ${component.name}`, async () => {
+        await render(component())
+        const input = page.getByTestId(testIds.input)
+        await expect.element(input).toHaveValue("ab")
+        await userEvent.type(input, "{End}1")
+        await expect.element(input).toHaveValue("ab")
+      })
+    },
+  },
+  {
+    composite: () => {
+      const TestComponent = () => {
+        const [value, setValue] = useState("")
+        const [words, setWords] = useState<string[]>([])
+        const handleValueChange = (next: string) => {
+          if (next.endsWith(" ")) {
+            setWords((prev) => [...prev, next.trim()])
+            setValue("")
+            return
+          }
+          setValue(next)
+        }
+        return (
+          <div>
+            <CompositeTextArea
+              label={demoLabel}
+              onValueChange={handleValueChange}
+              value={value}
+            />
+            <output>{words.join(", ")}</output>
+          </div>
+        )
+      }
+      return <TestComponent />
+    },
+    simple: () => {
+      const TestComponent = () => {
+        const [value, setValue] = useState("")
+        const [words, setWords] = useState<string[]>([])
+        const handleValueChange = (next: string) => {
+          if (next.endsWith(" ")) {
+            setWords((prev) => [...prev, next.trim()])
+            setValue("")
+            return
+          }
+          setValue(next)
+        }
+        return (
+          <div>
+            <SimpleTextArea
+              label={demoLabel}
+              onValueChange={handleValueChange}
+              value={value}
+            />
+            <output>{words.join(", ")}</output>
+          </div>
+        )
+      }
+      return <TestComponent />
+    },
+    testCase(component) {
+      test(`controlled value cleared by the parent is not restored by the next keystroke - ${component.name}`, async () => {
+        await render(component())
+        const input = page.getByTestId(testIds.input)
+        await userEvent.type(input, "one two three ")
+        await expect
+          .element(page.getByRole("status"))
+          .toHaveTextContent("one, two, three")
+        await expect.element(input).toHaveValue("")
       })
     },
   },

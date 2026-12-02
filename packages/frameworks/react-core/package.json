@@ -75,7 +75,7 @@
     "tsx": "catalog:",
     "vite": "catalog:",
     "vitest": "catalog:",
-    "vitest-browser-react": "^2.0.2"
+    "vitest-browser-react": "catalog:"
   },
   "peerDependencies": {
     "@qualcomm-ui/core": "workspace:^1.16.1",

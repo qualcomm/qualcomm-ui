@@ -22,9 +22,21 @@ export const passwordInputMachine: MachineConfig<PasswordInputSchema> =
         context.set("focused", event.focused)
         context.set("focusVisible", event.focusVisible)
       },
-      setValue: ({context, event}) => {
-        if (event.type === "VALUE.SET") {
-          context.set("value", event.value)
+      setValue: ({context, event, scope}) => {
+        if (event.type !== "VALUE.SET") {
+          return
+        }
+        context.set("value", event.value)
+        /**
+         * The input element is uncontrolled to keep the caret in place while
+         * editing. A controlled parent can reject or rewrite the value, so write
+         * the resolved value back before the next keystroke reaches the element.
+         * Skipping identical values leaves the caret where the user put it.
+         */
+        const inputEl = domEls.input(scope)
+        const value = context.get("value")
+        if (inputEl && inputEl.value !== value) {
+          setElementValue(inputEl, value)
         }
       },
       setVisibility({context, event}) {
@@ -59,6 +71,7 @@ export const passwordInputMachine: MachineConfig<PasswordInputSchema> =
         value: bindable<string>(() => ({
           defaultValue: prop("defaultValue"),
           onChange: prop("onValueChange"),
+          sync: true,
           value: prop("value"),
         })),
         visible: bindable<boolean>(() => ({
