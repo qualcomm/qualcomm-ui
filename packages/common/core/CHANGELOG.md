@@ -1,5 +1,13 @@
 # @qualcomm-ui/core Changelog
 
+## 1.16.2
+
+Dec 2nd, 2026
+
+### Bug Fixes
+
+* [input]: keep input value in sync with controlled state ([3a676e9](https://github.com/qualcomm/qualcomm-ui/commit/3a676e9))
+
 ## 1.16.1
 
 Dec 1st, 2026

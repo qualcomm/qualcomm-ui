@@ -1,5 +1,18 @@
 # @qualcomm-ui/react-core Changelog
 
+## 1.13.0
+
+Dec 2nd, 2026
+
+### Features
+
+* [stepper]: add `lazyMount` and `unmountOnExit` to control when step content is rendered ([f3b46b8](https://github.com/qualcomm/qualcomm-ui/commit/f3b46b844ebfb8d070476ff61566a799d35e307a))
+
+### Miscellaneous Chores
+
+* [deps]: use catalog for vitest-browser-react, update vitest ([73381b9](https://github.com/qualcomm/qualcomm-ui/commit/73381b9))
+* **deps:** update dependencies [@qualcomm-ui/core@1.16.2]
+
 ## 1.12.1
 
 Dec 1st, 2026

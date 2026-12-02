@@ -1,5 +1,13 @@
 # @qualcomm-ui/qds-core Changelog
 
+## 2.3.1
+
+Dec 2nd, 2026
+
+### Miscellaneous Chores
+
+* **deps:** update dependencies [@qualcomm-ui/core@1.16.2]
+
 ## 2.3.0
 
 Dec 1st, 2026
