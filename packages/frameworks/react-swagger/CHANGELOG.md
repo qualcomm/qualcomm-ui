@@ -1,5 +1,13 @@
 # @qualcomm-ui/react-swagger Changelog
 
+## 1.4.8
+
+Dec 2nd, 2026
+
+### Miscellaneous Chores
+
+* **deps:** update dependencies [@qualcomm-ui/react-core@1.13.0, @qualcomm-ui/core@1.16.2, @qualcomm-ui/qds-core@2.3.1]
+
 ## 1.4.7
 
 Dec 1st, 2026

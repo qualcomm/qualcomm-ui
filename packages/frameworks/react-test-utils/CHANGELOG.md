@@ -1,5 +1,13 @@
 # @qualcomm-ui/react-test-utils
 
+## 1.0.8
+
+Dec 2nd, 2026
+
+### Miscellaneous Chores
+
+* [deps]: use catalog for vitest-browser-react, update vitest ([73381b9](https://github.com/qualcomm/qualcomm-ui/commit/73381b9))
+
 ## 1.0.7
 
 Nov 19th, 2026

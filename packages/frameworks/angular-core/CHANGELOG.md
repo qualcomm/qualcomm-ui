@@ -1,5 +1,21 @@
 # @qualcomm-ui/angular-core Changelog
 
+## 3.8.0
+
+Dec 2nd, 2026
+
+### Features
+
+* [stepper]: add `lazyMount` and `unmountOnExit` to control when step content is rendered ([f3b46b8](https://github.com/qualcomm/qualcomm-ui/commit/f3b46b844ebfb8d070476ff61566a799d35e307a))
+
+### Bug Fixes
+
+* [input]: let form control rewrites win in angular inputs ([8b85ca1](https://github.com/qualcomm/qualcomm-ui/commit/8b85ca1))
+
+### Miscellaneous Chores
+
+* **deps:** update dependencies [@qualcomm-ui/core@1.16.2]
+
 ## 3.7.0
 
 Dec 1st, 2026

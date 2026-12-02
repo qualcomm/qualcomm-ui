@@ -1,5 +1,14 @@
 # @qualcomm-ui/react-mdx Changelog
 
+## 3.6.1
+
+Dec 2nd, 2026
+
+### Miscellaneous Chores
+
+* [deps]: use catalog for vitest-browser-react, update vitest ([73381b9](https://github.com/qualcomm/qualcomm-ui/commit/73381b9))
+* **deps:** update dependencies [@qualcomm-ui/react@2.5.0, @qualcomm-ui/react-core@1.13.0, @qualcomm-ui/core@1.16.2]
+
 ## 3.6.0
 
 Dec 1st, 2026
