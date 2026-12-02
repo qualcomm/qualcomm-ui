@@ -14,12 +14,12 @@ import {Button} from "@qualcomm-ui/react/button"
 import {Checkbox} from "@qualcomm-ui/react/checkbox"
 import {Pagination} from "@qualcomm-ui/react/pagination"
 import {ProgressRing} from "@qualcomm-ui/react/progress-ring"
+import {flexRender, Table, useReactTable} from "@qualcomm-ui/react/table"
 import {
-  flexRender,
-  Table,
-  useReactTable,
+  TablePagination,
   useTablePagination,
-} from "@qualcomm-ui/react/table"
+} from "@qualcomm-ui/react/table-pagination"
+import {TableToolbar} from "@qualcomm-ui/react/table-toolbar"
 
 import {type User, useUserData} from "./use-data"
 
@@ -140,12 +140,14 @@ export function RowExpansionDemo() {
   return (
     <div className="flex w-full flex-col gap-4 p-2">
       <Table.Root>
-        <Table.ActionBar>
-          <Button onClick={() => void refreshData()} variant="outline">
-            Refresh Data
-          </Button>
-          {isFetching ? <ProgressRing size="xs" /> : null}
-        </Table.ActionBar>
+        <TableToolbar.Root>
+          <TableToolbar.End>
+            {isFetching ? <ProgressRing size="xs" /> : null}
+            <Button onClick={() => void refreshData()} variant="outline">
+              Refresh Data
+            </Button>
+          </TableToolbar.End>
+        </TableToolbar.Root>
         <Table.ScrollContainer>
           <Table.Table>
             <Table.Header>
@@ -200,7 +202,7 @@ export function RowExpansionDemo() {
             </Table.Body>
           </Table.Table>
         </Table.ScrollContainer>
-        <Table.Pagination {...paginationProps}>
+        <TablePagination {...paginationProps}>
           <Pagination.PageMetadata>
             {({count, pageEnd, pageStart}) => (
               <>
@@ -209,7 +211,7 @@ export function RowExpansionDemo() {
             )}
           </Pagination.PageMetadata>
           <Pagination.PageButtons />
-        </Table.Pagination>
+        </TablePagination>
       </Table.Root>
 
       <CodeHighlight

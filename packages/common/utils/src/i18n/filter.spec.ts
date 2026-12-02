@@ -48,5 +48,27 @@ describe("createFilter", () => {
     expect(filter.endsWith("abc", "")).toBe(true)
     expect(filter.contains("abc", "")).toBe(true)
     expect(filter.fuzzyContains("abc", "")).toBe(true)
+    expect(filter.simpleContains("abc", "")).toBe(true)
+  })
+
+  test("simpleContains ignores case and accents", () => {
+    const filter = createFilter()
+
+    expect(filter.simpleContains("Société Générale", "SOCIETE")).toBe(true)
+    expect(filter.simpleContains("Société Générale", "énér")).toBe(true)
+  })
+
+  test("simpleContains rejects text that doesn't contain the query", () => {
+    expect(createFilter().simpleContains("Société Générale", "zzz")).toBe(false)
+  })
+
+  test("simpleContains ignores punctuation when requested", () => {
+    expect(createFilter().simpleContains("foo-bar", "foobar")).toBe(false)
+    expect(
+      createFilter({ignorePunctuation: true}).simpleContains(
+        "foo-bar",
+        "foobar",
+      ),
+    ).toBe(true)
   })
 })

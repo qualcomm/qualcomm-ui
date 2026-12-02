@@ -24,7 +24,7 @@ export function PropDescriptionFunctionArgs({functionArgs}: Props): ReactNode {
         return (
           <li key={arg.name} className="doc-props__function-args-list-item">
             <span>
-              <span className="doc-props__function-arg-name">{arg.name}</span>
+              <code className="mdx">{arg.name}</code>
               <span className="doc-props__function-arg-colon">:</span>
 
               <span>

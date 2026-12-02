@@ -19,12 +19,12 @@ import {
 } from "@qualcomm-ui/core/table"
 import {Checkbox} from "@qualcomm-ui/react/checkbox"
 import {Pagination} from "@qualcomm-ui/react/pagination"
+import {flexRender, Table, useReactTable} from "@qualcomm-ui/react/table"
 import {
-  flexRender,
-  Table,
-  useReactTable,
+  TablePagination,
   useTablePagination,
-} from "@qualcomm-ui/react/table"
+} from "@qualcomm-ui/react/table-pagination"
+import {TableToolbar} from "@qualcomm-ui/react/table-toolbar"
 import {TextInput} from "@qualcomm-ui/react/text-input"
 
 import {makeUserData, type User} from "../../utils/data"
@@ -197,16 +197,18 @@ function LocalTable({data}: {data: User[]}) {
 
   return (
     <Table.Root className="mt-4">
-      <Table.ActionBar>
-        <TextInput
-          aria-label="Filter rows"
-          className="w-56"
-          onValueChange={setGlobalFilter}
-          placeholder="Global Filter"
-          startIcon={Search}
-          value={globalFilter}
-        />
-      </Table.ActionBar>
+      <TableToolbar.Root>
+        <TableToolbar.Start>
+          <TextInput
+            aria-label="Filter rows"
+            className="w-56"
+            onValueChange={setGlobalFilter}
+            placeholder="Global Filter"
+            startIcon={Search}
+            value={globalFilter}
+          />
+        </TableToolbar.Start>
+      </TableToolbar.Root>
       <Table.ScrollContainer>
         <Table.Table>
           <Table.Header>
@@ -276,7 +278,7 @@ function LocalTable({data}: {data: User[]}) {
           </Table.Body>
         </Table.Table>
       </Table.ScrollContainer>
-      <Table.Pagination {...paginationProps}>
+      <TablePagination {...paginationProps}>
         <Pagination.PageMetadata>
           {({count, pageEnd, pageStart}) => (
             <>
@@ -285,7 +287,7 @@ function LocalTable({data}: {data: User[]}) {
           )}
         </Pagination.PageMetadata>
         <Pagination.PageButtons />
-      </Table.Pagination>
+      </TablePagination>
     </Table.Root>
   )
 }

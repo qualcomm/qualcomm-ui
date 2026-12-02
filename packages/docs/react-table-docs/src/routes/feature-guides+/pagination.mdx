@@ -11,15 +11,20 @@ This library supports both client-side and server-side pagination strategies. Cl
 - [Client-side Pagination Example](/features/pagination-client-side)
 - [Backend-driven Pagination Example](/features/pagination-server-side)
 - [Pagination API](/api/features/pagination)
+- [TablePagination API](/components/table-pagination)
 
 ## Guide
 
 ### QUI Pagination Hook
 
-QUI provides `useTablePagination` to simplify connecting table pagination state to the `@qualcomm-ui/react/pagination` component.
+QUI provides `useTablePagination` to simplify connecting table pagination state to the `TablePagination` component.
 
 ```tsx
-import {useTablePagination} from "@qualcomm-ui/react/table"
+import {Pagination} from "@qualcomm-ui/react/pagination"
+import {
+  TablePagination,
+  useTablePagination,
+} from "@qualcomm-ui/react/table-pagination"
 
 const paginationProps = useTablePagination(table, {
   totalCount: 1000, // for manual pagination, provide total row count from your backend response
@@ -31,7 +36,12 @@ return (
     <Table.ScrollContainer>
       <Table.Table>{/*...*/}</Table.Table>
     </Table.ScrollContainer>
-    <Table.Pagination {...paginationProps} />
+    <TablePagination {...paginationProps}>
+      <Pagination.PageMetadata>
+        {({count, pageEnd, pageStart}) => `${pageStart}-${pageEnd} of ${count}`}
+      </Pagination.PageMetadata>
+      <Pagination.PageButtons />
+    </TablePagination>
   </Table.Root>
 )
 ```

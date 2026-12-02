@@ -64,6 +64,7 @@ import {TableTitleBar, type TableTitleBarProps} from "./table-title-bar.js"
 
 export * from "./dynamic-render/index.js"
 export * from "./qds-table-context.js"
+export * from "./qds-table-root-context.js"
 export * from "./use-react-table.js"
 export * from "./use-react-table-react-compiler-compat.js"
 export * from "./use-table-pagination.js"
@@ -110,6 +111,9 @@ type TableComponent = {
    *   </Table.ScrollContainer>
    * </Table.Root>
    * ```
+   *
+   * @deprecated in 2.3.0, replaced by `TableToolbar`. Will be removed in
+   * the next major version.
    */
   ActionBar: typeof TableActionBar
   /**
@@ -164,6 +168,10 @@ type TableComponent = {
   /**
    * An action button for opening a column filter menu or interface. Renders a
    * `<button>` element by default.
+   *
+   * @deprecated in 2.3.0, import `TableColumnFilterAction` from
+   * `@qualcomm-ui/react/table-filters`. Will be removed in the next major
+   * version.
    */
   ColumnFilterAction: typeof TableColumnFilterAction
   /**
@@ -237,23 +245,9 @@ type TableComponent = {
    * Wrapper for pagination controls. This is a convenience component that wraps
    * `Pagination.Root` with table-specific styling and bindings.
    *
-   * @example
-   * ```tsx
-   * import {Pagination} from "@qualcomm-ui/react/pagination"
-   * import {useTablePagination, Table} from "@qualcomm-ui/react/table"
-   *
-   * const paginationProps = useTablePagination(table)
-   *
-   * <Table.Root>
-   *   <Table.ScrollContainer>...</Table.ScrollContainer>
-   *   <Table.Pagination {...paginationProps}>
-   *     <Pagination.PageMetadata>
-   *       {({pageStart, pageEnd, count}) => `${pageStart}-${pageEnd} of ${count}`}
-   *     </Pagination.PageMetadata>
-   *     <Pagination.PageButtons />
-   *   </Table.Pagination>
-   * </Table.Root>
-   * ```
+   * @deprecated in 2.4.0, replaced by `TablePagination` from
+   * `@qualcomm-ui/react/table-pagination`. Will be removed in the next major
+   * version.
    */
   Pagination: typeof TablePagination
   /**
@@ -262,13 +256,13 @@ type TableComponent = {
    * @example
    * ```tsx
    * <Table.Root>
-   *   <Table.ActionBar>...</Table.ActionBar>
+   *   <TableToolbar.Root>...</TableToolbar.Root>
    *   <Table.ScrollContainer>
    *     <Table.Table>...</Table.Table>
    *   </Table.ScrollContainer>
-   *   <Table.Pagination {...paginationProps}>
+   *   <TablePagination {...paginationProps}>
    *     // pagination controls
-   *   </Table.Pagination>
+   *   </TablePagination>
    * </Table.Root>
    * ```
    */
@@ -359,6 +353,10 @@ type TableComponent = {
    *   </Table.ScrollContainer>
    * </Table.Root>
    * ```
+   *
+   * @deprecated in 2.4.0, replaced by `TableTitleBar` from
+   * `@qualcomm-ui/react/table-title-bar`. Will be removed in the next major
+   * version.
    */
   TitleBar: typeof TableTitleBar
 }

@@ -3,37 +3,25 @@
 
 import type {ReactElement} from "react"
 
-import {
-  Pagination,
-  type PaginationRootProps,
-} from "@qualcomm-ui/react/pagination"
+import {Pagination} from "@qualcomm-ui/react/pagination"
+import type {TablePaginationProps} from "@qualcomm-ui/react/table-pagination"
 import {mergeProps} from "@qualcomm-ui/utils/merge-props"
 
 import {qdsTableApi} from "./qds-table-context.js"
 
-export interface TablePaginationProps extends PaginationRootProps {}
+/**
+ * The props type lives in `table-pagination`. A type-only import is erased at
+ * runtime, so it doesn't create an import cycle between the two modules.
+ */
+export type {TablePaginationProps}
 
 /**
  * Wrapper for pagination controls. This is a convenience component that wraps
  * `Pagination.Root` with table-specific styling and bindings.
  *
- * @example
- * ```tsx
- * import {Pagination} from "@qualcomm-ui/react/pagination"
- * import {useTablePagination, Table} from "@qualcomm-ui/react/table"
- *
- * const paginationProps = useTablePagination(table)
- *
- * <Table.Root>
- *   <Table.ScrollContainer>...</Table.ScrollContainer>
- *   <Table.Pagination {...paginationProps}>
- *     <Pagination.PageMetadata>
- *       {({pageStart, pageEnd, count}) => `${pageStart}-${pageEnd} of ${count}`}
- *     </Pagination.PageMetadata>
- *     <Pagination.PageButtons />
- *   </Table.Pagination>
- * </Table.Root>
- * ```
+ * @deprecated in 2.4.0, replaced by `TablePagination` from
+ * `@qualcomm-ui/react/table-pagination`. Will be removed in the next major
+ * version.
  */
 export function TablePagination({
   ...props

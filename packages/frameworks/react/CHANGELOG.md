@@ -1,5 +1,67 @@
 # @qualcomm-ui/react Changelog
 
+## 2.4.0
+
+Dec 1st, 2026
+
+### Features
+
+* [table-pagination]: add TablePagination, deprecate Table.Pagination ([c8ed34b](https://github.com/qualcomm/qualcomm-ui/commit/c8ed34b))
+* [table-toolbar]: size inputs in the toolbar to the table ([f83bfdd](https://github.com/qualcomm/qualcomm-ui/commit/f83bfdd))
+* [table-title-bar]: add TableTitleBar and deprecate Table.TitleBar ([64ee3b2](https://github.com/qualcomm/qualcomm-ui/commit/64ee3b2))
+* [input]: let surrounding components set the input size ([8c2b595](https://github.com/qualcomm/qualcomm-ui/commit/8c2b595))
+
+### Tests
+
+* [table-toolbar]: cover toolbar button and input sizes ([8823d80](https://github.com/qualcomm/qualcomm-ui/commit/8823d80))
+* [input]: cover input sizes from the input props context ([8c2ab21](https://github.com/qualcomm/qualcomm-ui/commit/8c2ab21))
+* [table-pagination]: cover useTablePagination from its new module ([65afdce](https://github.com/qualcomm/qualcomm-ui/commit/65afdce))
+
+### Bug Fixes
+
+* [table-filters]: use a fixed size for filter bar controls ([76692bf](https://github.com/qualcomm/qualcomm-ui/commit/76692bf))
+* [combobox]: frame the virtual list scroll container so its bottom border and scrollbar stay inside the frame ([54fd2ed](https://github.com/qualcomm/qualcomm-ui/commit/54fd2ed86e21ab0f90c31b0aff9cfba768630e9b))
+* [combobox]: accept `useFlushSync` in `virtualOptions`, and `virtualOptions` in the simple Combobox `contentProps` ([0281819](https://github.com/qualcomm/qualcomm-ui/commit/0281819248ff23fe074b716ce86126be1c2b01d5))
+* [combobox]: keep virtual list rows on screen while dragging the scrollbar or scrolling fast, instead of showing a blank list ([6213bb2](https://github.com/qualcomm/qualcomm-ui/commit/6213bb2158ec776eebcd6b7f78634e04a61e7123))
+* [collapsible]: let a controlled closed state override defaultOpen ([ad90e93](https://github.com/qualcomm/qualcomm-ui/commit/ad90e93))
+
+### Performance Improvements
+
+* [combobox]: memoise virtual rows and render more rows ahead, so fast scrolling through long lists no longer shows blank frames ([0281819](https://github.com/qualcomm/qualcomm-ui/commit/0281819248ff23fe074b716ce86126be1c2b01d5))
+
+### Miscellaneous Chores
+
+* **deps:** update dependencies [@qualcomm-ui/qds-core@2.3.0, @qualcomm-ui/core@1.16.1, @qualcomm-ui/utils@1.8.0, @qualcomm-ui/react-core@1.12.1]
+
+## 2.3.0
+
+Nov 24th, 2026
+
+### Features
+
+* [table-toolbar]: add TableToolbar and deprecate Table.ActionBar ([d8bee1e](https://github.com/qualcomm/qualcomm-ui/commit/d8bee1e))
+* [table-filters]: add TableFilterBar and move TableColumnFilterAction ([425f390](https://github.com/qualcomm/qualcomm-ui/commit/425f390))
+* [filters]: add filter controls ([a93202e](https://github.com/qualcomm/qualcomm-ui/commit/a93202e))
+* [filter-panel]: add the filter panel ([3c67889](https://github.com/qualcomm/qualcomm-ui/commit/3c67889))
+
+### Tests
+
+* [table-filters]: cover the filter bar ([a9d4bce](https://github.com/qualcomm/qualcomm-ui/commit/a9d4bce))
+* [tree]: cover checkable leaves and disabled descendants ([f193c91](https://github.com/qualcomm/qualcomm-ui/commit/f193c91))
+* [tree]: use meta key on macos instead of control ([02b6672](https://github.com/qualcomm/qualcomm-ui/commit/02b6672))
+* [filters]: cover filter controls and the filter panel ([9fd4444](https://github.com/qualcomm/qualcomm-ui/commit/9fd4444))
+* [table]: cover useTablePagination counts ([75b179a](https://github.com/qualcomm/qualcomm-ui/commit/75b179a))
+* [slider]: cover repeated marker values ([fd437f1](https://github.com/qualcomm/qualcomm-ui/commit/fd437f1))
+
+### Bug Fixes
+
+* [slider]: render repeated marker values once ([d1f1b79](https://github.com/qualcomm/qualcomm-ui/commit/d1f1b79))
+* [table]: count client-side rows in useTablePagination and warn on a missing totalCount ([04a28bb](https://github.com/qualcomm/qualcomm-ui/commit/04a28bb))
+
+### Miscellaneous Chores
+
+* **deps:** update dependencies [@qualcomm-ui/utils@1.7.0, @qualcomm-ui/qds-core@2.2.0, @qualcomm-ui/core@1.16.0, @qualcomm-ui/react-core@1.12.0]
+
 ## 2.2.2
 
 Nov 23rd, 2026

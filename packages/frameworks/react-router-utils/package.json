@@ -1,6 +1,6 @@
 {
   "name": "@qualcomm-ui/react-router-utils",
-  "version": "3.1.5",
+  "version": "3.1.7",
   "description": "Utilities for React Router",
   "license": "BSD-3-Clause-Clear",
   "author": "Ryan Bower",
@@ -40,14 +40,14 @@
     "postpublish": "qui-cli post-publish"
   },
   "dependencies": {
-    "@huggingface/transformers": "4.2.0",
+    "@huggingface/transformers": "4.3.2",
     "@orama/orama": "3.1.18",
     "my-ua-parser": "^2.0.4"
   },
   "devDependencies": {
     "@qualcomm-ui/cli": "catalog:",
-    "@qualcomm-ui/mdx-common": "workspace:^2.8.0",
-    "@qualcomm-ui/mdx-vite": "workspace:^5.2.0",
+    "@qualcomm-ui/mdx-common": "workspace:^2.8.1",
+    "@qualcomm-ui/mdx-vite": "workspace:^5.2.2",
     "@qualcomm-ui/tsconfig": "catalog:",
     "@qualcomm-ui/vite": "catalog:",
     "@types/node": "catalog:",
@@ -65,8 +65,8 @@
     "vitest": "catalog:"
   },
   "peerDependencies": {
-    "@qualcomm-ui/mdx-common": "workspace:^2.8.0",
-    "@qualcomm-ui/mdx-vite": "workspace:^5.2.0",
+    "@qualcomm-ui/mdx-common": "workspace:^2.8.1",
+    "@qualcomm-ui/mdx-vite": "workspace:^5.2.2",
     "minimatch": ">=10.0.3",
     "react": ">=19.0.0",
     "react-dom": ">=19.0.0",

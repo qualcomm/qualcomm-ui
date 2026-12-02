@@ -11,6 +11,7 @@ const displayedTypeKeys = new Set([
   "collapsedType",
   "prettyType",
   "type",
+  "writtenPrettyType",
 ])
 
 const identifierPattern = /[A-Za-z_$][\w$]*/g

@@ -1,5 +1,51 @@
 # @qualcomm-ui/qds-core Changelog
 
+## 2.3.0
+
+Dec 1st, 2026
+
+### Features
+
+* [table-pagination]: add TablePagination, deprecate Table.Pagination ([c8ed34b](https://github.com/qualcomm/qualcomm-ui/commit/c8ed34b))
+* [table-toolbar]: size inputs in the toolbar to the table ([f83bfdd](https://github.com/qualcomm/qualcomm-ui/commit/f83bfdd))
+* [table-title-bar]: add TableTitleBar and deprecate Table.TitleBar ([64ee3b2](https://github.com/qualcomm/qualcomm-ui/commit/64ee3b2))
+* [input]: let surrounding components set the input size ([8c2b595](https://github.com/qualcomm/qualcomm-ui/commit/8c2b595))
+
+### Bug Fixes
+
+* [table-filters]: use a fixed size for filter bar controls ([76692bf](https://github.com/qualcomm/qualcomm-ui/commit/76692bf))
+* [combobox]: show the focus ring while the input has focus and the list is closed ([c6e2e5e](https://github.com/qualcomm/qualcomm-ui/commit/c6e2e5ed425ce0bf0656254dfd8104ac4078f22d))
+* [combobox]: frame the virtual list scroll container so its bottom border and scrollbar stay inside the frame ([54fd2ed](https://github.com/qualcomm/qualcomm-ui/commit/54fd2ed86e21ab0f90c31b0aff9cfba768630e9b))
+* [combobox]: keep virtual list rows on screen while dragging the scrollbar or scrolling fast, instead of showing a blank list ([6213bb2](https://github.com/qualcomm/qualcomm-ui/commit/6213bb2158ec776eebcd6b7f78634e04a61e7123))
+* [table]: reduce toolbar and pagination padding ([b3199fd](https://github.com/qualcomm/qualcomm-ui/commit/b3199fd))
+
+### Documentation
+
+* [table]: correct the version of released deprecations ([8d1fe0d](https://github.com/qualcomm/qualcomm-ui/commit/8d1fe0d))
+
+### Miscellaneous Chores
+
+* **deps:** update dependencies [@qualcomm-ui/core@1.16.1, @qualcomm-ui/utils@1.8.0]
+
+## 2.2.0
+
+Nov 24th, 2026
+
+### Features
+
+* [table]: add toolbar, filter bar, and placeholder bindings and styles ([0b468f2](https://github.com/qualcomm/qualcomm-ui/commit/0b468f2))
+* [tree]: update indentation, focus ring, and checkbox hover styles ([54f05f1](https://github.com/qualcomm/qualcomm-ui/commit/54f05f1))
+* [filters]: add filter controls ([a93202e](https://github.com/qualcomm/qualcomm-ui/commit/a93202e))
+* [filter-panel]: add the filter panel ([3c67889](https://github.com/qualcomm/qualcomm-ui/commit/3c67889))
+
+### Bug Fixes
+
+* [checkbox]: apply the hover border color to hovered controls ([547a163](https://github.com/qualcomm/qualcomm-ui/commit/547a163))
+
+### Miscellaneous Chores
+
+* **deps:** update dependencies [@qualcomm-ui/utils@1.7.0, @qualcomm-ui/core@1.16.0]
+
 ## 2.1.2
 
 Nov 23rd, 2026

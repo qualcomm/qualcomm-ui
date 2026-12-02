@@ -54,7 +54,7 @@
   "devDependencies": {
     "@qualcomm-ui/cli": "catalog:",
     "@qualcomm-ui/css-utils": "catalog:",
-    "@qualcomm-ui/qds-core": "workspace:^2.1.2",
+    "@qualcomm-ui/qds-core": "workspace:^2.3.0",
     "@qualcomm-ui/tsconfig": "catalog:",
     "@qualcomm-ui/vite": "catalog:",
     "@qualcomm-ui/vscode-core": "workspace:^0.0.0",

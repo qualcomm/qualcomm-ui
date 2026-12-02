@@ -19,6 +19,10 @@ const highlightCollection = comboboxCollection({
   items: ["Delta", "Zeta", "Eta"],
 })
 
+const longCollection = comboboxCollection({
+  items: Array.from({length: 200}, (_, index) => `Item ${index}`),
+})
+
 interface Person {
   id: string
   name: string
@@ -335,6 +339,231 @@ const testCases: MultiComponentTest[] = [
         await expect
           .element(page.getByRole("option", {name: "Option 3"}))
           .not.toBeInTheDocument()
+      })
+    },
+  },
+  {
+    composite() {
+      @Component({
+        imports: [ComboboxModule, PortalDirective],
+        template: `
+          <div defaultOpen q-combobox-root [collection]="collection">
+            <label q-combobox-label>Label</label>
+            <div q-combobox-control>
+              <input q-combobox-input />
+              <button q-combobox-trigger></button>
+            </div>
+            <ng-template qPortal>
+              <div q-combobox-positioner>
+                <div q-combobox-virtual-content>
+                  <ng-container *comboboxVirtualizer="let virtualizer">
+                    @for (
+                      virtualItem of virtualizer.getVirtualItems();
+                      track virtualItem.index
+                    ) {
+                      @let item = collection.items.at(virtualItem.index);
+                      <div q-combobox-virtual-item [virtualItem]="virtualItem">
+                        <span q-combobox-item-text>
+                          {{ collection.stringifyItem(item) }}
+                        </span>
+                        <span q-combobox-item-indicator></span>
+                      </div>
+                    }
+                  </ng-container>
+                </div>
+              </div>
+            </ng-template>
+          </div>
+        `,
+      })
+      class CompositeComponent {
+        collection = longCollection
+      }
+      return CompositeComponent
+    },
+    simple() {
+      @Component({
+        imports: [ComboboxModule],
+        template: `
+          <q-combobox
+            defaultOpen
+            label="Label"
+            virtual
+            [collection]="collection"
+          />
+        `,
+      })
+      class SimpleComponent {
+        collection = longCollection
+      }
+      return SimpleComponent
+    },
+    testCase(component) {
+      test(`after scrolling, the row at that position is at the top of the list — ${component.name}`, async () => {
+        await render(component)
+
+        await expect.element(page.getByRole("listbox")).toBeVisible()
+
+        const positioner = page
+          .getByRole("listbox")
+          .element()
+          .closest<HTMLElement>('[data-combobox-part="positioner"]')!
+        positioner.scrollTop = 150 * 40
+
+        const option = page.getByRole("option", {name: /^Item 150$/})
+        await expect.element(option).toBeVisible()
+
+        await expect
+          .poll(() => {
+            const element = option.element()
+            const top = element.getBoundingClientRect().top
+            const expected =
+              positioner.getBoundingClientRect().top + positioner.clientTop
+            return Math.abs(top - expected) <= 1
+          })
+          .toBe(true)
+      })
+    },
+  },
+  {
+    composite() {
+      @Component({
+        imports: [ComboboxModule, PortalDirective],
+        template: `
+          <div defaultOpen q-combobox-root [collection]="collection">
+            <label q-combobox-label>Label</label>
+            <div q-combobox-control>
+              <input q-combobox-input />
+              <button q-combobox-trigger></button>
+            </div>
+            <ng-template qPortal>
+              <div q-combobox-positioner>
+                <div
+                  q-combobox-virtual-content
+                  [virtualOptions]="virtualOptions"
+                >
+                  <ng-container *comboboxVirtualizer="let virtualizer">
+                    @for (
+                      virtualItem of virtualizer.getVirtualItems();
+                      track virtualItem.index
+                    ) {
+                      @let item = collection.items.at(virtualItem.index);
+                      <div q-combobox-virtual-item [virtualItem]="virtualItem">
+                        <span q-combobox-item-text>
+                          {{ collection.stringifyItem(item) }}
+                        </span>
+                        <span q-combobox-item-indicator></span>
+                      </div>
+                    }
+                  </ng-container>
+                </div>
+              </div>
+            </ng-template>
+          </div>
+        `,
+      })
+      class CompositeComponent {
+        collection = longCollection
+        virtualOptions: Partial<
+          AngularVirtualizerOptions<HTMLDivElement, HTMLDivElement>
+        > = {
+          isScrollingResetDelay: 10000,
+        }
+      }
+      return CompositeComponent
+    },
+    testCase(component) {
+      test(`rows follow small scroll steps within the first row — ${component.name}`, async () => {
+        await render(component)
+
+        await expect.element(page.getByRole("listbox")).toBeVisible()
+
+        const positioner = page
+          .getByRole("listbox")
+          .element()
+          .closest<HTMLElement>('[data-combobox-part="positioner"]')!
+        const nextFrame = () =>
+          new Promise((resolve) => requestAnimationFrame(resolve))
+
+        positioner.scrollTop = 10
+        await nextFrame()
+        await nextFrame()
+        positioner.scrollTop = 25
+
+        const option = page.getByRole("option", {name: /^Item 0$/})
+        await expect
+          .poll(() => {
+            const top = option.element().getBoundingClientRect().top
+            const expected =
+              positioner.getBoundingClientRect().top + positioner.clientTop - 25
+            return Math.abs(top - expected) <= 1
+          })
+          .toBe(true)
+      })
+    },
+  },
+  {
+    simple() {
+      @Component({
+        imports: [ComboboxModule],
+        template: `
+          <q-combobox defaultOpen label="Label" [collection]="collection">
+            <div q-combobox-virtual-content [virtualOptions]="virtualOptions">
+              <ng-container *comboboxVirtualizer="let virtualizer">
+                @for (
+                  virtualItem of virtualizer.getVirtualItems();
+                  track virtualItem.index
+                ) {
+                  @let item = collection.items.at(virtualItem.index);
+                  <div q-combobox-virtual-item [virtualItem]="virtualItem">
+                    <span q-combobox-item-text>
+                      {{ collection.stringifyItem(item) }}
+                    </span>
+                    <span q-combobox-item-indicator></span>
+                  </div>
+                }
+              </ng-container>
+            </div>
+          </q-combobox>
+        `,
+      })
+      class SimpleComponent {
+        collection = longCollection
+        virtualOptions: Partial<
+          AngularVirtualizerOptions<HTMLDivElement, HTMLDivElement>
+        > = {
+          isScrollingResetDelay: 10000,
+        }
+      }
+      return SimpleComponent
+    },
+    testCase(component) {
+      test(`projected virtual content follows small scroll steps — ${component.name}`, async () => {
+        await render(component)
+
+        await expect.element(page.getByRole("listbox")).toBeVisible()
+
+        const positioner = page
+          .getByRole("listbox")
+          .element()
+          .closest<HTMLElement>('[data-combobox-part="positioner"]')!
+        const nextFrame = () =>
+          new Promise((resolve) => requestAnimationFrame(resolve))
+
+        positioner.scrollTop = 10
+        await nextFrame()
+        await nextFrame()
+        positioner.scrollTop = 25
+
+        const option = page.getByRole("option", {name: /^Item 0$/})
+        await expect
+          .poll(() => {
+            const top = option.element().getBoundingClientRect().top
+            const expected =
+              positioner.getBoundingClientRect().top + positioner.clientTop - 25
+            return Math.abs(top - expected) <= 1
+          })
+          .toBe(true)
       })
     },
   },

@@ -2,6 +2,10 @@
 // SPDX-License-Identifier: BSD-3-Clause-Clear
 
 import type {Cell, Header, Row, SortDirection} from "@qualcomm-ui/core/table"
+import type {QdsButtonApiProps} from "@qualcomm-ui/qds-core/button"
+import type {QdsInputContextProps} from "@qualcomm-ui/qds-core/input"
+import type {QdsPaginationApiProps} from "@qualcomm-ui/qds-core/pagination"
+import type {QdsTagApiProps} from "@qualcomm-ui/qds-core/tag"
 import type {BooleanDataAttr} from "@qualcomm-ui/utils/attributes"
 import type {JSX} from "@qualcomm-ui/utils/machine"
 
@@ -174,10 +178,19 @@ export interface QdsTableScrollContainerBindings {
   className: TableClasses["scrollContainer"]
 }
 
+/**
+ * @deprecated in 2.2.0, replaced by {@link QdsTableToolbarRootBindings}.
+ * Will be removed in the next major version.
+ */
 export interface QdsTableActionBarBindings {
   className: TableClasses["actionBar"]
 }
 
+/**
+ * @deprecated in 2.3.0, replaced by
+ * {@link QdsTableTitleBarRootBindings}. Will be removed in the next major
+ * version.
+ */
 export interface QdsTableTitleBarBindings {
   className: TableClasses["titleBar"]
 }
@@ -194,6 +207,7 @@ export interface QdsTableColumnSortActionBindings {
 }
 
 export interface QdsTableColumnFilterActionBindings {
+  "aria-label": string
   className: TableClasses["columnFilterAction"]
   "data-is-filtered": BooleanDataAttr
 }
@@ -258,6 +272,11 @@ export interface QdsTableRowExpandButtonProps {
 }
 
 export interface QdsTableApi {
+  /**
+   * @deprecated in 2.2.0, replaced by
+   * {@link QdsTableRootApi.getToolbarBindings}. Will be removed in the next major
+   * version.
+   */
   getActionBarBindings(): QdsTableActionBarBindings
   getBodyBindings(): QdsTableBodyBindings
   getCellActionBindings(): QdsTableCellActionBindings
@@ -283,6 +302,7 @@ export interface QdsTableApi {
     props: QdsTableHeaderCellProps,
   ): QdsTableHeaderCellBindings
   getPaginationBindings(): QdsTablePaginationBindings
+  /** @deprecated since 2.2.0. No longer used, migrate to {@link QdsTableRootApi} */
   getRootBindings(props: QdsTableApiProps): QdsTableRootBindings
   getRowBindings(props: QdsTableRowProps): QdsTableRowBindings
   getRowDragPreviewBindings(): QdsTableRowDragPreviewBindings
@@ -294,5 +314,132 @@ export interface QdsTableApi {
   ): QdsTableRowExpandButtonBindings
   getScrollContainerBindings(): QdsTableScrollContainerBindings
   getTableBindings(): QdsTableTableBindings
+  /**
+   * @deprecated in 2.3.0, replaced by
+   * {@link QdsTableRootApi.getTitleBarBindings}. Will be removed in the next
+   * major version.
+   */
   getTitleBarBindings(): QdsTableTitleBarBindings
+}
+
+export interface QdsTableTitleBarRootBindings {
+  className: TableClasses["titleBarRoot"]
+  "data-size": QdsTableSize
+}
+
+export interface QdsTableTitleBarHeadingBindings {
+  className: TableClasses["titleBarHeading"]
+}
+
+export interface QdsTableTitleBarDescriptionBindings {
+  className: TableClasses["titleBarDescription"]
+}
+
+export interface QdsTableToolbarRootBindings {
+  className: TableClasses["toolbarRoot"]
+  "data-size": QdsTableSize
+}
+
+export interface QdsTableToolbarStartBindings {
+  className: TableClasses["toolbarStart"]
+}
+
+export interface QdsTableToolbarEndBindings {
+  className: TableClasses["toolbarEnd"]
+}
+
+export interface QdsTablePlaceholderRootBindings {
+  className: TableClasses["placeholderRoot"]
+  "data-size": QdsTableSize
+}
+
+export interface QdsTablePlaceholderActionBindings {
+  className: TableClasses["placeholderAction"]
+}
+
+export interface QdsTablePlaceholderDescriptionBindings {
+  className: TableClasses["placeholderDescription"]
+}
+
+export interface QdsTablePlaceholderHeadingBindings {
+  className: TableClasses["placeholderHeading"]
+}
+
+export interface QdsTableFilterBarRootBindings {
+  className: TableClasses["filterBarRoot"]
+  "data-size": QdsTableSize
+}
+
+export interface QdsTableFilterBarFilterListProps {
+  /**
+   * Whether every applied filter is visible. When `false`, the list is clamped
+   * to a single row.
+   */
+  expanded?: boolean
+}
+
+export interface QdsTableFilterBarFilterListBindings {
+  className: TableClasses["filterBarFilterList"]
+  "data-expanded": BooleanDataAttr
+}
+
+export interface QdsTableFilterBarClearTriggerBindings {
+  className: TableClasses["filterBarClearTrigger"]
+}
+
+export interface QdsTableFilterBarExpandTriggerProps {
+  /**
+   * Whether every applied filter is visible. Toggles between the "+N more" and
+   * "Show less" states.
+   */
+  expanded?: boolean
+}
+
+export interface QdsTableFilterBarExpandTriggerBindings {
+  className: TableClasses["filterBarExpandTrigger"]
+  "data-expanded": BooleanDataAttr
+}
+
+export interface QdsTableRootApi {
+  getFilterBarBindings(): QdsTableFilterBarRootBindings
+  getFilterBarButtonProps(): QdsButtonApiProps
+  getFilterBarClearTriggerBindings(): QdsTableFilterBarClearTriggerBindings
+  getFilterBarExpandTriggerBindings(
+    props: QdsTableFilterBarExpandTriggerProps,
+  ): QdsTableFilterBarExpandTriggerBindings
+  /**
+   * Props for the `Button` of the filter bar expand trigger. Its size doesn't
+   * change with the table size.
+   */
+  getFilterBarExpandTriggerProps(): QdsButtonApiProps
+  getFilterBarFilterListBindings(
+    props: QdsTableFilterBarFilterListProps,
+  ): QdsTableFilterBarFilterListBindings
+  /**
+   * Props for the `Tag` of each applied filter value in the filter list.
+   */
+  getFilterBarTagProps(): QdsTagApiProps
+  /**
+   * Props for the `Pagination.Root` of the table pagination, sized to the
+   * table.
+   */
+  getPaginationProps(): QdsPaginationApiProps
+  getPlaceholderActionBindings(): QdsTablePlaceholderActionBindings
+  getPlaceholderBindings(): QdsTablePlaceholderRootBindings
+  getPlaceholderButtonProps(): QdsButtonApiProps
+  getPlaceholderDescriptionBindings(): QdsTablePlaceholderDescriptionBindings
+  getPlaceholderHeadingBindings(): QdsTablePlaceholderHeadingBindings
+  getRootBindings(): QdsTableRootBindings
+  getTitleBarBindings(): QdsTableTitleBarRootBindings
+  getTitleBarDescriptionBindings(): QdsTableTitleBarDescriptionBindings
+  getTitleBarHeadingBindings(): QdsTableTitleBarHeadingBindings
+  getToolbarBindings(): QdsTableToolbarRootBindings
+  getToolbarButtonProps(): QdsButtonApiProps
+  getToolbarEndBindings(): QdsTableToolbarEndBindings
+  /**
+   * Props for the inputs rendered inside the toolbar, such as `TextInput` and
+   * `Select`, sized to the table.
+   */
+  getToolbarInputProps(): QdsInputContextProps
+  getToolbarStartBindings(): QdsTableToolbarStartBindings
 }

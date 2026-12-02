@@ -21,7 +21,10 @@
   }
 
   &:has(.qui-table__action-bar),
-  &:has(.qui-table__title-bar) {
+  &:has(.qui-table__title-bar),
+  &:has(.qui-table__title-bar-root),
+  &:has(.qui-table__toolbar-root),
+  &:has(.qui-table__filter-bar-root) {
     --table-border-top-radius: none;
   }
 
@@ -35,6 +38,8 @@
     --cell-min-height: var(--sizing-1000);
     --cell-padding-x: var(--spacing-300);
     --header-font: var(--font-static-body-xs-bold);
+    --title-bar-description-font: var(--font-static-body-xs-default);
+    --title-bar-heading-font: var(--font-static-heading-xxs-default);
   }
   &[data-size="md"] {
     --action-bar-height: var(--sizing-1400);
@@ -42,6 +47,8 @@
     --cell-min-height: var(--sizing-1200);
     --cell-padding-x: var(--spacing-400);
     --header-font: var(--font-static-body-xs-bold);
+    --title-bar-description-font: var(--font-static-body-xs-default);
+    --title-bar-heading-font: var(--font-static-heading-xxs-default);
   }
   &[data-size="lg"] {
     --action-bar-height: 68px;
@@ -49,6 +56,8 @@
     --cell-min-height: var(--sizing-1400);
     --cell-padding-x: var(--spacing-500);
     --header-font: var(--font-static-body-sm-bold);
+    --title-bar-description-font: var(--font-static-body-sm-default);
+    --title-bar-heading-font: var(--font-static-heading-xs-default);
   }
 }
 
@@ -119,9 +128,28 @@
   vertical-align: middle;
 }
 
-.qui-table__title-bar {
+.qui-table__title-bar,
+.qui-table__title-bar-root {
   background: var(--color-background-neutral-02);
+  border-bottom: solid 1px var(--table-border-color);
   min-height: var(--sizing-1200);
+  padding: var(--spacing-200) var(--cell-padding-x);
+}
+
+.qui-table__title-bar-root {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.qui-table__title-bar-heading {
+  color: var(--color-text-neutral-primary);
+  font: var(--title-bar-heading-font);
+}
+
+.qui-table__title-bar-description {
+  color: var(--color-text-neutral-secondary);
+  font: var(--title-bar-description-font);
 }
 
 .qui-table__action-bar {
@@ -220,11 +248,20 @@
   cursor: col-resize;
 }
 
+.qui-table__root[data-size="sm"] {
+  .qui-table__pagination {
+    padding: var(--spacing-175) var(--cell-padding-x);
+  }
+  .qui-table__toolbar-root {
+    padding: var(--spacing-175) var(--cell-padding-x);
+  }
+}
+
 .qui-table__pagination {
   background: var(--color-background-neutral-02);
   display: flex;
   justify-content: space-between;
-  padding: var(--spacing-400) var(--cell-padding-x);
+  padding: var(--spacing-200) var(--cell-padding-x);
   width: 100%;
 }
 
@@ -257,4 +294,68 @@
       fill: currentColor;
     }
   }
+}
+
+/* Filter bar */
+.qui-table__filter-bar-root {
+  align-items: flex-start;
+  background: var(--color-background-neutral-02);
+  border-bottom: solid 1px var(--table-border-color);
+  display: flex;
+  gap: var(--spacing-1200);
+  padding: var(--spacing-250) var(--cell-padding-x);
+
+  /* The height of the filter list's tags, set by getFilterBarTagProps */
+  --filter-bar-row-height: var(--sizing-600);
+}
+
+.qui-table__filter-bar-filter-list {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: var(--spacing-200);
+  min-width: 0;
+
+  > * {
+    flex-shrink: 0;
+  }
+
+  /*
+   * Tags that don't fit are hidden once the list measures them. Until then,
+   * such as in server-rendered markup, the rows after the first are clipped.
+   * `clip` also stops focus from scrolling the list.
+   */
+  &:not([data-expanded]) {
+    max-height: var(--filter-bar-row-height);
+    overflow: clip;
+  }
+}
+
+.qui-table__filter-bar-clear-trigger,
+.qui-table__filter-bar-expand-trigger {
+  flex-shrink: 0;
+}
+
+/* Toolbar */
+.qui-table__toolbar-root {
+  align-items: center;
+  background: var(--color-background-neutral-02);
+  border-bottom: solid 1px var(--table-border-color);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-200);
+  justify-content: space-between;
+  min-height: var(--action-bar-height);
+  padding: var(--spacing-200) var(--cell-padding-x);
+}
+
+.qui-table__toolbar-start,
+.qui-table__toolbar-end {
+  align-items: center;
+  display: flex;
+  gap: var(--spacing-200);
+}
+
+.qui-table__toolbar-end {
+  margin-inline-start: auto;
 }

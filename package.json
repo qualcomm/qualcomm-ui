@@ -14,7 +14,7 @@
     "build:react": "turbo run build --filter=!./packages/docs/* --filter=!./packages/debug-apps/* --filter=!./packages/frameworks/angular* --filter=!./packages/common/typedoc",
     "build:docs": "turbo run build --filter=./packages/docs/*",
     "dev": "turbo run dev --filter=!./packages/docs/* --filter=!./packages/debug-apps/* --filter=!./packages/common/typedoc",
-    "dev:react": "turbo run dev --filter '@qualcomm-ui/react-internal' --filter '@qualcomm-ui/react-swagger*...' --filter '@qualcomm-ui/react-router-utils' --filter '@qualcomm-ui/react-mdx*...' --filter '@qualcomm-ui/mdx-vite*...'",
+    "dev:react": "turbo run dev --filter '@qualcomm-ui/react-internal' --filter '@qualcomm-ui/react-swagger*...' --filter '@qualcomm-ui/react-router-utils' --filter '@qualcomm-ui/react-mdx*...' --filter '@qualcomm-ui/mdx-vite*...' --filter '@qualcomm-ui/typescoop...'",
     "dev:angular": "turbo run dev --filter=@qualcomm-ui/angular-core --filter=@qualcomm-ui/angular",
     "angular": "pnpm -C packages/frameworks/angular",
     "angular-core": "pnpm -C packages/frameworks/angular-core",

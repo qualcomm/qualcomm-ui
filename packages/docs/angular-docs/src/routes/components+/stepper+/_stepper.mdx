@@ -110,6 +110,29 @@ Use the [pending](./#pending) input to mark steps as pending. This is typically 
 
 <QdsDemo name="StepperPendingDemo" />
 
+### Lazy Mounted
+
+::: terms
+deferred rendering, conditional rendering, unmount inactive steps, multi-step form
+:::
+
+By default, every step's content is mounted and inactive steps are hidden. Use the [lazyMount](#lazyMount) and [unmountOnExit](#unmountOnExit) inputs to control render behavior for inactive steps.
+
+Set both to keep only the current step's content mounted. In a form spanning multiple steps, this limits validation to the current step when the form library only validates mounted fields.
+
+> [!warning/Wrap the content in @if]
+> Angular creates projected content regardless of these inputs, so on their own they have no effect. Wrap the content in `@if` with the directive's `shouldRender()` signal, referenced through the `stepperContent` export. The `q-stepper-content` element itself stays in the DOM.
+
+```angular-html
+<div #content="stepperContent" q-stepper-content [index]="i">
+  @if (content.shouldRender()) {
+    <q-text-input label="Name" />
+  }
+</div>
+```
+
+<QdsDemo name="StepperLazyMountedDemo" />
+
 ### Sizes
 
 The stepper comes in two [sizes](./#size): `sm` and `lg`. The default size is `lg`.

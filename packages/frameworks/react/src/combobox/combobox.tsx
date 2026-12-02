@@ -33,7 +33,10 @@ import {
 } from "./combobox-positioner.js"
 import {ComboboxRoot, type ComboboxRootProps} from "./combobox-root.js"
 import {ComboboxTrigger, type ComboboxTriggerProps} from "./combobox-trigger.js"
-import {ComboboxVirtualContent} from "./combobox-virtual-content.js"
+import {
+  ComboboxVirtualContent,
+  type ComboboxVirtualContentProps,
+} from "./combobox-virtual-content.js"
 
 export interface ComboboxProps<
   T extends CollectionItem,
@@ -60,11 +63,13 @@ export interface ComboboxProps<
   clearTriggerProps?: ComboboxClearTriggerProps
 
   /**
-   * Props applied to the content element.
+   * Props applied to the content element. `virtualOptions` only applies when
+   * {@link virtual} is `true`.
    *
    * @inheritDoc
    */
-  contentProps?: ComboboxContentProps
+  contentProps?: ComboboxContentProps &
+    Pick<ComboboxVirtualContentProps<T>, "virtualOptions">
 
   /**
    * Props applied to the control element.
@@ -216,6 +221,9 @@ export function Combobox<T extends CollectionItem = CollectionItem>({
     inputProps["aria-labelledby"] = ariaLabelledBy
   }
 
+  const {virtualOptions: _virtualOptions, ...nonVirtualContentProps} =
+    contentProps ?? {}
+
   const ids = {
     clearTrigger: useOptionalContentId(
       !clearTriggerProps?.hidden,
@@ -257,7 +265,7 @@ export function Combobox<T extends CollectionItem = CollectionItem>({
               <ComboboxEmpty {...emptyProps}>{emptyContent}</ComboboxEmpty>
             </ComboboxVirtualContent>
           ) : (
-            <ComboboxContent {...contentProps} id={ids.content}>
+            <ComboboxContent {...nonVirtualContentProps} id={ids.content}>
               <ComboboxEmpty {...emptyProps}>{emptyContent}</ComboboxEmpty>
               <ComboboxItems
                 highlightMatchingText={highlightMatchingText}

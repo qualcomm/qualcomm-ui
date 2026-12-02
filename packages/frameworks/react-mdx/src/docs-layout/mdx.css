@@ -540,9 +540,8 @@ hr.mdx {
   border: none;
   color: var(--color-text-neutral-primary);
   display: flex;
-  font: var(--font-static-heading-xs-default);
+  font: var(--font-static-body-md-bold);
   font-family: var(--font-family-secondary), sans-serif;
-  font-weight: var(--font-weight-heading-default);
   gap: 8px;
   padding: 24px;
   width: 100%;

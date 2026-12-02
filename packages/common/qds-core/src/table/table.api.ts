@@ -1,12 +1,22 @@
 // Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 // SPDX-License-Identifier: BSD-3-Clause-Clear
 
+import type {QdsButtonApiProps} from "@qualcomm-ui/qds-core/button"
+import type {QdsInputContextProps} from "@qualcomm-ui/qds-core/input"
+import type {QdsPaginationApiProps} from "@qualcomm-ui/qds-core/pagination"
+import type {QdsTagApiProps} from "@qualcomm-ui/qds-core/tag"
 import {booleanDataAttr} from "@qualcomm-ui/utils/attributes"
 import type {PropNormalizer} from "@qualcomm-ui/utils/machine"
 
 import {tableClasses} from "./table.classes.js"
 import type {
   QdsTableActionBarBindings,
+  QdsTableFilterBarClearTriggerBindings,
+  QdsTableFilterBarExpandTriggerBindings,
+  QdsTableFilterBarExpandTriggerProps,
+  QdsTableFilterBarFilterListBindings,
+  QdsTableFilterBarFilterListProps,
+  QdsTableFilterBarRootBindings,
   QdsTableApi,
   QdsTableApiProps,
   QdsTableBodyBindings,
@@ -24,6 +34,7 @@ import type {
   QdsTableColumnSortActionBindings,
   QdsTableColumnSortActionProps,
   QdsTableDragHandleBindings,
+  QdsTableRootApi,
   QdsTableFooterBindings,
   QdsTableHeaderBindings,
   QdsTableHeaderCellBindings,
@@ -40,6 +51,16 @@ import type {
   QdsTableScrollContainerBindings,
   QdsTableTableBindings,
   QdsTableTitleBarBindings,
+  QdsTableTitleBarDescriptionBindings,
+  QdsTableTitleBarHeadingBindings,
+  QdsTableTitleBarRootBindings,
+  QdsTableToolbarRootBindings,
+  QdsTableToolbarEndBindings,
+  QdsTableToolbarStartBindings,
+  QdsTablePlaceholderActionBindings,
+  QdsTablePlaceholderDescriptionBindings,
+  QdsTablePlaceholderRootBindings,
+  QdsTablePlaceholderHeadingBindings,
 } from "./table.types.js"
 
 export function createQdsTableApi(normalize: PropNormalizer): QdsTableApi {
@@ -83,6 +104,9 @@ export function createQdsTableApi(normalize: PropNormalizer): QdsTableApi {
       props: QdsTableColumnFilterProps,
     ): QdsTableColumnFilterActionBindings {
       return normalize.button({
+        "aria-label": props.header
+          ? `Filter ${props.header.column.getFilterLabel()}`
+          : "Filter",
         className: tableClasses.columnFilterAction,
         "data-is-filtered": booleanDataAttr(
           props?.isFiltered || props.header?.column.getIsFiltered(),
@@ -206,6 +230,129 @@ export function createQdsTableApi(normalize: PropNormalizer): QdsTableApi {
     },
     getTitleBarBindings(): QdsTableTitleBarBindings {
       return normalize.element({className: tableClasses.titleBar})
+    },
+  }
+}
+
+export function createQdsTableRootApi(
+  props: QdsTableApiProps,
+  normalize: PropNormalizer,
+): QdsTableRootApi {
+  const size = props.size || "md"
+
+  return {
+    getFilterBarBindings(): QdsTableFilterBarRootBindings {
+      return normalize.element({
+        className: tableClasses.filterBarRoot,
+        "data-size": size,
+      })
+    },
+    getFilterBarButtonProps(): QdsButtonApiProps {
+      return {
+        density: "compact",
+        size: "md",
+        variant: "ghost",
+      }
+    },
+    getFilterBarClearTriggerBindings(): QdsTableFilterBarClearTriggerBindings {
+      return normalize.button({
+        className: tableClasses.filterBarClearTrigger,
+      })
+    },
+    getFilterBarExpandTriggerBindings(
+      expandTriggerProps: QdsTableFilterBarExpandTriggerProps,
+    ): QdsTableFilterBarExpandTriggerBindings {
+      return normalize.button({
+        className: tableClasses.filterBarExpandTrigger,
+        "data-expanded": booleanDataAttr(expandTriggerProps.expanded),
+      })
+    },
+    getFilterBarExpandTriggerProps(): QdsButtonApiProps {
+      return {
+        size: "md",
+      }
+    },
+    getFilterBarFilterListBindings(
+      filterListProps: QdsTableFilterBarFilterListProps,
+    ): QdsTableFilterBarFilterListBindings {
+      return normalize.element({
+        className: tableClasses.filterBarFilterList,
+        "data-expanded": booleanDataAttr(filterListProps.expanded),
+      })
+    },
+    getFilterBarTagProps(): QdsTagApiProps {
+      return {
+        emphasis: "neutral-outline",
+        shape: "rounded",
+        size: "md",
+        variant: "dismissable",
+      }
+    },
+    getPaginationProps(): QdsPaginationApiProps {
+      return {
+        size: size === "lg" ? "md" : "sm",
+      }
+    },
+    getPlaceholderActionBindings(): QdsTablePlaceholderActionBindings {
+      return normalize.element({className: tableClasses.placeholderAction})
+    },
+    getPlaceholderBindings(): QdsTablePlaceholderRootBindings {
+      return normalize.element({
+        className: tableClasses.placeholderRoot,
+        "data-size": size,
+      })
+    },
+    getPlaceholderButtonProps(): QdsButtonApiProps {
+      return {
+        size: size === "lg" ? "md" : "sm",
+      }
+    },
+    getPlaceholderDescriptionBindings(): QdsTablePlaceholderDescriptionBindings {
+      return normalize.element({className: tableClasses.placeholderDescription})
+    },
+    getPlaceholderHeadingBindings(): QdsTablePlaceholderHeadingBindings {
+      return normalize.element({className: tableClasses.placeholderHeading})
+    },
+    getRootBindings(): QdsTableRootBindings {
+      return normalize.element({
+        className: tableClasses.root,
+        "data-show-column-divider": booleanDataAttr(props.showColumnDivider),
+        "data-size": size,
+      })
+    },
+    getTitleBarBindings(): QdsTableTitleBarRootBindings {
+      return normalize.element({
+        className: tableClasses.titleBarRoot,
+        "data-size": size,
+      })
+    },
+    getTitleBarDescriptionBindings(): QdsTableTitleBarDescriptionBindings {
+      return normalize.element({className: tableClasses.titleBarDescription})
+    },
+    getTitleBarHeadingBindings(): QdsTableTitleBarHeadingBindings {
+      return normalize.element({className: tableClasses.titleBarHeading})
+    },
+    getToolbarBindings(): QdsTableToolbarRootBindings {
+      return normalize.element({
+        className: tableClasses.toolbarRoot,
+        "data-size": size,
+      })
+    },
+    getToolbarButtonProps(): QdsButtonApiProps {
+      return {
+        size: size === "lg" ? "md" : "sm",
+      }
+    },
+    getToolbarEndBindings(): QdsTableToolbarEndBindings {
+      return normalize.element({className: tableClasses.toolbarEnd})
+    },
+    getToolbarInputProps(): QdsInputContextProps {
+      return {
+        size: size === "lg" ? "md" : "sm",
+      }
+    },
+    getToolbarStartBindings(): QdsTableToolbarStartBindings {
+      return normalize.element({className: tableClasses.toolbarStart})
     },
   }
 }

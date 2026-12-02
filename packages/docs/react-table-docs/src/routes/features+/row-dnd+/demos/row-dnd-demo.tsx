@@ -4,6 +4,7 @@ import {type ColumnDef, getCoreRowModel} from "@qualcomm-ui/core/table"
 import {Button} from "@qualcomm-ui/react/button"
 import {ProgressRing} from "@qualcomm-ui/react/progress-ring"
 import {RenderHeader, Table, useReactTable} from "@qualcomm-ui/react/table"
+import {TableToolbar} from "@qualcomm-ui/react/table-toolbar"
 import {arrayMove} from "@qualcomm-ui/utils/array"
 
 import {DraggableRow} from "./draggable-row"
@@ -73,12 +74,14 @@ export function RowDndDemo() {
 
   return (
     <Table.Root>
-      <Table.ActionBar>
-        <Button onClick={() => void regenerateData()} variant="outline">
-          Regenerate
-        </Button>
-        {isFetching ? <ProgressRing size="xs" /> : null}
-      </Table.ActionBar>
+      <TableToolbar.Root>
+        <TableToolbar.End>
+          {isFetching ? <ProgressRing size="xs" /> : null}
+          <Button onClick={() => void regenerateData()} variant="outline">
+            Regenerate
+          </Button>
+        </TableToolbar.End>
+      </TableToolbar.Root>
       <Table.ScrollContainer>
         <Table.Table>
           <Table.Header>

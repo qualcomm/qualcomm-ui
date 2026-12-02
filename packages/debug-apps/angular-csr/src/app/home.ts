@@ -50,6 +50,8 @@ export class Home {
     {name: "Dialog", path: "/dialog"},
     {name: "Divider", path: "/divider"},
     {name: "Drawer", path: "/drawer"},
+    {name: "Filter Controls", path: "/filter-controls"},
+    {name: "Filter Panel", path: "/filter-panel"},
     {name: "Icon", path: "/icon"},
     {name: "Icon Button", path: "/icon-button"},
     {name: "Inline Icon Button", path: "/inline-icon-button"},

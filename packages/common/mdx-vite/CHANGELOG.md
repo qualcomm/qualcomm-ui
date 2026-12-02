@@ -1,5 +1,25 @@
 # @qualcomm-ui/mdx-vite Changelog
 
+## 5.2.2
+
+Dec 1st, 2026
+
+### Bug Fixes
+
+* [type-refs]: select refs named by written parameter types ([586df65](https://github.com/qualcomm/qualcomm-ui/commit/586df65))
+
+### Miscellaneous Chores
+
+* **deps:** update dependencies [@qualcomm-ui/utils@1.8.0, @qualcomm-ui/typedoc-common@1.3.0, @qualcomm-ui/mdx-common@2.8.1]
+
+## 5.2.1
+
+Nov 24th, 2026
+
+### Miscellaneous Chores
+
+* **deps:** update dependencies [@qualcomm-ui/utils@1.7.0]
+
 ## 5.2.0
 
 Nov 23rd, 2026

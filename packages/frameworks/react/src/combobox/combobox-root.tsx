@@ -17,6 +17,7 @@ import {normalizeProps} from "@qualcomm-ui/react-core/machine"
 import {
   QdsInputContextProvider,
   type QdsReactInputApi,
+  useInputPropsContext,
 } from "@qualcomm-ui/react/input"
 import type {CollectionItem} from "@qualcomm-ui/utils/collection"
 import {mergeProps} from "@qualcomm-ui/utils/merge-props"
@@ -37,9 +38,11 @@ export interface ComboboxRootProps<T extends CollectionItem>
  */
 export function ComboboxRoot<T extends CollectionItem = CollectionItem>({
   icon,
-  size,
+  size: sizeProp,
   ...props
 }: ComboboxRootProps<T>): ReactElement {
+  const inputDefaults = useInputPropsContext()
+  const size = sizeProp ?? inputDefaults?.size
   const qdsContext = useMemo(
     () => createQdsSelectApi({size}, normalizeProps),
     [size],

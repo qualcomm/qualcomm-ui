@@ -3,7 +3,7 @@ import {useState} from "react"
 import {Calendar, Search} from "lucide-react"
 import {describe, expect, test, vi} from "vitest"
 import {render} from "vitest-browser-react"
-import {page} from "vitest/browser"
+import {page, userEvent} from "vitest/browser"
 
 import {TextInput} from "@qualcomm-ui/react/text-input"
 
@@ -35,6 +35,13 @@ const tests: MultiComponentTestCase[] = [
         // Click label should focus input
         await page.getByText(demoLabel).click()
         await expect.element(page.getByLabelText(demoLabel)).toHaveFocus()
+      })
+      test("Keeps the cursor in place when editing mid-text", async () => {
+        await render(getComponent())
+        const input = page.getByLabelText(demoLabel)
+        await userEvent.type(input, "ac")
+        await userEvent.keyboard("{ArrowLeft}bd")
+        await expect.element(input).toHaveValue("abdc")
       })
       test("Input placeholder", async () => {
         await render(getComponent())
@@ -362,6 +369,13 @@ const controlledStateTests: MultiComponentTestCase[] = [
         // Verify input value updated
         await expect.element(input).toHaveValue("test input")
       })
+      test("Controlled value keeps the cursor in place when editing mid-text", async () => {
+        await render(getComponent())
+        const input = page.getByLabelText(demoLabel)
+        await userEvent.type(input, "ac")
+        await userEvent.keyboard("{ArrowLeft}bd")
+        await expect.element(input).toHaveValue("abdc")
+      })
     },
   },
   {
@@ -404,6 +418,109 @@ const controlledStateTests: MultiComponentTestCase[] = [
         await expect.element(input).toHaveValue("initial")
         await page.getByRole("button", {name: "Update"}).click()
         await expect.element(input).toHaveValue("updated")
+      })
+    },
+  },
+  {
+    composite() {
+      const TestComponent = () => {
+        const [value, setValue] = useState("ab")
+        return (
+          <TextInput.Root
+            onValueChange={(next) => setValue(next.replace(/\d/g, ""))}
+            value={value}
+          >
+            <TextInput.Label>{demoLabel}</TextInput.Label>
+            <TextInput.Input placeholder={demoPlaceholder} />
+          </TextInput.Root>
+        )
+      }
+      return <TestComponent />
+    },
+    simple() {
+      const TestComponent = () => {
+        const [value, setValue] = useState("ab")
+        return (
+          <TextInput
+            label={demoLabel}
+            onValueChange={(next) => setValue(next.replace(/\d/g, ""))}
+            placeholder={demoPlaceholder}
+            value={value}
+          />
+        )
+      }
+      return <TestComponent />
+    },
+    testCase: (getComponent) => {
+      test("Controlled value is restored when the parent rejects a change", async () => {
+        await render(getComponent())
+        const input = page.getByLabelText(demoLabel)
+        await expect.element(input).toHaveValue("ab")
+        await userEvent.type(input, "{End}1")
+        await expect.element(input).toHaveValue("ab")
+      })
+    },
+  },
+  {
+    composite() {
+      const TestComponent = () => {
+        const [value, setValue] = useState("")
+        const [words, setWords] = useState<string[]>([])
+        const handleValueChange = (next: string) => {
+          if (next.endsWith(" ")) {
+            setWords((prev) => [...prev, next.trim()])
+            setValue("")
+            return
+          }
+          setValue(next)
+        }
+        return (
+          <div>
+            <TextInput.Root onValueChange={handleValueChange} value={value}>
+              <TextInput.Label>{demoLabel}</TextInput.Label>
+              <TextInput.Input placeholder={demoPlaceholder} />
+            </TextInput.Root>
+            <output>{words.join(", ")}</output>
+          </div>
+        )
+      }
+      return <TestComponent />
+    },
+    simple() {
+      const TestComponent = () => {
+        const [value, setValue] = useState("")
+        const [words, setWords] = useState<string[]>([])
+        const handleValueChange = (next: string) => {
+          if (next.endsWith(" ")) {
+            setWords((prev) => [...prev, next.trim()])
+            setValue("")
+            return
+          }
+          setValue(next)
+        }
+        return (
+          <div>
+            <TextInput
+              label={demoLabel}
+              onValueChange={handleValueChange}
+              placeholder={demoPlaceholder}
+              value={value}
+            />
+            <output>{words.join(", ")}</output>
+          </div>
+        )
+      }
+      return <TestComponent />
+    },
+    testCase: (getComponent) => {
+      test("Controlled value cleared by the parent is not restored by the next keystroke", async () => {
+        await render(getComponent())
+        const input = page.getByLabelText(demoLabel)
+        await userEvent.type(input, "one two three ")
+        await expect
+          .element(page.getByRole("status"))
+          .toHaveTextContent("one, two, three")
+        await expect.element(input).toHaveValue("")
       })
     },
   },
