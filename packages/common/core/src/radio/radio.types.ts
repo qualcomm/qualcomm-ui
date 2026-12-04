@@ -152,6 +152,7 @@ export interface RadioSchema extends MachineSchema {
     | "setHovered"
     | "setValue"
     | "syncInputElements"
+    | "syncInputElementsAfterUserChange"
   >
   computed: {
     disabled: boolean

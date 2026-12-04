@@ -7,6 +7,7 @@
 import {trackFocusVisible} from "@qualcomm-ui/dom/focus-visible"
 import {
   dispatchInputCheckedEvent,
+  raf,
   trackFormControl,
 } from "@qualcomm-ui/dom/query"
 import {
@@ -20,6 +21,7 @@ import {
   getFirstEnabledAndCheckedInputEl,
   getFirstEnabledInputEl,
   getInputEls,
+  syncInputCheckedState,
 } from "./internal/index.js"
 import type {RadioSchema} from "./radio.types.js"
 
@@ -57,10 +59,23 @@ export const radioMachine: MachineConfig<RadioSchema> =
         context.set("value", event.value)
       },
       syncInputElements({context, scope}) {
-        const inputs = getInputEls(scope)
-        for (const input of inputs) {
-          input.checked = input.value === context.get("value")
-        }
+        /**
+         * The hidden inputs are uncontrolled, so a value change that doesn't
+         * come from the user, like a controlled `value` update, has to be
+         * written to each input's native checked state.
+         */
+        syncInputCheckedState(scope, context.get("value"))
+      },
+      syncInputElementsAfterUserChange({context, scope}) {
+        /**
+         * A click checks the native input before the value updates. When a
+         * controlled parent rejects the change, the value never changes and the
+         * value watcher doesn't run, so the inputs are synced again after the
+         * parent has had a frame to respond.
+         */
+        raf(() => {
+          syncInputCheckedState(scope, context.get("value"))
+        })
       },
     },
     computed: {
@@ -141,7 +156,7 @@ export const radioMachine: MachineConfig<RadioSchema> =
           guard: not("isTrusted"),
         },
         {
-          actions: ["setValue"],
+          actions: ["setValue", "syncInputElementsAfterUserChange"],
         },
       ],
     },
@@ -153,5 +168,10 @@ export const radioMachine: MachineConfig<RadioSchema> =
     },
     states: {
       idle: {},
+    },
+    watch({action, context, track}) {
+      track([() => context.get("value")], () => {
+        action(["syncInputElements"])
+      })
     },
   })
