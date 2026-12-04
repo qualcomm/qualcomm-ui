@@ -1,20 +1,28 @@
 // Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 // SPDX-License-Identifier: BSD-3-Clause-Clear
 
-import {AST_NODE_TYPES} from "@typescript-eslint/utils"
-
 import {
   createRule,
-  getJsxElementName,
   hasValidAriaLabel,
-  isQuiPackage,
+  isTrackedQuiComponent,
+  trackQuiComponentImports,
 } from "./utils.js"
 
-const COMPONENTS_REQUIRING_LABEL = [
-  "IconButton",
-  "InlineIconButton",
-  "HeaderBarActionIconButton",
+interface LabelTarget {
+  component: string
+  part?: string
+}
+
+const TARGETS_REQUIRING_LABEL: readonly LabelTarget[] = [
+  {component: "IconButton"},
+  {component: "InlineIconButton"},
+  {component: "HeaderBarActionIconButton"},
+  {component: "SegmentGroup", part: "Root"},
 ]
+
+const TRACKED_COMPONENTS = TARGETS_REQUIRING_LABEL.map(
+  (target) => target.component,
+)
 
 type MessageIds = "missingLabel"
 
@@ -26,56 +34,38 @@ export const accessibleName: ReturnType<typeof createRule<[], MessageIds>> =
 
       return {
         ImportDeclaration(node) {
-          const source = node.source.value
-          if (typeof source !== "string" || !isQuiPackage(source)) {
-            return
-          }
-
-          for (const specifier of node.specifiers) {
-            if (specifier.type === AST_NODE_TYPES.ImportSpecifier) {
-              const importedName =
-                specifier.imported.type === AST_NODE_TYPES.Identifier
-                  ? specifier.imported.name
-                  : specifier.imported.value
-              const localName = specifier.local.name
-              if (COMPONENTS_REQUIRING_LABEL.includes(importedName)) {
-                importedComponents.set(localName, importedName)
-              }
-            } else if (
-              specifier.type === AST_NODE_TYPES.ImportNamespaceSpecifier
-            ) {
-              namespaceImports.add(specifier.local.name)
-            }
-          }
+          trackQuiComponentImports(
+            node,
+            TRACKED_COMPONENTS,
+            importedComponents,
+            namespaceImports,
+          )
         },
 
         JSXOpeningElement(node) {
-          const {identifier, namespace, property} = getJsxElementName(node.name)
-          let originalName: string | null = null
+          const target = TARGETS_REQUIRING_LABEL.find(({component, part}) =>
+            isTrackedQuiComponent(
+              node.name,
+              component,
+              importedComponents,
+              namespaceImports,
+              part,
+            ),
+          )
 
-          if (identifier && !property && importedComponents.has(identifier)) {
-            originalName = importedComponents.get(identifier)!
-          } else if (
-            identifier &&
-            property &&
-            !namespace &&
-            namespaceImports.has(identifier) &&
-            COMPONENTS_REQUIRING_LABEL.includes(property)
-          ) {
-            originalName = property
-          }
-
-          if (!originalName) {
+          if (!target || hasValidAriaLabel(node.attributes)) {
             return
           }
 
-          if (!hasValidAriaLabel(node.attributes)) {
-            context.report({
-              data: {componentName: originalName},
-              messageId: "missingLabel",
-              node,
-            })
-          }
+          context.report({
+            data: {
+              componentName: target.part
+                ? `${target.component}.${target.part}`
+                : target.component,
+            },
+            messageId: "missingLabel",
+            node,
+          })
         },
       }
     },
