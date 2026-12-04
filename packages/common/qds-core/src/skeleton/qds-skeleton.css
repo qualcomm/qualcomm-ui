@@ -1,0 +1,55 @@
+.qui-skeleton__bar,
+.qui-skeleton__circle {
+  animation: qui-skeleton__pulse 2s ease-in-out infinite;
+  background: var(--color-border-neutral-01);
+}
+
+.qui-skeleton__bar {
+  border-radius: var(--border-radius-100);
+  display: block;
+  height: 1em;
+  width: 100%;
+}
+
+.qui-skeleton__circle {
+  aspect-ratio: 1;
+  border-radius: var(--border-radius-max);
+  flex-shrink: 0;
+  width: var(--sizing-1000);
+}
+
+.qui-skeleton__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-200);
+  width: 100%;
+
+  > .qui-skeleton__bar:last-child:not(:only-child) {
+    width: 60%;
+  }
+}
+
+.qui-skeleton__row {
+  align-items: center;
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--spacing-800);
+  min-height: var(--sizing-1200);
+  padding: var(--spacing-150) var(--spacing-400);
+  width: 100%;
+
+  > .qui-skeleton__bar {
+    flex: 1;
+  }
+}
+
+@keyframes qui-skeleton__pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}

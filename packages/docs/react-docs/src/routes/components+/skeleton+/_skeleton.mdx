@@ -1,0 +1,99 @@
+---
+title: Skeleton
+description: Skeletons are placeholder shapes that stand in for content while it loads. They hold the space the content will fill, so the layout stays in place when the data arrives.
+component: Skeleton
+aliases: [placeholder, loading placeholder, loading state, content loader, shimmer, ghost]
+---
+
+import {TypeDocAttributes, TypeDocProps} from "@qualcomm-ui/react-mdx/typedoc"
+import {Demo} from "~components/demo"
+import * as demos from "./demos"
+
+# {frontmatter.title}
+
+{frontmatter.description}
+
+```tsx
+import {Skeleton} from "@qualcomm-ui/react/skeleton"
+```
+
+## Examples
+
+### Showcase
+
+::: terms
+loading placeholder, content placeholder, loading state, pulse animation
+:::
+
+Show skeletons in place of content that is still loading, such as a profile card waiting on its data. Arrange the parts to match the layout of the content they replace.
+
+<Demo name="SkeletonShowcaseDemo" component={demos.SkeletonShowcaseDemo} />
+
+### Sizing
+
+::: terms
+width, height, dimensions, custom size, tailwind, aspect ratio
+:::
+
+Skeleton parts have no size props. Size each part with your own classes, such as Tailwind's `h-4 w-32`, so it matches the element it replaces.
+
+- `Skeleton.Bar` fills the width of its container and is `1em` tall, so it matches the current font size.
+- `Skeleton.Circle` keeps a 1:1 aspect ratio, so a width class such as `w-10` is enough.
+
+<Demo name="SkeletonSizingDemo" component={demos.SkeletonSizingDemo} />
+
+### Text
+
+::: terms
+paragraph placeholder, text lines, multiline, line count
+:::
+
+Use `Skeleton.Text` in place of a block of text, such as an article summary. Set [lines](./#lines) to match the length of the text it replaces.
+
+<Demo name="SkeletonTextDemo" component={demos.SkeletonTextDemo} />
+
+### Row
+
+::: terms
+table placeholder, list placeholder, loading rows, data grid, columns
+:::
+
+`Skeleton.Row` renders `<div>` elements, not table markup, so it can't go directly inside a `<table>` or `Table.Body`. Render rows in place of a table or list while its data loads. Set [columns](./#columns) to match the number of columns.
+
+<Demo name="SkeletonRowDemo" component={demos.SkeletonRowDemo} />
+
+### Loading
+
+::: terms
+accessibility, a11y, screen reader, assistive technology, aria-busy
+:::
+
+Put `aria-busy` on the container that stays mounted while its content loads, such as a profile card that shows skeletons until its data arrives. Assistive technology can wait for `aria-busy` to return to `false` before it reads the card. A container that unmounts with the skeleton parts never reports that loading finished.
+
+<Demo name="SkeletonLoadingDemo" component={demos.SkeletonLoadingDemo} />
+
+## API
+
+### \<Skeleton.Bar\>
+
+<TypeDocProps name="SkeletonBarProps" />
+
+<TypeDocAttributes name={["QdsSkeletonBarBindings"]} />
+
+### \<Skeleton.Circle\>
+
+<TypeDocProps name="SkeletonCircleProps" />
+
+<TypeDocAttributes name={["QdsSkeletonCircleBindings"]} />
+
+### \<Skeleton.Text\>
+
+<TypeDocProps name="SkeletonTextProps" />
+
+<TypeDocAttributes name={["QdsSkeletonTextBindings"]} />
+
+### \<Skeleton.Row\>
+
+<TypeDocProps name="SkeletonRowProps" />
+
+<TypeDocAttributes name={["QdsSkeletonRowBindings"]} />

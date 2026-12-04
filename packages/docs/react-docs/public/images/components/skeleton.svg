@@ -1,0 +1,23 @@
+<svg width="291" height="200" viewBox="0 0 291 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_skeleton)">
+<rect width="291" height="200" fill="#020B3F"/>
+<path d="M238 0L238 30C238 32.2091 236.209 34 234 34L196 34C193.791 34 192 35.7909 192 38L192 52" stroke="#5F82FF" stroke-width="0.5" stroke-dasharray="3 3"/>
+<path d="M60 100L28 100C25.7909 100 24 101.791 24 104L24 200" stroke="#5F82FF" stroke-width="0.5" stroke-dasharray="3 3"/>
+<path d="M160 148L160 170C160 172.209 161.791 174 164 174L218 174C220.209 174 222 175.791 222 178L222 200" stroke="#5F82FF" stroke-width="0.5" stroke-dasharray="3 3"/>
+<circle cx="192" cy="35" r="2.7" fill="#9747FF"/>
+<circle cx="24" cy="160" r="2.7" fill="#9747FF"/>
+<circle cx="200" cy="174" r="2.7" fill="#9747FF"/>
+<rect x="60.75" y="52.75" width="169.5" height="94.5" rx="7.25" fill="#081A72" stroke="#5F82FF" stroke-width="1.5"/>
+<circle cx="90" cy="81" r="14" fill="#676A70"/>
+<rect x="114" y="73" width="92" height="6" rx="3" fill="#676A70"/>
+<rect x="114" y="85" width="58" height="6" rx="3" fill="#676A70" fill-opacity="0.6"/>
+<rect x="76" y="108" width="139" height="6" rx="3" fill="#676A70"/>
+<rect x="76" y="120" width="139" height="6" rx="3" fill="#676A70" fill-opacity="0.6"/>
+<rect x="76" y="132" width="84" height="6" rx="3" fill="#676A70"/>
+</g>
+<defs>
+<clipPath id="clip0_skeleton">
+<rect width="291" height="200" fill="white"/>
+</clipPath>
+</defs>
+</svg>
