@@ -7,7 +7,12 @@ Dec 2nd, 2026
 ### Miscellaneous Chores
 
 * [deps]: use catalog for vitest-browser-react, update vitest ([73381b9](https://github.com/qualcomm/qualcomm-ui/commit/73381b9))
-* **deps:** update dependencies [@qualcomm-ui/react@2.5.0, @qualcomm-ui/react-core@1.13.0, @qualcomm-ui/core@1.16.2]
+
+### Dependency Updates
+
+* [@qualcomm-ui/react 2.5.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#250)
+* [@qualcomm-ui/react-core 1.13.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#1130)
+* [@qualcomm-ui/core 1.16.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1162)
 
 ## 3.6.0
 
@@ -21,9 +26,13 @@ Dec 1st, 2026
 
 * [spoiler]: use the body bold font for the trigger ([ebf0a40](https://github.com/qualcomm/qualcomm-ui/commit/ebf0a40))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/react@2.4.0, @qualcomm-ui/core@1.16.1, @qualcomm-ui/utils@1.8.0, @qualcomm-ui/react-core@1.12.1, @qualcomm-ui/mdx-common@2.8.1]
+* [@qualcomm-ui/react 2.4.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#240)
+* [@qualcomm-ui/core 1.16.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1161)
+* [@qualcomm-ui/utils 1.8.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#180)
+* [@qualcomm-ui/react-core 1.12.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#1121)
+* [@qualcomm-ui/mdx-common 2.8.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-common/CHANGELOG.md#281)
 
 ## 3.5.1
 
@@ -33,9 +42,12 @@ Nov 24th, 2026
 
 * [code-demo]: merge caller actions and wrapperProps in the demo runner ([1982c48](https://github.com/qualcomm/qualcomm-ui/commit/1982c48))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/utils@1.7.0, @qualcomm-ui/react@2.3.0, @qualcomm-ui/core@1.16.0, @qualcomm-ui/react-core@1.12.0]
+* [@qualcomm-ui/utils 1.7.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#170)
+* [@qualcomm-ui/react 2.3.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#230)
+* [@qualcomm-ui/core 1.16.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1160)
+* [@qualcomm-ui/react-core 1.12.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#1120)
 
 ## 3.5.0
 
@@ -51,9 +63,13 @@ Nov 23rd, 2026
 
 * [type-docs]: cover type ref hover cards in code blocks ([c78afe1](https://github.com/qualcomm/qualcomm-ui/commit/c78afe1))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/utils@1.6.1, @qualcomm-ui/react-core@1.11.1, @qualcomm-ui/mdx-common@2.8.0, @qualcomm-ui/core@1.15.1, @qualcomm-ui/react@2.2.2]
+* [@qualcomm-ui/utils 1.6.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#161)
+* [@qualcomm-ui/react-core 1.11.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#1111)
+* [@qualcomm-ui/mdx-common 2.8.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-common/CHANGELOG.md#280)
+* [@qualcomm-ui/core 1.15.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1151)
+* [@qualcomm-ui/react 2.2.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#222)
 
 ## 3.4.3
 
@@ -67,25 +83,30 @@ Nov 19th, 2026
 
 * [qui-docs]: add typescoop guide ([ad0b5dc](https://github.com/qualcomm/qualcomm-ui/commit/ad0b5dc))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/mdx-common@2.7.2, @qualcomm-ui/react@2.2.1, @qualcomm-ui/react-core@1.11.0]
+* [@qualcomm-ui/mdx-common 2.7.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-common/CHANGELOG.md#272)
+* [@qualcomm-ui/react 2.2.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#221)
+* [@qualcomm-ui/react-core 1.11.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#1110)
 
 ## 3.4.2
 
 Nov 13th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/react@2.2.1]
+* [@qualcomm-ui/react 2.2.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#221)
 
 ## 3.4.1
 
 Nov 12th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/core@1.15.0, @qualcomm-ui/react@2.2.0, @qualcomm-ui/react-core@1.11.0, @qualcomm-ui/utils@1.6.0]
+* [@qualcomm-ui/core 1.15.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1150)
+* [@qualcomm-ui/react 2.2.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#220)
+* [@qualcomm-ui/react-core 1.11.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#1110)
+* [@qualcomm-ui/utils 1.6.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#160)
 
 ## 3.4.0
 
@@ -104,9 +125,9 @@ Nov 11th, 2026
 * [layout]: hide page-intro border conditionally ([28a56cd](https://github.com/qualcomm/qualcomm-ui/commit/28a56cd))
 * [layout]: align topmost elements on docs pages ([91ce87a](https://github.com/qualcomm/qualcomm-ui/commit/91ce87a))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/react@2.1.0]
+* [@qualcomm-ui/react 2.1.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#210)
 
 ## 3.3.1
 
@@ -115,7 +136,14 @@ Nov 9th, 2026
 ### Miscellaneous Chores
 
 * update documentation link in readme ([eecc3d8](https://github.com/qualcomm/qualcomm-ui/commit/eecc3d8))
-* **deps:** update dependencies [@qualcomm-ui/core@1.14.1, @qualcomm-ui/mdx-common@2.7.1, @qualcomm-ui/utils@1.5.1, @qualcomm-ui/react@2.0.1, @qualcomm-ui/react-core@1.10.1]
+
+### Dependency Updates
+
+* [@qualcomm-ui/core 1.14.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1141)
+* [@qualcomm-ui/mdx-common 2.7.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-common/CHANGELOG.md#271)
+* [@qualcomm-ui/utils 1.5.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#151)
+* [@qualcomm-ui/react 2.0.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#201)
+* [@qualcomm-ui/react-core 1.10.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#1101)
 
 ## 3.3.0
 
@@ -138,7 +166,10 @@ Nov 7th, 2026
 ### Miscellaneous Chores
 
 * trigger styles ([b0d4b89](https://github.com/qualcomm/qualcomm-ui/commit/b0d4b89))
-* **deps:** update dependencies [@qualcomm-ui/react@2.0.0]
+
+### Dependency Updates
+
+* [@qualcomm-ui/react 2.0.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#200)
 
 ## 3.2.0
 
@@ -153,9 +184,9 @@ Nov 2nd, 2026
 * update shiki background colors ([99aeedf](https://github.com/qualcomm/qualcomm-ui/commit/99aeedf))
 * adjust shiki line padding ([228033c](https://github.com/qualcomm/qualcomm-ui/commit/228033c))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/mdx-common@2.7.0]
+* [@qualcomm-ui/mdx-common 2.7.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-common/CHANGELOG.md#270)
 
 ## 3.1.0
 
@@ -181,20 +212,21 @@ Oct 30th, 2026
 * [mdx]: update content typography and vertical rhythm ([e8a042d](https://github.com/qualcomm/qualcomm-ui/commit/e8a042d))
 * [code-highlight]: increase code block padding and copy button offset ([7c4eeab](https://github.com/qualcomm/qualcomm-ui/commit/7c4eeab))
 
+### Bug Fixes
+
+* [breadcrumbs]: disable breadcrumb items without a route ([0b32aa5](https://github.com/qualcomm/qualcomm-ui/commit/0b32aa5))
+* [qui-ecosystem]: point ecosystem links to production domains ([1759bf8](https://github.com/qualcomm/qualcomm-ui/commit/1759bf8))
+
 ### Code Refactoring
 
 * [not-found]: use page intro layout ([1d80fe3](https://github.com/qualcomm/qualcomm-ui/commit/1d80fe3))
 * [page-actions]: shorten menu labels and drop descriptions ([159dd68](https://github.com/qualcomm/qualcomm-ui/commit/159dd68))
 * [page-header]: render page header as a header element ([7a19315](https://github.com/qualcomm/qualcomm-ui/commit/7a19315))
 
-### Bug Fixes
+### Dependency Updates
 
-* [breadcrumbs]: disable breadcrumb items without a route ([0b32aa5](https://github.com/qualcomm/qualcomm-ui/commit/0b32aa5))
-* [qui-ecosystem]: point ecosystem links to production domains ([1759bf8](https://github.com/qualcomm/qualcomm-ui/commit/1759bf8))
-
-### Miscellaneous Chores
-
-* **deps:** update dependencies [@qualcomm-ui/mdx-common@2.6.2, @qualcomm-ui/react@1.32.1]
+* [@qualcomm-ui/mdx-common 2.6.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-common/CHANGELOG.md#262)
+* [@qualcomm-ui/react 1.32.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#1321)
 
 ## 2.14.0
 
@@ -208,9 +240,11 @@ Oct 20th, 2026
 
 * distinguish inline code style from links ([e6c32f8](https://github.com/qualcomm/qualcomm-ui/commit/e6c32f8))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/core@1.14.0, @qualcomm-ui/react@1.32.0, @qualcomm-ui/react-core@1.10.0]
+* [@qualcomm-ui/core 1.14.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1140)
+* [@qualcomm-ui/react 1.32.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#1320)
+* [@qualcomm-ui/react-core 1.10.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#1100)
 
 ## 2.13.0
 
@@ -221,6 +255,11 @@ Oct 12th, 2026
 * increase mdx inline alert top and bottom margins ([a86073b](https://github.com/qualcomm/qualcomm-ui/commit/a86073b))
 * [page-actions]: add raw markdown link menu option ([108465a](https://github.com/qualcomm/qualcomm-ui/commit/108465a))
 
+### Bug Fixes
+
+* [side-nav]: support item height expansion ([9509101](https://github.com/qualcomm/qualcomm-ui/commit/9509101))
+* add margin to H1's outside of the page-header ([4046b0b](https://github.com/qualcomm/qualcomm-ui/commit/4046b0b))
+
 ### Code Refactoring
 
 * [sidebar]: show vertical scrollbar only on hover ([209fd32](https://github.com/qualcomm/qualcomm-ui/commit/209fd32))
@@ -228,42 +267,40 @@ Oct 12th, 2026
 * adjust H1 margins based on surrounding content ([a86073b](https://github.com/qualcomm/qualcomm-ui/commit/a86073b))
 * [side-nav]: remove route links from parent routes that are also pages ([a4166f7](https://github.com/qualcomm/qualcomm-ui/commit/a4166f7))
 
-### Bug Fixes
-
-* [side-nav]: support item height expansion ([9509101](https://github.com/qualcomm/qualcomm-ui/commit/9509101))
-* add margin to H1's outside of the page-header ([4046b0b](https://github.com/qualcomm/qualcomm-ui/commit/4046b0b))
-
 ## 2.12.4
 
 Sep 29th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/core@1.13.1, @qualcomm-ui/react@1.31.2, @qualcomm-ui/react-core@1.9.1]
+* [@qualcomm-ui/core 1.13.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1131)
+* [@qualcomm-ui/react 1.31.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#1312)
+* [@qualcomm-ui/react-core 1.9.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#191)
 
 ## 2.12.3
 
 Sep 25th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/react@1.31.1]
+* [@qualcomm-ui/react 1.31.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#1311)
 
 ## 2.12.2
 
 Sep 8th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/mdx-common@2.6.1]
+* [@qualcomm-ui/mdx-common 2.6.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-common/CHANGELOG.md#261)
 
 ## 2.12.1
 
 Sep 2nd, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/react@1.31.0, @qualcomm-ui/react-core@1.9.0]
+* [@qualcomm-ui/react 1.31.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#1310)
+* [@qualcomm-ui/react-core 1.9.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#190)
 
 ## 2.12.0
 
@@ -274,9 +311,11 @@ Aug 31st, 2026
 * [semantic-search]: add reusable global search component ([188e188](https://github.com/qualcomm/qualcomm-ui/commit/188e188))
 * migrate build from babel to vite react-compiler ([1b2b8f9](https://github.com/qualcomm/qualcomm-ui/commit/1b2b8f9))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/mdx-common@2.6.0, @qualcomm-ui/react@1.30.0, @qualcomm-ui/react-core@1.8.0]
+* [@qualcomm-ui/mdx-common 2.6.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-common/CHANGELOG.md#260)
+* [@qualcomm-ui/react 1.30.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#1300)
+* [@qualcomm-ui/react-core 1.8.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#180)
 
 ## 2.11.9
 
@@ -286,9 +325,12 @@ Aug 30th, 2026
 
 * [component-explorer]: skip highlighting parts that have no visible box ([65935ff](https://github.com/qualcomm/qualcomm-ui/commit/65935ff))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/core@1.13.0, @qualcomm-ui/utils@1.5.0, @qualcomm-ui/react@1.29.0, @qualcomm-ui/react-core@1.7.0]
+* [@qualcomm-ui/core 1.13.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1130)
+* [@qualcomm-ui/utils 1.5.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#150)
+* [@qualcomm-ui/react 1.29.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#1290)
+* [@qualcomm-ui/react-core 1.7.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#170)
 
 ## 2.11.8
 
@@ -298,25 +340,32 @@ Aug 20th, 2026
 
 * [build]: adjust "use client" banner ([c4c648a](https://github.com/qualcomm/qualcomm-ui/commit/c4c648a))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/react@1.28.1, @qualcomm-ui/react-core@1.6.1]
+* [@qualcomm-ui/react 1.28.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#1281)
+* [@qualcomm-ui/react-core 1.6.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#161)
 
 ## 2.11.7
 
 Aug 18th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/core@1.12.0, @qualcomm-ui/react@1.28.0, @qualcomm-ui/utils@1.4.0, @qualcomm-ui/react-core@1.6.0]
+* [@qualcomm-ui/core 1.12.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1120)
+* [@qualcomm-ui/react 1.28.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#1280)
+* [@qualcomm-ui/utils 1.4.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#140)
+* [@qualcomm-ui/react-core 1.6.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#160)
 
 ## 2.11.6
 
 Aug 16th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/react@1.27.5, @qualcomm-ui/utils@1.3.3, @qualcomm-ui/core@1.11.8, @qualcomm-ui/react-core@1.5.10]
+- [@qualcomm-ui/react 1.27.5](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#1275)
+- [@qualcomm-ui/utils 1.3.3](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#133)
+- [@qualcomm-ui/core 1.11.8](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1118)
+- [@qualcomm-ui/react-core 1.5.10](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#1510)
 
 ## 2.11.5
 
@@ -330,25 +379,28 @@ Aug 12th, 2026
 
 Aug 11th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/react@1.27.4]
+- [@qualcomm-ui/react 1.27.4](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#1274)
 
 ## 2.11.3
 
 Aug 6th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/react@1.27.3, @qualcomm-ui/mdx-common@2.5.0]
+- [@qualcomm-ui/react 1.27.3](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#1273)
+- [@qualcomm-ui/mdx-common 2.5.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-common/CHANGELOG.md#250)
 
 ## 2.11.2
 
 Jul 28th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/core@1.11.7, @qualcomm-ui/react@1.27.2, @qualcomm-ui/react-core@1.5.9]
+- [@qualcomm-ui/core 1.11.7](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1117)
+- [@qualcomm-ui/react 1.27.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#1272)
+- [@qualcomm-ui/react-core 1.5.9](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#159)
 
 ## 2.11.1
 
@@ -358,9 +410,9 @@ Jul 27th, 2026
 
 - [demos]: account for new bottom border in tab list ([ad9771a](https://github.com/qualcomm/qualcomm-ui/commit/ad9771a))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/react@1.27.1]
+- [@qualcomm-ui/react 1.27.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#1271)
 
 ## 2.11.0
 
@@ -370,17 +422,17 @@ Jul 23rd, 2026
 
 - update design tokens and add dragonfly theme ([9913cf8](https://github.com/qualcomm/qualcomm-ui/commit/9913cf8))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/react@1.27.0]
+- [@qualcomm-ui/react 1.27.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#1270)
 
 ## 2.10.1
 
 Jul 17th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/react@1.26.1]
+- [@qualcomm-ui/react 1.26.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#1261)
 
 ## 2.10.0
 
@@ -390,25 +442,26 @@ Jul 16th, 2026
 
 - [docs-layout]: match sidebar size to navigation density ([68e7229](https://github.com/qualcomm/qualcomm-ui/commit/68e7229))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/react@1.26.0, @qualcomm-ui/react-core@1.5.8]
+- [@qualcomm-ui/react 1.26.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#1260)
+- [@qualcomm-ui/react-core 1.5.8](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#158)
 
 ## 2.9.13
 
 Jul 13th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/react@1.25.5]
+- [@qualcomm-ui/react 1.25.5](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#1255)
 
 ## 2.9.12
 
 Jul 10th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/react@1.25.4]
+- [@qualcomm-ui/react 1.25.4](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#1254)
 
 ## 2.9.11
 
@@ -418,33 +471,35 @@ Jul 7th, 2026
 
 - [shiki]: override user agent monospace with design system mono font ([6862340](https://github.com/qualcomm/qualcomm-ui/commit/6862340))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/react@1.25.3]
+- [@qualcomm-ui/react 1.25.3](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#1253)
 
 ## 2.9.10
 
 Jul 2nd, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/react@1.25.2]
+- [@qualcomm-ui/react 1.25.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#1252)
 
 ## 2.9.9
 
 Jul 1st, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/react@1.25.1, @qualcomm-ui/core@1.11.6, @qualcomm-ui/react-core@1.5.8]
+- [@qualcomm-ui/react 1.25.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#1251)
+- [@qualcomm-ui/core 1.11.6](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1116)
+- [@qualcomm-ui/react-core 1.5.8](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#158)
 
 ## 2.9.8
 
 Jun 29th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/react@1.25.0]
+- [@qualcomm-ui/react 1.25.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#1250)
 
 ## 2.9.7
 
@@ -458,33 +513,40 @@ Jun 10th, 2026
 
 - apply lint updates ([a4aa073](https://github.com/qualcomm/qualcomm-ui/commit/a4aa073))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/react-core@1.5.7, @qualcomm-ui/utils@1.3.2, @qualcomm-ui/mdx-common@2.4.2, @qualcomm-ui/react@1.24.4, @qualcomm-ui/core@1.11.5]
+- [@qualcomm-ui/react-core 1.5.7](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#157)
+- [@qualcomm-ui/utils 1.3.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#132)
+- [@qualcomm-ui/mdx-common 2.4.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-common/CHANGELOG.md#242)
+- [@qualcomm-ui/react 1.24.4](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#1244)
+- [@qualcomm-ui/core 1.11.5](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1115)
 
 ## 2.9.6
 
 Jun 5th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/react-core@1.5.6, @qualcomm-ui/react@1.24.3]
+- [@qualcomm-ui/react-core 1.5.6](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#156)
+- [@qualcomm-ui/react 1.24.3](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#1243)
 
 ## 2.9.5
 
 Jun 5th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/core@1.11.4, @qualcomm-ui/react@1.24.2, @qualcomm-ui/react-core@1.5.5]
+- [@qualcomm-ui/core 1.11.4](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1114)
+- [@qualcomm-ui/react 1.24.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#1242)
+- [@qualcomm-ui/react-core 1.5.5](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#155)
 
 ## 2.9.4
 
 Jun 4th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/react@1.24.1]
+- [@qualcomm-ui/react 1.24.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#1241)
 
 ## 2.9.3
 
@@ -582,15 +644,15 @@ May 14th, 2026
 
 May 10th, 2026
 
-### Styles
-
-- [blockquotes]: use inline notification info styles for default blockquotes ([e6c21a5](https://github.com/qualcomm/qualcomm-ui/commit/e6c21a5))
-- [shiki]: soft-wrap rendered markdown examples in code fences ([f491c33](https://github.com/qualcomm/qualcomm-ui/commit/f491c33))
-
 ### Bug Fixes
 
 - [docs-layout]: add spacing after list item code blocks ([8a80339](https://github.com/qualcomm/qualcomm-ui/commit/8a80339))
 - [docs-layout]: add spacing between blockquote paragraphs ([b27e3ea](https://github.com/qualcomm/qualcomm-ui/commit/b27e3ea))
+
+### Styles
+
+- [blockquotes]: use inline notification info styles for default blockquotes ([e6c21a5](https://github.com/qualcomm/qualcomm-ui/commit/e6c21a5))
+- [shiki]: soft-wrap rendered markdown examples in code fences ([f491c33](https://github.com/qualcomm/qualcomm-ui/commit/f491c33))
 
 ## 2.7.2
 
@@ -671,13 +733,13 @@ Apr 23rd, 2026
 - [react-mdx]: add reflection function params and return components ([b1cac76](https://github.com/qualcomm/qualcomm-ui/commit/b1cac76))
 - [react-mdx]: support rest params and disableReferenceExpansion in PropType and Reference ([c881cd9](https://github.com/qualcomm/qualcomm-ui/commit/c881cd9))
 
-### Styles
-
-- [react-mdx]: add CSS for function documentation and misc layout improvements ([b2d58e3](https://github.com/qualcomm/qualcomm-ui/commit/b2d58e3))
-
 ### Code Refactoring
 
 - [react-mdx]: use TypeDocFunctionContent instead of TypeDocReflection for signature types ([eb30ee4](https://github.com/qualcomm/qualcomm-ui/commit/eb30ee4))
+
+### Styles
+
+- [react-mdx]: add CSS for function documentation and misc layout improvements ([b2d58e3](https://github.com/qualcomm/qualcomm-ui/commit/b2d58e3))
 
 ### Miscellaneous Chores
 
@@ -855,13 +917,13 @@ Mar 6th, 2026
 
 Mar 2nd, 2026
 
-### Styles
-
-- [react-mdx]: update updated-on typography to use heading font with italic ([d534f3c](https://github.com/qualcomm/qualcomm-ui/commit/d534f3c))
-
 ### Code Refactoring
 
 - [react-mdx]: extract UpdatedOnDate into its own component ([7d4f5e4](https://github.com/qualcomm/qualcomm-ui/commit/7d4f5e4))
+
+### Styles
+
+- [react-mdx]: update updated-on typography to use heading font with italic ([d534f3c](https://github.com/qualcomm/qualcomm-ui/commit/d534f3c))
 
 ## 1.13.1
 
@@ -881,17 +943,17 @@ Feb 26th, 2026
 - [tokens]: add track-default and disabled-handle/track-fill tokens
 - [tokens]: update design tokens to latest version
 
-### Styles
+### Bug Fixes
 
-- [tokens]: simplify neutral color scale from 10 to 5 levels
+- [switch]: use interactive icon tokens for thumb states
 
 ### Code Refactoring
 
 - [slider]: simplify disabled state styling with new tokens
 
-### Bug Fixes
+### Styles
 
-- [switch]: use interactive icon tokens for thumb states
+- [tokens]: simplify neutral color scale from 10 to 5 levels
 
 ### Miscellaneous Chores
 
@@ -1010,16 +1072,16 @@ Jan 22nd, 2026
 
 - [demos]: redesign code demo UI with new controls
 
-### Styles
-
-- [demos]: update border colors and add custom scrollbar styles
-
 ### Code Refactoring
 
 - [demos]: convert style toggle from icon button to dropdown menu
 - [demos]: replace CopyToClipboardIconButton with CopyToClipboardButton in demo
 - [demos]: move brand selector into action bar as menu
 - [demos]: replace expand button with collapse toggle at bottom
+
+### Styles
+
+- [demos]: update border colors and add custom scrollbar styles
 
 ### Miscellaneous Chores
 
@@ -1029,15 +1091,15 @@ Jan 22nd, 2026
 
 Jan 19th, 2026
 
+### Bug Fixes
+
+- [docs-layout]: use surface-primary color for backgrounds
+
 ### Styles
 
 - [h2]: increase top margin
 - [docs-layout]: make toc column width flexible at large breakpoint
 - darken code background color
-
-### Bug Fixes
-
-- [docs-layout]: use surface-primary color for backgrounds
 
 ## 1.10.4
 
@@ -1129,13 +1191,13 @@ Dec 22nd, 2025
 - [docs-layout]: add copy and download export actions to eligible pages
 - [docs-layout]: add page header with export actions
 
-### Styles
-
-- [typedoc]: improve prop example rendering with collapsible
-
 ### Bug Fixes
 
 - [file-tree]: branch trigger placement
+
+### Styles
+
+- [typedoc]: improve prop example rendering with collapsible
 
 ### Miscellaneous Chores
 
@@ -1221,14 +1283,14 @@ Dec 5th, 2025
 
 Dec 3rd, 2025
 
-### Code Refactoring
-
-- [demo-source-code]: consolidate copyable code functionality
-
 ### Bug Fixes
 
 - [copy-to-clipboard-button]: use correct positioning in type popup
 - [angular-demo-runner]: fix copy-to-clipboard action
+
+### Code Refactoring
+
+- [demo-source-code]: consolidate copyable code functionality
 
 ### Miscellaneous Chores
 

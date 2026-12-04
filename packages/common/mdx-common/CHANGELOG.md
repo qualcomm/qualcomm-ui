@@ -4,9 +4,9 @@
 
 Dec 1st, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/typedoc-common@1.3.0]
+* [@qualcomm-ui/typedoc-common 1.3.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/typedoc-common/CHANGELOG.md#130)
 
 ## 2.8.0
 
@@ -16,17 +16,17 @@ Nov 23rd, 2026
 
 * [type-docs]: add referenced type declarations to site data ([54f3cb7](https://github.com/qualcomm/qualcomm-ui/commit/54f3cb7))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/typedoc-common@1.2.0]
+* [@qualcomm-ui/typedoc-common 1.2.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/typedoc-common/CHANGELOG.md#120)
 
 ## 2.7.2
 
 Nov 19th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/typedoc-common@1.1.0]
+* [@qualcomm-ui/typedoc-common 1.1.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/typedoc-common/CHANGELOG.md#110)
 
 ## 2.7.1
 
@@ -35,7 +35,10 @@ Nov 9th, 2026
 ### Miscellaneous Chores
 
 * update documentation link in readme ([eecc3d8](https://github.com/qualcomm/qualcomm-ui/commit/eecc3d8))
-* **deps:** update dependencies [@qualcomm-ui/typedoc-common@1.0.9]
+
+### Dependency Updates
+
+* [@qualcomm-ui/typedoc-common 1.0.9](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/typedoc-common/CHANGELOG.md#109)
 
 ## 2.7.0
 
@@ -85,17 +88,17 @@ Aug 6th, 2026
 
 Jun 10th, 2026
 
-### Styles
-
-- apply lint updates ([4826561](https://github.com/qualcomm/qualcomm-ui/commit/4826561))
-
 ### Code Refactoring
 
 - support nodenext resolution ([4056254](https://github.com/qualcomm/qualcomm-ui/commit/4056254))
 
-### Miscellaneous Chores
+### Styles
 
-- **deps:** update dependencies [@qualcomm-ui/typedoc-common@1.0.8]
+- apply lint updates ([4826561](https://github.com/qualcomm/qualcomm-ui/commit/4826561))
+
+### Dependency Updates
+
+- [@qualcomm-ui/typedoc-common 1.0.8](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/typedoc-common/CHANGELOG.md#108)
 
 ## 2.4.1
 
@@ -190,18 +193,18 @@ Feb 26th, 2026
 - [tokens]: add track-default and disabled-handle/track-fill tokens
 - [tokens]: update design tokens to latest version
 
-### Styles
+### Bug Fixes
 
-- [theme]: adjust shiki dark theme background color
-- [tokens]: simplify neutral color scale from 10 to 5 levels
+- [switch]: use interactive icon tokens for thumb states
 
 ### Code Refactoring
 
 - [slider]: simplify disabled state styling with new tokens
 
-### Bug Fixes
+### Styles
 
-- [switch]: use interactive icon tokens for thumb states
+- [theme]: adjust shiki dark theme background color
+- [tokens]: simplify neutral color scale from 10 to 5 levels
 
 ## 1.9.1
 

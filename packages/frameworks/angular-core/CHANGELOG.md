@@ -12,9 +12,9 @@ Dec 2nd, 2026
 
 * [input]: let form control rewrites win in angular inputs ([8b85ca1](https://github.com/qualcomm/qualcomm-ui/commit/8b85ca1))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/core@1.16.2]
+* [@qualcomm-ui/core 1.16.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1162)
 
 ## 3.7.0
 
@@ -27,17 +27,19 @@ Dec 1st, 2026
 * [radio]: add aria-label inputs to the radio group ([38fdf1b](https://github.com/qualcomm/qualcomm-ui/commit/38fdf1b))
 * [tree]: add aria-label inputs to the tree root ([b3c4cb4](https://github.com/qualcomm/qualcomm-ui/commit/b3c4cb4))
 
-### Code Refactoring
-
-* [collapsible]: add a root base without render strategy inputs ([67a9260](https://github.com/qualcomm/qualcomm-ui/commit/67a9260))
-
 ### Bug Fixes
 
 * [slider]: show thumbs when the value is bound with Angular forms ([cf7733f](https://github.com/qualcomm/qualcomm-ui/commit/cf7733f))
 
-### Miscellaneous Chores
+### Code Refactoring
 
-* **deps:** update dependencies [@qualcomm-ui/core@1.16.1, @qualcomm-ui/utils@1.8.0, @qualcomm-ui/dom@1.3.6]
+* [collapsible]: add a root base without render strategy inputs ([67a9260](https://github.com/qualcomm/qualcomm-ui/commit/67a9260))
+
+### Dependency Updates
+
+* [@qualcomm-ui/core 1.16.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1161)
+* [@qualcomm-ui/utils 1.8.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#180)
+* [@qualcomm-ui/dom 1.3.6](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#136)
 
 ## 3.6.0
 
@@ -51,17 +53,21 @@ Nov 24th, 2026
 
 * [machine]: render boolean aria attributes as "true" and "false" ([16b5d1b](https://github.com/qualcomm/qualcomm-ui/commit/16b5d1b))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/utils@1.7.0, @qualcomm-ui/core@1.16.0, @qualcomm-ui/dom@1.3.5]
+* [@qualcomm-ui/utils 1.7.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#170)
+* [@qualcomm-ui/core 1.16.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1160)
+* [@qualcomm-ui/dom 1.3.5](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#135)
 
 ## 3.5.1
 
 Nov 23rd, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/utils@1.6.1, @qualcomm-ui/core@1.15.1, @qualcomm-ui/dom@1.3.4]
+* [@qualcomm-ui/utils 1.6.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#161)
+* [@qualcomm-ui/core 1.15.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1151)
+* [@qualcomm-ui/dom 1.3.4](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#134)
 
 ## 3.5.0
 
@@ -73,9 +79,11 @@ Nov 12th, 2026
 * implement JSON Viewer component ([82004ca](https://github.com/qualcomm/qualcomm-ui/commit/82004ca))
 * [tree]: extract reusable tree root base directives ([82004ca](https://github.com/qualcomm/qualcomm-ui/commit/82004ca))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/core@1.15.0, @qualcomm-ui/utils@1.6.0, @qualcomm-ui/dom@1.3.3]
+* [@qualcomm-ui/core 1.15.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1150)
+* [@qualcomm-ui/utils 1.6.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#160)
+* [@qualcomm-ui/dom 1.3.3](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#133)
 
 ## 3.4.1
 
@@ -84,7 +92,12 @@ Nov 9th, 2026
 ### Miscellaneous Chores
 
 * update documentation link in readme ([eecc3d8](https://github.com/qualcomm/qualcomm-ui/commit/eecc3d8))
-* **deps:** update dependencies [@qualcomm-ui/core@1.14.1, @qualcomm-ui/dom@1.3.2, @qualcomm-ui/utils@1.5.1]
+
+### Dependency Updates
+
+* [@qualcomm-ui/core 1.14.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1141)
+* [@qualcomm-ui/dom 1.3.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#132)
+* [@qualcomm-ui/utils 1.5.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#151)
 
 ## 3.4.0
 
@@ -94,26 +107,27 @@ Oct 20th, 2026
 
 * [menu]: add header and footer sections ([82f7153](https://github.com/qualcomm/qualcomm-ui/commit/82f7153e530462217f73152f38cc31fb58fc867a))
 
-### Code Refactoring
-
-* [menu]: deprecate `selected`/`onSelect` on trigger items, which never emitted ([2817557](https://github.com/qualcomm/qualcomm-ui/commit/2817557bb3fbfb120171d71ef28b87df498b6ab6))
-
 ### Bug Fixes
 
 * [menu]: emit the item `(selected)` output in Angular, including with `lazyMount` and `unmountOnExit` ([91e57d8](https://github.com/qualcomm/qualcomm-ui/commit/91e57d837e9e67e6d52e3da0b28364bcaf1914f8))
 * [menu]: emit `selected`/`onSelect` on checkbox and radio items ([2817557](https://github.com/qualcomm/qualcomm-ui/commit/2817557bb3fbfb120171d71ef28b87df498b6ab6))
 
-### Miscellaneous Chores
+### Code Refactoring
 
-* **deps:** update dependencies [@qualcomm-ui/core@1.14.0, @qualcomm-ui/dom@1.3.1]
+* [menu]: deprecate `selected`/`onSelect` on trigger items, which never emitted ([2817557](https://github.com/qualcomm/qualcomm-ui/commit/2817557bb3fbfb120171d71ef28b87df498b6ab6))
+
+### Dependency Updates
+
+* [@qualcomm-ui/core 1.14.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1140)
+* [@qualcomm-ui/dom 1.3.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#131)
 
 ## 3.3.1
 
 Sep 29th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/core@1.13.1]
+* [@qualcomm-ui/core 1.13.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1131)
 
 ## 3.3.0
 
@@ -139,9 +153,11 @@ Aug 30th, 2026
 * [machine]: only clear an element id when it is still the registered one ([19d0b82](https://github.com/qualcomm/qualcomm-ui/commit/19d0b82))
 * [forms]: flush the pending value when a child part reports blur ([1b8fc61](https://github.com/qualcomm/qualcomm-ui/commit/1b8fc61))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/core@1.13.0, @qualcomm-ui/utils@1.5.0, @qualcomm-ui/dom@1.3.0]
+* [@qualcomm-ui/core 1.13.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1130)
+* [@qualcomm-ui/utils 1.5.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#150)
+* [@qualcomm-ui/dom 1.3.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#130)
 
 ## 3.1.0
 
@@ -151,9 +167,11 @@ Aug 18th, 2026
 
 * [listbox]: add listbox core api and utilities ([e7502d6](https://github.com/qualcomm/qualcomm-ui/commit/e7502d6))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/core@1.12.0, @qualcomm-ui/dom@1.2.0, @qualcomm-ui/utils@1.4.0]
+* [@qualcomm-ui/core 1.12.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1120)
+* [@qualcomm-ui/dom 1.2.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#120)
+* [@qualcomm-ui/utils 1.4.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#140)
 
 ## 3.0.0
 
@@ -167,9 +185,11 @@ Aug 16th, 2026
 
 - [types]: support TS 6.0 ([4ed7651](https://github.com/qualcomm/qualcomm-ui/commit/4ed7651))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/utils@1.3.3, @qualcomm-ui/core@1.11.8, @qualcomm-ui/dom@1.1.6]
+- [@qualcomm-ui/utils 1.3.3](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#133)
+- [@qualcomm-ui/core 1.11.8](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1118)
+- [@qualcomm-ui/dom 1.1.6](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#116)
 
 ## 2.4.8
 
@@ -183,17 +203,18 @@ Aug 6th, 2026
 
 Jul 28th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/core@1.11.7]
+- [@qualcomm-ui/core 1.11.7](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1117)
 
 ## 2.4.6
 
 Jul 1st, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/dom@1.1.5, @qualcomm-ui/core@1.11.6]
+- [@qualcomm-ui/dom 1.1.5](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#115)
+- [@qualcomm-ui/core 1.11.6](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1116)
 
 ## 2.4.5
 
@@ -203,17 +224,19 @@ Jun 10th, 2026
 
 - apply lint updates ([2e1d59d](https://github.com/qualcomm/qualcomm-ui/commit/2e1d59d))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/utils@1.3.2, @qualcomm-ui/dom@1.1.4, @qualcomm-ui/core@1.11.5]
+- [@qualcomm-ui/utils 1.3.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#132)
+- [@qualcomm-ui/dom 1.1.4](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#114)
+- [@qualcomm-ui/core 1.11.5](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1115)
 
 ## 2.4.4
 
 Jun 5th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/core@1.11.4]
+- [@qualcomm-ui/core 1.11.4](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1114)
 
 ## 2.4.3
 
@@ -397,14 +420,14 @@ Mar 10th, 2026
 
 - [angular-core]: remove @testing-library/angular from tsconfig types and add test utils path ([710816d](https://github.com/qualcomm/qualcomm-ui/commit/710816d))
 
+### Tests
+
+- [angular-core]: add spec for accessSignal utility ([a8219c3](https://github.com/qualcomm/qualcomm-ui/commit/a8219c3))
+
 ### Miscellaneous Chores
 
 - [angular-core]: upgrade @testing-library/angular to v19 and remove unused test deps ([8e0bf63](https://github.com/qualcomm/qualcomm-ui/commit/8e0bf63))
 - **deps:** update dependencies [@qualcomm-ui/core]
-
-### Tests
-
-- [angular-core]: add spec for accessSignal utility ([a8219c3](https://github.com/qualcomm/qualcomm-ui/commit/a8219c3))
 
 ## 1.6.0
 

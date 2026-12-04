@@ -4,9 +4,9 @@
 
 Dec 2nd, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/core@1.16.2]
+* [@qualcomm-ui/core 1.16.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1162)
 
 ## 2.3.0
 
@@ -31,9 +31,10 @@ Dec 1st, 2026
 
 * [table]: correct the version of released deprecations ([8d1fe0d](https://github.com/qualcomm/qualcomm-ui/commit/8d1fe0d))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/core@1.16.1, @qualcomm-ui/utils@1.8.0]
+* [@qualcomm-ui/core 1.16.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1161)
+* [@qualcomm-ui/utils 1.8.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#180)
 
 ## 2.2.0
 
@@ -50,17 +51,19 @@ Nov 24th, 2026
 
 * [checkbox]: apply the hover border color to hovered controls ([547a163](https://github.com/qualcomm/qualcomm-ui/commit/547a163))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/utils@1.7.0, @qualcomm-ui/core@1.16.0]
+* [@qualcomm-ui/utils 1.7.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#170)
+* [@qualcomm-ui/core 1.16.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1160)
 
 ## 2.1.2
 
 Nov 23rd, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/utils@1.6.1, @qualcomm-ui/core@1.15.1]
+* [@qualcomm-ui/utils 1.6.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#161)
+* [@qualcomm-ui/core 1.15.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1151)
 
 ## 2.1.1
 
@@ -78,21 +81,22 @@ Nov 12th, 2026
 
 * implement JSON Viewer component ([82004ca](https://github.com/qualcomm/qualcomm-ui/commit/82004ca))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/core@1.15.0, @qualcomm-ui/utils@1.6.0]
+* [@qualcomm-ui/core 1.15.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1150)
+* [@qualcomm-ui/utils 1.6.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#160)
 
 ## 2.0.2
 
 Nov 11th, 2026
 
-### Documentation
-
-* [inline-icon-button]: add deprecation comment ([a43eb07](https://github.com/qualcomm/qualcomm-ui/commit/a43eb07))
-
 ### Bug Fixes
 
 * [combobox]: add divider between clear trigger and indicators ([f09284d](https://github.com/qualcomm/qualcomm-ui/commit/f09284d))
+
+### Documentation
+
+* [inline-icon-button]: add deprecation comment ([a43eb07](https://github.com/qualcomm/qualcomm-ui/commit/a43eb07))
 
 ## 2.0.1
 
@@ -101,7 +105,11 @@ Nov 9th, 2026
 ### Miscellaneous Chores
 
 * update documentation link in readme ([eecc3d8](https://github.com/qualcomm/qualcomm-ui/commit/eecc3d8))
-* **deps:** update dependencies [@qualcomm-ui/core@1.14.1, @qualcomm-ui/utils@1.5.1]
+
+### Dependency Updates
+
+* [@qualcomm-ui/core 1.14.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1141)
+* [@qualcomm-ui/utils 1.5.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#151)
 
 ## 2.0.0
 
@@ -142,25 +150,21 @@ Oct 20th, 2026
 * [badge]: add xs number badge size ([b3385cb](https://github.com/qualcomm/qualcomm-ui/commit/b3385cb06583c92c8d914ae64e0d95223d6d93bc))
 * add image-viewer api and styles ([71ca7f7](https://github.com/qualcomm/qualcomm-ui/commit/71ca7f7))
 
-### Code Refactoring
-
-* [image-viewer]: use popup approach for interactive image ([49b09e3](https://github.com/qualcomm/qualcomm-ui/commit/49b09e3))
-
 ### Bug Fixes
 
 * [badge]: apply the icon badge size scale to its icon ([a8d87d5](https://github.com/qualcomm/qualcomm-ui/commit/a8d87d5e8447c8d59a8753be933af58ff8e20d22))
 
-### Miscellaneous Chores
+### Code Refactoring
 
-* **deps:** update dependencies [@qualcomm-ui/core@1.14.0]
+* [image-viewer]: use popup approach for interactive image ([49b09e3](https://github.com/qualcomm/qualcomm-ui/commit/49b09e3))
+
+### Dependency Updates
+
+* [@qualcomm-ui/core 1.14.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1140)
 
 ## 1.38.2
 
 Sep 29th, 2026
-
-### Code Refactoring
-
-* [button]: rename `white/black-persistent` emphasis to `persistent-white/black`, old values deprecated ([3d5e93e](https://github.com/qualcomm/qualcomm-ui/commit/3d5e93ee378b774242f4559ba85ef3ac6a554399))
 
 ### Bug Fixes
 
@@ -169,9 +173,13 @@ Sep 29th, 2026
 * [tag]: truncate long labels with an ellipsis ([55ff3ad](https://github.com/qualcomm/qualcomm-ui/commit/55ff3ad8bab7c236cfee7116bca9146c3e4bdb6e))
 * [tokens]: bypass `color/css` transform to keep hex color values + zero-value dimension tokens read `0px` instead of `0` ([87b01ad](https://github.com/qualcomm/qualcomm-ui/commit/87b01ad4cc2bb4b37765c7ab9d9fcf1861024c95))
 
-### Miscellaneous Chores
+### Code Refactoring
 
-* **deps:** update dependencies [@qualcomm-ui/core@1.13.1]
+* [button]: rename `white/black-persistent` emphasis to `persistent-white/black`, old values deprecated ([3d5e93e](https://github.com/qualcomm/qualcomm-ui/commit/3d5e93ee378b774242f4559ba85ef3ac6a554399))
+
+### Dependency Updates
+
+* [@qualcomm-ui/core 1.13.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1131)
 
 ## 1.38.1
 
@@ -198,9 +206,10 @@ Aug 30th, 2026
 * [date-picker]: add design system styles and api bindings ([510fe9d](https://github.com/qualcomm/qualcomm-ui/commit/510fe9d))
 * [tag]: allow customizing the dismiss button label ([b86bf8e](https://github.com/qualcomm/qualcomm-ui/commit/b86bf8e))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/core@1.13.0, @qualcomm-ui/utils@1.5.0]
+* [@qualcomm-ui/core 1.13.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1130)
+* [@qualcomm-ui/utils 1.5.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#150)
 
 ## 1.36.0
 
@@ -213,25 +222,27 @@ Aug 18th, 2026
 * [listbox]: add styled react components ([03b1f06](https://github.com/qualcomm/qualcomm-ui/commit/03b1f06))
 * [progress/progress-ring]: add shimmer effect ([b5ad06c](https://github.com/qualcomm/qualcomm-ui/commit/b5ad06c))
 
-### Code Refactoring
-
-* [progress/progress-ring]: consolidate `--percent` & `--progress` ([3d5e2e5](https://github.com/qualcomm/qualcomm-ui/commit/3d5e2e5))
-
 ### Bug Fixes
 
 * [radio]: preserve focus ring during arrow navigation ([7e5cf48](https://github.com/qualcomm/qualcomm-ui/commit/7e5cf48))
 
-### Miscellaneous Chores
+### Code Refactoring
 
-* **deps:** update dependencies [@qualcomm-ui/core@1.12.0, @qualcomm-ui/utils@1.4.0]
+* [progress/progress-ring]: consolidate `--percent` & `--progress` ([3d5e2e5](https://github.com/qualcomm/qualcomm-ui/commit/3d5e2e5))
+
+### Dependency Updates
+
+* [@qualcomm-ui/core 1.12.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1120)
+* [@qualcomm-ui/utils 1.4.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#140)
 
 ## 1.35.1
 
 Aug 16th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/utils@1.3.3, @qualcomm-ui/core@1.11.8]
+- [@qualcomm-ui/utils 1.3.3](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#133)
+- [@qualcomm-ui/core 1.11.8](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1118)
 
 ## 1.35.0
 
@@ -263,9 +274,9 @@ Jul 28th, 2026
 
 - [tabs]: use secondary text color for inactive line tab variant ([7d01476](https://github.com/qualcomm/qualcomm-ui/commit/7d01476))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/core@1.11.7]
+- [@qualcomm-ui/core 1.11.7](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1117)
 
 ## 1.33.1
 
@@ -293,13 +304,13 @@ Jul 16th, 2026
 - [side-nav]: add size variants and adjust item padding ([093ab43](https://github.com/qualcomm/qualcomm-ui/commit/093ab43))
 - [tokens]: add compact small body typography ([2050eb3](https://github.com/qualcomm/qualcomm-ui/commit/2050eb3))
 
-### Styles
-
-- [drawer]: improve background contrast in dark mode ([c58c00c](https://github.com/qualcomm/qualcomm-ui/commit/c58c00c))
-
 ### Bug Fixes
 
 - [tree]: trim node text box to cap height ([ea51430](https://github.com/qualcomm/qualcomm-ui/commit/ea51430))
+
+### Styles
+
+- [drawer]: improve background contrast in dark mode ([c58c00c](https://github.com/qualcomm/qualcomm-ui/commit/c58c00c))
 
 ## 1.31.0
 
@@ -350,9 +361,9 @@ Jul 1st, 2026
 
 - nested overlay z-index and unit selector position ([7d800e7](https://github.com/qualcomm/qualcomm-ui/commit/7d800e7))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/core@1.11.6]
+- [@qualcomm-ui/core 1.11.6](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1116)
 
 ## 1.30.0
 
@@ -367,25 +378,26 @@ Jun 29th, 2026
 
 Jun 10th, 2026
 
-### Styles
-
-- apply lint updates ([52b5982](https://github.com/qualcomm/qualcomm-ui/commit/52b5982))
-
 ### Code Refactoring
 
 - support nodenext resolution ([42b9222](https://github.com/qualcomm/qualcomm-ui/commit/42b9222))
 
-### Miscellaneous Chores
+### Styles
 
-- **deps:** update dependencies [@qualcomm-ui/utils@1.3.2, @qualcomm-ui/core@1.11.5]
+- apply lint updates ([52b5982](https://github.com/qualcomm/qualcomm-ui/commit/52b5982))
+
+### Dependency Updates
+
+- [@qualcomm-ui/utils 1.3.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#132)
+- [@qualcomm-ui/core 1.11.5](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1115)
 
 ## 1.29.2
 
 Jun 5th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/core@1.11.4]
+- [@qualcomm-ui/core 1.11.4](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1114)
 
 ## 1.29.1
 
@@ -405,14 +417,14 @@ Jun 4th, 2026
 - [menu]: add split button ([527d33e](https://github.com/qualcomm/qualcomm-ui/commit/527d33e))
 - [tag]: add aria-pressed to selectable tag ([81a24a3](https://github.com/qualcomm/qualcomm-ui/commit/81a24a3))
 
-### Code Refactoring
-
-- [button]: consolidate button-group prop resolution ([3922878](https://github.com/qualcomm/qualcomm-ui/commit/3922878))
-
 ### Bug Fixes
 
 - [tag]: correct icon sizing for nested icons ([d1618e5](https://github.com/qualcomm/qualcomm-ui/commit/d1618e5))
 - [menu]: keep variant background on menu button triggers ([6892122](https://github.com/qualcomm/qualcomm-ui/commit/6892122))
+
+### Code Refactoring
+
+- [button]: consolidate button-group prop resolution ([3922878](https://github.com/qualcomm/qualcomm-ui/commit/3922878))
 
 ## 1.28.4
 
@@ -515,11 +527,6 @@ Apr 29th, 2026
 - [alert-banner]: fix styles, add dedicated button component ([8ddea37](https://github.com/qualcomm/qualcomm-ui/commit/8ddea37))
 - [breadcrumbs]: add overflow component ([603c6e5](https://github.com/qualcomm/qualcomm-ui/commit/603c6e5))
 
-### Miscellaneous Chores
-
-- update tokens ([d706b7c](https://github.com/qualcomm/qualcomm-ui/commit/d706b7c))
-- **deps:** update dependencies [@qualcomm-ui/core]
-
 ### Bug Fixes
 
 - [menu]: support disabled state for all item variants ([a55faf1](https://github.com/qualcomm/qualcomm-ui/commit/a55faf1))
@@ -528,6 +535,11 @@ Apr 29th, 2026
 
 - [breadcrumbs]: change default item trigger to anchor element ([f08b622](https://github.com/qualcomm/qualcomm-ui/commit/f08b622))
 - [breadcrumbs]: default item trigger to <span> ([b36b903](https://github.com/qualcomm/qualcomm-ui/commit/b36b903))
+
+### Miscellaneous Chores
+
+- update tokens ([d706b7c](https://github.com/qualcomm/qualcomm-ui/commit/d706b7c))
+- **deps:** update dependencies [@qualcomm-ui/core]
 
 ## 1.26.1
 
@@ -575,6 +587,10 @@ Apr 19th, 2026
 
 Apr 19th, 2026
 
+### Bug Fixes
+
+- [qds-core]: mark @qualcomm-ui/core as external in bundle ([88ed56f](https://github.com/qualcomm/qualcomm-ui/commit/88ed56f))
+
 ### Code Refactoring
 
 - [password-input]: update anatomy attributes ([e75e295](https://github.com/qualcomm/qualcomm-ui/commit/e75e295))
@@ -615,10 +631,6 @@ Apr 19th, 2026
 
 - upgrade prettier and eslint dependenies, fix resulting formatting issues ([332185a](https://github.com/qualcomm/qualcomm-ui/commit/332185a))
 - **deps:** update dependencies [@qualcomm-ui/core, @qualcomm-ui/utils]
-
-### Bug Fixes
-
-- [qds-core]: mark @qualcomm-ui/core as external in bundle ([88ed56f](https://github.com/qualcomm/qualcomm-ui/commit/88ed56f))
 
 ## 1.24.0
 
@@ -707,14 +719,14 @@ Mar 24th, 2026
 - [tokens]: update design tokens with new colors and hex format ([20b6d92](https://github.com/qualcomm/qualcomm-ui/commit/20b6d92))
 - [badge]: add amber and violet colors, rename kiwi to lime ([58c2133](https://github.com/qualcomm/qualcomm-ui/commit/58c2133))
 
-### Code Refactoring
-
-- [tokens]: convert color output from oklch to hex ([95301bc](https://github.com/qualcomm/qualcomm-ui/commit/95301bc))
-
 ### Bug Fixes
 
 - [progress]: replaced neutral-04 token with track-default ([626b3c2](https://github.com/qualcomm/qualcomm-ui/commit/626b3c2))
 - [components]: use -medium border support tokens ([c6417f4](https://github.com/qualcomm/qualcomm-ui/commit/c6417f4))
+
+### Code Refactoring
+
+- [tokens]: convert color output from oklch to hex ([95301bc](https://github.com/qualcomm/qualcomm-ui/commit/95301bc))
 
 ## 1.20.3
 
@@ -750,18 +762,18 @@ Feb 26th, 2026
 - [tokens]: add track-default and disabled-handle/track-fill tokens
 - [tokens]: update design tokens to latest version
 
-### Styles
+### Bug Fixes
 
-- [tokens]: simplify neutral color scale from 10 to 5 levels
+- use grid layout for hint and error text column spanning
+- [switch]: use interactive icon tokens for thumb states
 
 ### Code Refactoring
 
 - [slider]: simplify disabled state styling with new tokens
 
-### Bug Fixes
+### Styles
 
-- use grid layout for hint and error text column spanning
-- [switch]: use interactive icon tokens for thumb states
+- [tokens]: simplify neutral color scale from 10 to 5 levels
 
 ## 1.19.0
 

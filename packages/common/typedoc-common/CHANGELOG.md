@@ -36,13 +36,13 @@ Nov 9th, 2026
 
 Jun 10th, 2026
 
-### Styles
-
-- apply lint updates ([ee3bae6](https://github.com/qualcomm/qualcomm-ui/commit/ee3bae6))
-
 ### Code Refactoring
 
 - support nodenext resolution ([63721cb](https://github.com/qualcomm/qualcomm-ui/commit/63721cb))
+
+### Styles
+
+- apply lint updates ([ee3bae6](https://github.com/qualcomm/qualcomm-ui/commit/ee3bae6))
 
 ## 1.0.7
 

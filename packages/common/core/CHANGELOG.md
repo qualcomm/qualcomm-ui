@@ -19,9 +19,10 @@ Dec 1st, 2026
 * [stepper]: step triggers no longer submit an enclosing form ([51e4c2b](https://github.com/qualcomm/qualcomm-ui/commit/51e4c2bbc48321793b554fbe939893a59fe36a25))
 * [collapsible]: let a controlled closed state override defaultOpen ([ad90e93](https://github.com/qualcomm/qualcomm-ui/commit/ad90e93))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/utils@1.8.0, @qualcomm-ui/dom@1.3.6]
+* [@qualcomm-ui/utils 1.8.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#180)
+* [@qualcomm-ui/dom 1.3.6](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#136)
 
 ## 1.16.0
 
@@ -37,6 +38,10 @@ Nov 24th, 2026
 * [filters]: add filter controls ([a93202e](https://github.com/qualcomm/qualcomm-ui/commit/a93202e))
 * [filter-panel]: add the filter panel ([3c67889](https://github.com/qualcomm/qualcomm-ui/commit/3c67889))
 
+### Bug Fixes
+
+* [number-input]: type the trigger data-disabled attribute as always set ([056cb27](https://github.com/qualcomm/qualcomm-ui/commit/056cb27))
+
 ### Tests
 
 * [filter-set]: cover facets, filter state, prop types, and utils ([5b14156](https://github.com/qualcomm/qualcomm-ui/commit/5b14156))
@@ -46,21 +51,19 @@ Nov 24th, 2026
 * [overflow-list]: cover the overflow measurement utils ([51b7d95](https://github.com/qualcomm/qualcomm-ui/commit/51b7d95))
 * [table]: cover auto filter functions, filter labels, and the filter set adapter ([eaad3e1](https://github.com/qualcomm/qualcomm-ui/commit/eaad3e1))
 
-### Bug Fixes
+### Dependency Updates
 
-* [number-input]: type the trigger data-disabled attribute as always set ([056cb27](https://github.com/qualcomm/qualcomm-ui/commit/056cb27))
-
-### Miscellaneous Chores
-
-* **deps:** update dependencies [@qualcomm-ui/utils@1.7.0, @qualcomm-ui/dom@1.3.5]
+* [@qualcomm-ui/utils 1.7.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#170)
+* [@qualcomm-ui/dom 1.3.5](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#135)
 
 ## 1.15.1
 
 Nov 23rd, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/utils@1.6.1, @qualcomm-ui/dom@1.3.4]
+* [@qualcomm-ui/utils 1.6.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#161)
+* [@qualcomm-ui/dom 1.3.4](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#134)
 
 ## 1.15.0
 
@@ -74,9 +77,10 @@ Nov 12th, 2026
 
 * [collapsible]: prevent clipping of nested collapsible elements during expansion ([82004ca](https://github.com/qualcomm/qualcomm-ui/commit/82004ca))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/utils@1.6.0, @qualcomm-ui/dom@1.3.3]
+* [@qualcomm-ui/utils 1.6.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#160)
+* [@qualcomm-ui/dom 1.3.3](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#133)
 
 ## 1.14.1
 
@@ -85,7 +89,11 @@ Nov 9th, 2026
 ### Miscellaneous Chores
 
 * update documentation link in readme ([eecc3d8](https://github.com/qualcomm/qualcomm-ui/commit/eecc3d8))
-* **deps:** update dependencies [@qualcomm-ui/dom@1.3.2, @qualcomm-ui/utils@1.5.1]
+
+### Dependency Updates
+
+* [@qualcomm-ui/dom 1.3.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#132)
+* [@qualcomm-ui/utils 1.5.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#151)
 
 ## 1.14.0
 
@@ -96,17 +104,17 @@ Oct 20th, 2026
 * [menu]: add header and footer sections ([82f7153](https://github.com/qualcomm/qualcomm-ui/commit/82f7153e530462217f73152f38cc31fb58fc867a))
 * add image-viewer api and utils ([2e503ff](https://github.com/qualcomm/qualcomm-ui/commit/2e503ff))
 
-### Code Refactoring
-
-* [image-viewer]: use popup approach for interactive image ([49b09e3](https://github.com/qualcomm/qualcomm-ui/commit/49b09e3))
-
 ### Bug Fixes
 
 * [menu]: emit the item `(selected)` output in Angular, including with `lazyMount` and `unmountOnExit` ([91e57d8](https://github.com/qualcomm/qualcomm-ui/commit/91e57d837e9e67e6d52e3da0b28364bcaf1914f8))
 
-### Miscellaneous Chores
+### Code Refactoring
 
-* **deps:** update dependencies [@qualcomm-ui/dom@1.3.1]
+* [image-viewer]: use popup approach for interactive image ([49b09e3](https://github.com/qualcomm/qualcomm-ui/commit/49b09e3))
+
+### Dependency Updates
+
+* [@qualcomm-ui/dom 1.3.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#131)
 
 ## 1.13.1
 
@@ -130,9 +138,10 @@ Aug 30th, 2026
 
 * proper positioning defaults in components and JSDoc ([cb9973e](https://github.com/qualcomm/qualcomm-ui/commit/cb9973e))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/utils@1.5.0, @qualcomm-ui/dom@1.3.0]
+* [@qualcomm-ui/utils 1.5.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#150)
+* [@qualcomm-ui/dom 1.3.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#130)
 
 ## 1.12.0
 
@@ -147,9 +156,10 @@ Aug 18th, 2026
 
 * [progress/progress-ring]: consolidate `--percent` & `--progress` ([3d5e2e5](https://github.com/qualcomm/qualcomm-ui/commit/3d5e2e5))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/dom@1.2.0, @qualcomm-ui/utils@1.4.0]
+* [@qualcomm-ui/dom 1.2.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#120)
+* [@qualcomm-ui/utils 1.4.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#140)
 
 ## 1.11.8
 
@@ -162,7 +172,11 @@ Aug 16th, 2026
 ### Miscellaneous Chores
 
 - [types]: support TS 6.0 ([cb71a86](https://github.com/qualcomm/qualcomm-ui/commit/cb71a86))
-- **deps:** update dependencies [@qualcomm-ui/utils@1.3.3, @qualcomm-ui/dom@1.1.6]
+
+### Dependency Updates
+
+- [@qualcomm-ui/utils 1.3.3](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#133)
+- [@qualcomm-ui/dom 1.1.6](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#116)
 
 ## 1.11.7
 
@@ -178,9 +192,9 @@ Jul 28th, 2026
 
 Jul 1st, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/dom@1.1.5]
+- [@qualcomm-ui/dom 1.1.5](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#115)
 
 ## 1.11.5
 
@@ -194,9 +208,10 @@ Jun 10th, 2026
 
 - apply lint updates ([c37eff5](https://github.com/qualcomm/qualcomm-ui/commit/c37eff5))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/utils@1.3.2, @qualcomm-ui/dom@1.1.4]
+- [@qualcomm-ui/utils 1.3.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#132)
+- [@qualcomm-ui/dom 1.1.4](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#114)
 
 ## 1.11.4
 
@@ -315,6 +330,10 @@ Apr 19th, 2026
 
 - export anatomy parts ([e10cade](https://github.com/qualcomm/qualcomm-ui/commit/e10cade))
 
+### Bug Fixes
+
+- [floating-ui]: parameterize arrow selector for namespaced anatomies ([2176a41](https://github.com/qualcomm/qualcomm-ui/commit/2176a41))
+
 ### Code Refactoring
 
 - [password-input]: update anatomy attributes ([e75e295](https://github.com/qualcomm/qualcomm-ui/commit/e75e295))
@@ -350,10 +369,6 @@ Apr 19th, 2026
 - [action-group]: update anatomy attributes ([799f080](https://github.com/qualcomm/qualcomm-ui/commit/799f080))
 - [toggle]: update anatomy attributes ([c7334d7](https://github.com/qualcomm/qualcomm-ui/commit/c7334d7))
 - [checkbox]: update anatomy attributes ([8a37bbd](https://github.com/qualcomm/qualcomm-ui/commit/8a37bbd))
-
-### Bug Fixes
-
-- [floating-ui]: parameterize arrow selector for namespaced anatomies ([2176a41](https://github.com/qualcomm/qualcomm-ui/commit/2176a41))
 
 ### Miscellaneous Chores
 
@@ -426,14 +441,14 @@ Mar 12th, 2026
 
 - [combobox]: add typed event definitions to ComboboxSchema ([623bdb8](https://github.com/qualcomm/qualcomm-ui/commit/623bdb8))
 
+### Bug Fixes
+
+- [combobox]: rename input focus event src from 'trigger' to 'input-focus' ([cf2a258](https://github.com/qualcomm/qualcomm-ui/commit/cf2a258))
+
 ### Code Refactoring
 
 - [toggle]: migrate toggle machine to use createNarrowedMachine ([ad0d6f7](https://github.com/qualcomm/qualcomm-ui/commit/ad0d6f7))
 - [combobox]: use narrowed machine with inferred type guards for actions ([1d44b3f](https://github.com/qualcomm/qualcomm-ui/commit/1d44b3f))
-
-### Bug Fixes
-
-- [combobox]: rename input focus event src from 'trigger' to 'input-focus' ([cf2a258](https://github.com/qualcomm/qualcomm-ui/commit/cf2a258))
 
 ### Miscellaneous Chores
 

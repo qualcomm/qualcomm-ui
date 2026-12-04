@@ -12,9 +12,11 @@ Dec 2nd, 2026
 
 * [input]: let form control rewrites win in angular inputs ([8b85ca1](https://github.com/qualcomm/qualcomm-ui/commit/8b85ca1))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/core@1.16.2, @qualcomm-ui/angular-core@3.8.0, @qualcomm-ui/qds-core@2.3.1]
+* [@qualcomm-ui/core 1.16.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1162)
+* [@qualcomm-ui/angular-core 3.8.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/angular-core/CHANGELOG.md#380)
+* [@qualcomm-ui/qds-core 2.3.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#231)
 
 ## 4.3.0
 
@@ -43,9 +45,12 @@ Dec 1st, 2026
 * [filters]: add tests for the Angular filter controls ([96f1691](https://github.com/qualcomm/qualcomm-ui/commit/96f1691))
 * [filter-panel]: add tests for the Angular filter panel ([9286c4a](https://github.com/qualcomm/qualcomm-ui/commit/9286c4a))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/qds-core@2.3.0, @qualcomm-ui/angular-core@3.7.0, @qualcomm-ui/core@1.16.1, @qualcomm-ui/utils@1.8.0]
+* [@qualcomm-ui/qds-core 2.3.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#230)
+* [@qualcomm-ui/angular-core 3.7.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/angular-core/CHANGELOG.md#370)
+* [@qualcomm-ui/core 1.16.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1161)
+* [@qualcomm-ui/utils 1.8.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#180)
 
 ## 4.2.3
 
@@ -55,35 +60,41 @@ Nov 24th, 2026
 
 * [slider]: render repeated marker values once ([d1f1b79](https://github.com/qualcomm/qualcomm-ui/commit/d1f1b79))
 
+### Documentation
+
+* [table]: describe the column filter action directive ([1988b23](https://github.com/qualcomm/qualcomm-ui/commit/1988b23))
+
 ### Tests
 
 * [tree]: cover checkable leaves and disabled descendants ([f193c91](https://github.com/qualcomm/qualcomm-ui/commit/f193c91))
 * [tree]: use meta key on macos instead of control ([02b6672](https://github.com/qualcomm/qualcomm-ui/commit/02b6672))
 * [select]: expect explicit aria-selected values ([325d619](https://github.com/qualcomm/qualcomm-ui/commit/325d619))
 
-### Documentation
+### Dependency Updates
 
-* [table]: describe the column filter action directive ([1988b23](https://github.com/qualcomm/qualcomm-ui/commit/1988b23))
-
-### Miscellaneous Chores
-
-* **deps:** update dependencies [@qualcomm-ui/utils@1.7.0, @qualcomm-ui/qds-core@2.2.0, @qualcomm-ui/core@1.16.0, @qualcomm-ui/angular-core@3.6.0]
+* [@qualcomm-ui/utils 1.7.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#170)
+* [@qualcomm-ui/qds-core 2.2.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#220)
+* [@qualcomm-ui/core 1.16.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1160)
+* [@qualcomm-ui/angular-core 3.6.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/angular-core/CHANGELOG.md#360)
 
 ## 4.2.2
 
 Nov 23rd, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/utils@1.6.1, @qualcomm-ui/core@1.15.1, @qualcomm-ui/qds-core@2.1.2, @qualcomm-ui/angular-core@3.5.1]
+* [@qualcomm-ui/utils 1.6.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#161)
+* [@qualcomm-ui/core 1.15.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1151)
+* [@qualcomm-ui/qds-core 2.1.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#212)
+* [@qualcomm-ui/angular-core 3.5.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/angular-core/CHANGELOG.md#351)
 
 ## 4.2.1
 
 Nov 13th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/qds-core@2.1.1]
+* [@qualcomm-ui/qds-core 2.1.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#211)
 
 ## 4.2.0
 
@@ -100,9 +111,12 @@ Nov 12th, 2026
 
 * [tree]: honor lazyMount and unmountOnExit for branch content ([82004ca](https://github.com/qualcomm/qualcomm-ui/commit/82004ca))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/core@1.15.0, @qualcomm-ui/angular-core@3.5.0, @qualcomm-ui/utils@1.6.0, @qualcomm-ui/qds-core@2.1.0]
+* [@qualcomm-ui/core 1.15.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1150)
+* [@qualcomm-ui/angular-core 3.5.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/angular-core/CHANGELOG.md#350)
+* [@qualcomm-ui/utils 1.6.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#160)
+* [@qualcomm-ui/qds-core 2.1.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#210)
 
 ## 4.1.0
 
@@ -123,9 +137,9 @@ Nov 11th, 2026
 
 * [inline-icon-button]: add deprecation comment ([a43eb07](https://github.com/qualcomm/qualcomm-ui/commit/a43eb07))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/qds-core@2.0.2]
+* [@qualcomm-ui/qds-core 2.0.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#202)
 
 ## 4.0.1
 
@@ -134,7 +148,13 @@ Nov 9th, 2026
 ### Miscellaneous Chores
 
 * update documentation link in readme ([eecc3d8](https://github.com/qualcomm/qualcomm-ui/commit/eecc3d8))
-* **deps:** update dependencies [@qualcomm-ui/core@1.14.1, @qualcomm-ui/qds-core@2.0.1, @qualcomm-ui/utils@1.5.1, @qualcomm-ui/angular-core@3.4.1]
+
+### Dependency Updates
+
+* [@qualcomm-ui/core 1.14.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1141)
+* [@qualcomm-ui/qds-core 2.0.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#201)
+* [@qualcomm-ui/utils 1.5.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#151)
+* [@qualcomm-ui/angular-core 3.4.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/angular-core/CHANGELOG.md#341)
 
 ## 4.0.0
 
@@ -156,9 +176,10 @@ Upgrade automatically with our codemod. Learn more [here](https://angular.qui.qu
 * [slider,segmented-control]: deprecate variant in favor of emphasis ([4c5a341](https://github.com/qualcomm/qualcomm-ui/commit/4c5a341))
 * [breadcrumbs]: rename primary emphasis to brand ([c38b8b4](https://github.com/qualcomm/qualcomm-ui/commit/c38b8b4))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/qds-core@2.0.0, @qualcomm-ui/angular-core@3.4.0]
+* [@qualcomm-ui/qds-core 2.0.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#200)
+* [@qualcomm-ui/angular-core 3.4.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/angular-core/CHANGELOG.md#340)
 
 ## 3.4.1
 
@@ -179,9 +200,11 @@ Oct 20th, 2026
 * [menu]: add header and footer sections ([82f7153](https://github.com/qualcomm/qualcomm-ui/commit/82f7153e530462217f73152f38cc31fb58fc867a))
 * [badge]: add xs number badge size ([b3385cb](https://github.com/qualcomm/qualcomm-ui/commit/b3385cb06583c92c8d914ae64e0d95223d6d93bc))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/core@1.14.0, @qualcomm-ui/qds-core@1.39.0, @qualcomm-ui/angular-core@3.4.0]
+* [@qualcomm-ui/core 1.14.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1140)
+* [@qualcomm-ui/qds-core 1.39.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1390)
+* [@qualcomm-ui/angular-core 3.4.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/angular-core/CHANGELOG.md#340)
 
 ## 3.3.2
 
@@ -191,17 +214,19 @@ Sep 29th, 2026
 
 * [tag]: truncate long labels with an ellipsis ([55ff3ad](https://github.com/qualcomm/qualcomm-ui/commit/55ff3ad8bab7c236cfee7116bca9146c3e4bdb6e))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/core@1.13.1, @qualcomm-ui/qds-core@1.38.2, @qualcomm-ui/angular-core@3.3.1]
+* [@qualcomm-ui/core 1.13.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1131)
+* [@qualcomm-ui/qds-core 1.38.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1382)
+* [@qualcomm-ui/angular-core 3.3.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/angular-core/CHANGELOG.md#331)
 
 ## 3.3.1
 
 Sep 25th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/qds-core@1.38.1]
+* [@qualcomm-ui/qds-core 1.38.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1381)
 
 ## 3.3.0
 
@@ -211,9 +236,10 @@ Sep 2nd, 2026
 
 * [combobox/select]: add item group components ([577914a](https://github.com/qualcomm/qualcomm-ui/commit/577914a))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/qds-core@1.38.0, @qualcomm-ui/angular-core@3.3.0]
+* [@qualcomm-ui/qds-core 1.38.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1380)
+* [@qualcomm-ui/angular-core 3.3.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/angular-core/CHANGELOG.md#330)
 
 ## 3.2.0
 
@@ -227,9 +253,12 @@ Aug 30th, 2026
 * [tag]: allow customizing the dismiss button label ([b86bf8e](https://github.com/qualcomm/qualcomm-ui/commit/b86bf8e))
 * [select]: label remove buttons with the selected item text ([39b2c7b](https://github.com/qualcomm/qualcomm-ui/commit/39b2c7b))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/angular-core@3.2.0, @qualcomm-ui/core@1.13.0, @qualcomm-ui/utils@1.5.0, @qualcomm-ui/qds-core@1.37.0]
+* [@qualcomm-ui/angular-core 3.2.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/angular-core/CHANGELOG.md#320)
+* [@qualcomm-ui/core 1.13.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1130)
+* [@qualcomm-ui/utils 1.5.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#150)
+* [@qualcomm-ui/qds-core 1.37.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1370)
 
 ## 3.1.0
 
@@ -243,9 +272,12 @@ Aug 18th, 2026
 
 * [progress/progress-ring]: consolidate `--percent` & `--progress` ([3d5e2e5](https://github.com/qualcomm/qualcomm-ui/commit/3d5e2e5))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/core@1.12.0, @qualcomm-ui/qds-core@1.36.0, @qualcomm-ui/utils@1.4.0, @qualcomm-ui/angular-core@3.1.0]
+* [@qualcomm-ui/core 1.12.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1120)
+* [@qualcomm-ui/qds-core 1.36.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1360)
+* [@qualcomm-ui/utils 1.4.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#140)
+* [@qualcomm-ui/angular-core 3.1.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/angular-core/CHANGELOG.md#310)
 
 ## 3.0.0
 
@@ -259,17 +291,21 @@ Aug 16th, 2026
 
 - [types]: support TS 6.0 ([4ed7651](https://github.com/qualcomm/qualcomm-ui/commit/4ed7651))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/angular-core@3.0.0, @qualcomm-ui/utils@1.3.3, @qualcomm-ui/core@1.11.8, @qualcomm-ui/qds-core@1.35.1]
+- [@qualcomm-ui/angular-core 3.0.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/angular-core/CHANGELOG.md#300)
+- [@qualcomm-ui/utils 1.3.3](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#133)
+- [@qualcomm-ui/core 1.11.8](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1118)
+- [@qualcomm-ui/qds-core 1.35.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1351)
 
 ## 2.15.1
 
 Aug 11th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/qds-core@1.35.0, @qualcomm-ui/angular-core@2.4.8]
+- [@qualcomm-ui/qds-core 1.35.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1350)
+- [@qualcomm-ui/angular-core 2.4.8](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/angular-core/CHANGELOG.md#248)
 
 ## 2.15.0
 
@@ -278,11 +314,6 @@ Aug 6th, 2026
 ### Features
 
 - [icons]: support injection token for qIcon bindings ([3a15bf8](https://github.com/qualcomm/qualcomm-ui/commit/3a15bf8))
-
-### Miscellaneous Chores
-
-- deprecate inline-icon-button component ([8e39d9c](https://github.com/qualcomm/qualcomm-ui/commit/8e39d9c))
-- **deps:** update dependencies [@qualcomm-ui/qds-core@1.34.0, @qualcomm-ui/angular-core@2.4.8]
 
 ### Bug Fixes
 
@@ -295,6 +326,15 @@ Aug 6th, 2026
 
 - [dialog]: remove emphasis tests ([0cffab1](https://github.com/qualcomm/qualcomm-ui/commit/0cffab1))
 
+### Miscellaneous Chores
+
+- deprecate inline-icon-button component ([8e39d9c](https://github.com/qualcomm/qualcomm-ui/commit/8e39d9c))
+
+### Dependency Updates
+
+- [@qualcomm-ui/qds-core 1.34.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1340)
+- [@qualcomm-ui/angular-core 2.4.8](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/angular-core/CHANGELOG.md#248)
+
 ## 2.14.2
 
 Jul 28th, 2026
@@ -303,9 +343,11 @@ Jul 28th, 2026
 
 - [tabs]: improve focus state test coverage ([b388a69](https://github.com/qualcomm/qualcomm-ui/commit/b388a69))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/core@1.11.7, @qualcomm-ui/qds-core@1.33.2, @qualcomm-ui/angular-core@2.4.7]
+- [@qualcomm-ui/core 1.11.7](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1117)
+- [@qualcomm-ui/qds-core 1.33.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1332)
+- [@qualcomm-ui/angular-core 2.4.7](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/angular-core/CHANGELOG.md#247)
 
 ## 2.14.1
 
@@ -315,9 +357,9 @@ Jul 27th, 2026
 
 - [tabs]: reveal contained tab dismiss buttons on hover ([6a01d50](https://github.com/qualcomm/qualcomm-ui/commit/6a01d50))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/qds-core@1.33.1]
+- [@qualcomm-ui/qds-core 1.33.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1331)
 
 ## 2.14.0
 
@@ -327,9 +369,9 @@ Jul 23rd, 2026
 
 - update design tokens and add dragonfly theme ([9913cf8](https://github.com/qualcomm/qualcomm-ui/commit/9913cf8))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/qds-core@1.33.0]
+- [@qualcomm-ui/qds-core 1.33.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1330)
 
 ## 2.13.0
 
@@ -339,49 +381,53 @@ Jul 16th, 2026
 
 - [side-nav]: add size variants and adjust item padding ([093ab43](https://github.com/qualcomm/qualcomm-ui/commit/093ab43))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/qds-core@1.32.0, @qualcomm-ui/angular-core@2.4.6]
+- [@qualcomm-ui/qds-core 1.32.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1320)
+- [@qualcomm-ui/angular-core 2.4.6](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/angular-core/CHANGELOG.md#246)
 
 ## 2.12.5
 
 Jul 13th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/qds-core@1.31.0, @qualcomm-ui/angular-core@2.4.6]
+- [@qualcomm-ui/qds-core 1.31.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1310)
+- [@qualcomm-ui/angular-core 2.4.6](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/angular-core/CHANGELOG.md#246)
 
 ## 2.12.4
 
 Jul 10th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/qds-core@1.30.4]
+- [@qualcomm-ui/qds-core 1.30.4](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1304)
 
 ## 2.12.3
 
 Jul 7th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/qds-core@1.30.3]
+- [@qualcomm-ui/qds-core 1.30.3](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1303)
 
 ## 2.12.2
 
 Jul 2nd, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/qds-core@1.30.2]
+- [@qualcomm-ui/qds-core 1.30.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1302)
 
 ## 2.12.1
 
 Jul 1st, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/qds-core@1.30.1, @qualcomm-ui/core@1.11.6, @qualcomm-ui/angular-core@2.4.6]
+- [@qualcomm-ui/qds-core 1.30.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1301)
+- [@qualcomm-ui/core 1.11.6](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1116)
+- [@qualcomm-ui/angular-core 2.4.6](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/angular-core/CHANGELOG.md#246)
 
 ## 2.12.0
 
@@ -391,14 +437,17 @@ Jun 29th, 2026
 
 - [tag]: support anchor navigation with active and disabled states ([841b3b6](https://github.com/qualcomm/qualcomm-ui/commit/841b3b6))
 
-### Miscellaneous Chores
-
-- [code-connect]: update tag link and dismissible mappings ([700e036](https://github.com/qualcomm/qualcomm-ui/commit/700e036))
-- **deps:** update dependencies [@qualcomm-ui/qds-core@1.30.0]
-
 ### Tests
 
 - [tag]: cover anchor navigation and disabled states ([ac75267](https://github.com/qualcomm/qualcomm-ui/commit/ac75267))
+
+### Miscellaneous Chores
+
+- [code-connect]: update tag link and dismissible mappings ([700e036](https://github.com/qualcomm/qualcomm-ui/commit/700e036))
+
+### Dependency Updates
+
+- [@qualcomm-ui/qds-core 1.30.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1300)
 
 ## 2.11.3
 
@@ -411,23 +460,31 @@ Jun 10th, 2026
 ### Miscellaneous Chores
 
 - lint ([7c04412](https://github.com/qualcomm/qualcomm-ui/commit/7c04412))
-- **deps:** update dependencies [@qualcomm-ui/utils@1.3.2, @qualcomm-ui/angular-core@2.4.5, @qualcomm-ui/qds-core@1.29.3, @qualcomm-ui/core@1.11.5]
+
+### Dependency Updates
+
+- [@qualcomm-ui/utils 1.3.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#132)
+- [@qualcomm-ui/angular-core 2.4.5](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/angular-core/CHANGELOG.md#245)
+- [@qualcomm-ui/qds-core 1.29.3](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1293)
+- [@qualcomm-ui/core 1.11.5](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1115)
 
 ## 2.11.2
 
 Jun 5th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/core@1.11.4, @qualcomm-ui/qds-core@1.29.2, @qualcomm-ui/angular-core@2.4.4]
+- [@qualcomm-ui/core 1.11.4](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1114)
+- [@qualcomm-ui/qds-core 1.29.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1292)
+- [@qualcomm-ui/angular-core 2.4.4](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/angular-core/CHANGELOG.md#244)
 
 ## 2.11.1
 
 Jun 4th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/qds-core@1.29.1]
+- [@qualcomm-ui/qds-core 1.29.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1291)
 
 ## 2.11.0
 
@@ -618,6 +675,10 @@ Apr 19th, 2026
 
 Apr 19th, 2026
 
+### Bug Fixes
+
+- [menu-item]: fix menu-item context initialization ([44d49ec](https://github.com/qualcomm/qualcomm-ui/commit/44d49ec))
+
 ### Code Refactoring
 
 - [checkmark]: update anatomy attributes ([ad9b1a1](https://github.com/qualcomm/qualcomm-ui/commit/ad9b1a1))
@@ -627,10 +688,6 @@ Apr 19th, 2026
 - [combobox]: update angular misc spec control selector ([d4376fb](https://github.com/qualcomm/qualcomm-ui/commit/d4376fb))
 - [header-bar]: update anatomy attributes ([f3398c9](https://github.com/qualcomm/qualcomm-ui/commit/f3398c9))
 - [combobox]: update anatomy attributes ([c429e3a](https://github.com/qualcomm/qualcomm-ui/commit/c429e3a))
-
-### Bug Fixes
-
-- [menu-item]: fix menu-item context initialization ([44d49ec](https://github.com/qualcomm/qualcomm-ui/commit/44d49ec))
 
 ### Miscellaneous Chores
 
@@ -794,17 +851,17 @@ Feb 26th, 2026
 - [tokens]: add track-default and disabled-handle/track-fill tokens
 - [tokens]: update design tokens to latest version
 
-### Styles
+### Bug Fixes
 
-- [tokens]: simplify neutral color scale from 10 to 5 levels
+- [switch]: use interactive icon tokens for thumb states
 
 ### Code Refactoring
 
 - [slider]: simplify disabled state styling with new tokens
 
-### Bug Fixes
+### Styles
 
-- [switch]: use interactive icon tokens for thumb states
+- [tokens]: simplify neutral color scale from 10 to 5 levels
 
 ### Miscellaneous Chores
 
@@ -1173,14 +1230,14 @@ Nov 18th, 2025
 
 - [pagination]: add page-buttons-directive shortcut
 
+### Bug Fixes
+
+- [table-pagination]: add missing provider
+
 ### Miscellaneous Chores
 
 - [pagination]: use updated qds api
 - **deps:** update dependencies [@qualcomm-ui/angular-core, @qualcomm-ui/qds-core, @qualcomm-ui/core]
-
-### Bug Fixes
-
-- [table-pagination]: add missing provider
 
 ## 1.2.1
 
