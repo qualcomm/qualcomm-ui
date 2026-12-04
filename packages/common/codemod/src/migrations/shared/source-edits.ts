@@ -40,6 +40,21 @@ export function getLineNumber(content: string, offset: number): number {
   return line
 }
 
+/**
+ * Returns the separator that puts a new attribute on its own line when the
+ * attribute starting at `offset` is on its own line, or a space otherwise.
+ */
+export function getAttributeSeparator(content: string, offset: number): string {
+  let start = offset
+  while (
+    start > 0 &&
+    (content[start - 1] === " " || content[start - 1] === "\t")
+  ) {
+    start--
+  }
+  return content[start - 1] === "\n" ? `\n${content.slice(start, offset)}` : " "
+}
+
 export function parseSource(content: string, filePath: string): SourceFile {
   return new Project({
     manipulationSettings: {

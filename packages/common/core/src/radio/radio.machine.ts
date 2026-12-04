@@ -7,7 +7,9 @@
 import {trackFocusVisible} from "@qualcomm-ui/dom/focus-visible"
 import {
   dispatchInputCheckedEvent,
-  trackFormControl,
+  raf,
+  trackFieldsetDisabled,
+  trackFormReset,
 } from "@qualcomm-ui/dom/query"
 import {
   createGuards,
@@ -20,6 +22,7 @@ import {
   getFirstEnabledAndCheckedInputEl,
   getFirstEnabledInputEl,
   getInputEls,
+  syncInputCheckedState,
 } from "./internal/index.js"
 import type {RadioSchema} from "./radio.types.js"
 
@@ -57,10 +60,23 @@ export const radioMachine: MachineConfig<RadioSchema> =
         context.set("value", event.value)
       },
       syncInputElements({context, scope}) {
-        const inputs = getInputEls(scope)
-        for (const input of inputs) {
-          input.checked = input.value === context.get("value")
-        }
+        /**
+         * The hidden inputs are uncontrolled, so a value change that doesn't
+         * come from the user, like a controlled `value` update, has to be
+         * written to each input's native checked state.
+         */
+        syncInputCheckedState(scope, context.get("value"))
+      },
+      syncInputElementsAfterUserChange({context, scope}) {
+        /**
+         * A click checks the native input before the value updates. When a
+         * controlled parent rejects the change, the value never changes and the
+         * value watcher doesn't run, so the inputs are synced again after the
+         * parent has had a frame to respond.
+         */
+        raf(() => {
+          syncInputCheckedState(scope, context.get("value"))
+        })
       },
     },
     computed: {
@@ -94,15 +110,36 @@ export const radioMachine: MachineConfig<RadioSchema> =
       trackFocusVisible({scope}) {
         return trackFocusVisible({root: scope.getRootNode?.()})
       },
-      trackFormControlState({context, scope}) {
-        return trackFormControl(domEls.root(scope), {
-          onFieldsetDisabledChange(disabled) {
+      trackFormControlState({context, prop, scope}) {
+        const rootEl = domEls.root(scope)
+        if (!rootEl) {
+          return
+        }
+        /**
+         * The root can itself be a fieldset, so the search for a disabled
+         * ancestor fieldset starts at its parent. The form is resolved from the
+         * `form` prop when set, because the inputs can belong to a form that
+         * doesn't contain the root.
+         */
+        const formId = prop("form")
+        const formEl = formId
+          ? (rootEl.getRootNode() as Document | ShadowRoot).getElementById(
+              formId,
+            )
+          : rootEl.closest("form")
+        const cleanups = [
+          trackFieldsetDisabled(rootEl.parentElement, (disabled) => {
             context.set("fieldsetDisabled", disabled)
-          },
-          onFormReset() {
-            context.set("value", context.initial("value")!)
-          },
-        })
+          }),
+          trackFormReset(formEl, () => {
+            context.set("value", context.initial("value") ?? null)
+          }),
+        ]
+        return () => {
+          for (const cleanup of cleanups) {
+            cleanup?.()
+          }
+        }
       },
     },
     guards: {
@@ -141,7 +178,7 @@ export const radioMachine: MachineConfig<RadioSchema> =
           guard: not("isTrusted"),
         },
         {
-          actions: ["setValue"],
+          actions: ["setValue", "syncInputElementsAfterUserChange"],
         },
       ],
     },
@@ -153,5 +190,10 @@ export const radioMachine: MachineConfig<RadioSchema> =
     },
     states: {
       idle: {},
+    },
+    watch({action, context, track}) {
+      track([() => context.get("value")], () => {
+        action(["syncInputElements"])
+      })
     },
   })

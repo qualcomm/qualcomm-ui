@@ -179,6 +179,95 @@ describe("accessible-name", () => {
     })
   })
 
+  describe("SegmentGroup.Root", () => {
+    ruleTester.run("SegmentGroup.Root", accessibleName, {
+      invalid: [
+        {
+          code: `
+            import {SegmentGroup} from "@qualcomm-ui/react/segment-group"
+            const App = () => (
+              <SegmentGroup.Root defaultValue="list">
+                <SegmentGroup.Item value="list" text="List" />
+              </SegmentGroup.Root>
+            )
+          `,
+          errors: [
+            {
+              data: {componentName: "SegmentGroup.Root"},
+              messageId: "missingLabel",
+            },
+          ],
+        },
+        {
+          code: `
+            import {SegmentGroup} from "@qualcomm-ui/react/segment-group"
+            const App = () => <SegmentGroup.Root aria-label="" />
+          `,
+          errors: [{messageId: "missingLabel"}],
+        },
+        {
+          code: `
+            import {SegmentGroup as SG} from "@qualcomm-ui/react/segment-group"
+            const App = () => <SG.Root />
+          `,
+          errors: [{messageId: "missingLabel"}],
+        },
+        {
+          code: `
+            import * as Segments from "@qualcomm-ui/react/segment-group"
+            const App = () => <Segments.SegmentGroup.Root />
+          `,
+          errors: [{messageId: "missingLabel"}],
+        },
+      ],
+      valid: [
+        {
+          code: `
+            import {SegmentGroup} from "@qualcomm-ui/react/segment-group"
+            const App = () => <SegmentGroup.Root aria-label="View" />
+          `,
+        },
+        {
+          code: `
+            import {SegmentGroup} from "@qualcomm-ui/react/segment-group"
+            const App = () => <SegmentGroup.Root aria-labelledby="view-label" />
+          `,
+        },
+        {
+          code: `
+            import {SegmentGroup} from "@qualcomm-ui/react/segment-group"
+            const App = () => <SegmentGroup.Root aria-label={label} />
+          `,
+        },
+        {
+          code: `
+            import * as Segments from "@qualcomm-ui/react/segment-group"
+            const App = () => <Segments.SegmentGroup.Root aria-label="View" />
+          `,
+        },
+        {
+          code: `
+            import {SegmentGroup} from "@qualcomm-ui/react/segment-group"
+            const App = () => (
+              <SegmentGroup.Root aria-label="View">
+                <SegmentGroup.ItemRoot value="list">
+                  <SegmentGroup.ItemText>List</SegmentGroup.ItemText>
+                  <SegmentGroup.HiddenInput />
+                </SegmentGroup.ItemRoot>
+              </SegmentGroup.Root>
+            )
+          `,
+        },
+        {
+          code: `
+            import {SegmentGroup} from "other-library"
+            const App = () => <SegmentGroup.Root />
+          `,
+        },
+      ],
+    })
+  })
+
   describe("non-QUI components", () => {
     ruleTester.run("non-QUI", accessibleName, {
       invalid: [],

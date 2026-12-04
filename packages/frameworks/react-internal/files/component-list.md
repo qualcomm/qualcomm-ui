@@ -34,7 +34,7 @@
 | [Progress Ring](/components/progress-ring)             | Shows completion status in a circular format. | |
 | [Radio](/components/radio)                             | Lets users select one option from multiple choices. | |
 | [Search Input](/components/search-input)               | Enables users to find content by entering queries. | Planned |
-| [Segmented Control](/components/segmented-control)     | Presents selectable segments for single or multi-select interactions. | |
+| [Segment Group](/components/segment-group)             | Presents a linear set of mutually exclusive options. | |
 | [Select](/components/select)                           | Lets users choose one option from a list. | |
 | [Side Nav](/components/side-nav)                       | Provides persistent navigation through major application sections. | |
 | [Slider](/components/slider)                           | Lets users select values by dragging along a track. | |

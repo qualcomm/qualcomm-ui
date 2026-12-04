@@ -131,10 +131,10 @@ function isFormElement(el: HTMLElement): el is HTMLElementWithValue {
   return el.matches("textarea, input, select, button")
 }
 
-function trackFormReset(
+export function trackFormReset(
   el: HTMLElement | null | undefined,
   callback: VoidFunction,
-) {
+): VoidFunction | undefined {
   if (!el) {
     return
   }
@@ -149,10 +149,10 @@ function trackFormReset(
   return () => form?.removeEventListener("reset", onReset)
 }
 
-function trackFieldsetDisabled(
+export function trackFieldsetDisabled(
   el: HTMLElement | null | undefined,
   callback: (disabled: boolean) => void,
-) {
+): VoidFunction | undefined {
   const fieldset = el?.closest("fieldset")
   if (!fieldset) {
     return

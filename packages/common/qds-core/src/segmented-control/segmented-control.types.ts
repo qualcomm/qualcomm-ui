@@ -23,6 +23,10 @@ export type QdsSegmentedControlVariant = QdsSegmentedControlEmphasis
 
 type SegmentedControlClasses = typeof segmentedControlClasses
 
+/**
+ * @deprecated in next-release, migrate to `QdsSegmentGroupApiProps` from
+ * `@qualcomm-ui/qds-core/segment-group`
+ */
 export interface QdsSegmentedControlApiProps {
   /**
    * Governs the color of the segmented control.
@@ -74,6 +78,10 @@ export interface QdsSegmentedControlItemHiddenInputBindings {
   className: SegmentedControlClasses["itemHiddenInput"]
 }
 
+/**
+ * @deprecated in next-release, migrate to `QdsSegmentGroupApi` from
+ * `@qualcomm-ui/qds-core/segment-group`
+ */
 export interface QdsSegmentedControlApi {
   emphasis: QdsSegmentedControlEmphasis
   layout: QdsSegmentedControlLayout

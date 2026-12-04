@@ -35,6 +35,10 @@ import type {Explicit} from "@qualcomm-ui/utils/guard"
 
 import {SegmentedControlContextService} from "./segmented-control-context.service"
 
+/**
+ * @deprecated in next-release, migrate to `CoreRadioGroupDirective` from
+ * `@qualcomm-ui/angular-core/radio`
+ */
 @Directive()
 export class CoreSegmentedControlRootDirective
   implements SignalifyInput<Omit<SegmentedControlApiProps, "form">>, OnInit

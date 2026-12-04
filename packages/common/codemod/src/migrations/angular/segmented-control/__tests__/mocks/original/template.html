@@ -1,0 +1,30 @@
+<fieldset q-segmented-control [defaultValue]="['chart']" size="sm">
+  <label q-segmented-control-item text="Chart" value="chart"></label>
+  <label q-segmented-control-item [text]="mapLabel" value="map"></label>
+  <label q-segmented-control-item text="Q&amp;A {x} @y" value="qa"></label>
+  <label
+    q-segmented-control-item
+    text="Hello {{ name }}"
+    value="greeting"
+  >
+    <svg q-segmented-control-item-icon [qIcon]="icon"></svg>
+  </label>
+  <label q-segmented-control-item-root value="table">
+    <span q-segmented-control-item-text>Table</span>
+    <input q-segmented-control-hidden-input />
+  </label>
+</fieldset>
+
+<fieldset q-segmented-control [defaultValue]="[]" [multiple]="false">
+  @if (showList) {
+    <label q-segmented-control-item text="List" value="list"></label>
+  }
+</fieldset>
+
+<fieldset q-segmented-control multiple>
+  <label q-segmented-control-item text="Bold" value="bold"></label>
+</fieldset>
+
+<fieldset q-segmented-control [value]="value" (valueChanged)="value = $event">
+  <label q-segmented-control-item text="Bold" value="bold"></label>
+</fieldset>

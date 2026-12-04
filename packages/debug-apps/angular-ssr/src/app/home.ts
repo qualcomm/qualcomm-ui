@@ -79,6 +79,7 @@ export class Home {
     {name: "Progress", path: "/progress"},
     {name: "Progress Ring", path: "/progress-ring"},
     {name: "Radio", path: "/radio"},
+    {name: "Segment Group", path: "/segment-group"},
     {name: "Select", path: "/select"},
     {name: "Segmented Control", path: "/segmented-control"},
     {name: "Side Nav", path: "/side-nav"},

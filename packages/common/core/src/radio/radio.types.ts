@@ -152,6 +152,7 @@ export interface RadioSchema extends MachineSchema {
     | "setHovered"
     | "setValue"
     | "syncInputElements"
+    | "syncInputElementsAfterUserChange"
   >
   computed: {
     disabled: boolean
@@ -209,6 +210,7 @@ export interface RadioGroupBindings extends Part<"group"> {
   "aria-invalid": BooleanAriaAttr
   "aria-labelledby": string | undefined
   "aria-orientation": RadioOrientation
+  "aria-readonly": BooleanAriaAttr
   "data-disabled": BooleanDataAttr
   "data-orientation": RadioOrientation
   dir: Direction
@@ -265,6 +267,7 @@ export interface RadioItemHiddenInputBindings
   onFocus: JSX.FocusEventHandler<HTMLInputElement>
   onKeyDown: JSX.KeyboardEventHandler<HTMLInputElement>
   onKeyUp: JSX.KeyboardEventHandler<HTMLInputElement>
+  required: boolean | undefined
   style: JSX.CSSProperties
   value: string
 }

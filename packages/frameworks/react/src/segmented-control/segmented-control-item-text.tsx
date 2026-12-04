@@ -12,6 +12,10 @@ import {mergeProps} from "@qualcomm-ui/utils/merge-props"
 
 import {useQdsSegmentedControlContext} from "./qds-segmented-control-context.js"
 
+/**
+ * @deprecated in next-release, migrate to `SegmentGroupItemTextProps` from
+ * `@qualcomm-ui/react/segment-group`
+ */
 export interface SegmentedControlItemTextProps extends ElementRenderProp<"span"> {
   /**
    * React {@link https://react.dev/learn/passing-props-to-a-component#passing-jsx-as-children children} prop.

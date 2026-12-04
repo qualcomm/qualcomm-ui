@@ -425,8 +425,8 @@ importers:
         specifier: ^3.1.0
         version: 3.1.0
       '@qualcomm-ui/changesets-cli':
-        specifier: ^3.1.0
-        version: 3.1.0(@actions/core@1.11.1)(@changesets/read@1.0.0)(@changesets/types@7.0.0)(@changesets/write@1.0.0)(@commander-js/extra-typings@14.0.0(commander@14.0.3))(@manypkg/get-packages@3.1.0)(@octokit/rest@22.0.1)(commander@14.0.3)(dayjs@1.11.21)(ts-morph@27.0.2)
+        specifier: ^3.4.0
+        version: 3.4.0(@actions/core@1.11.1)(@changesets/read@1.0.0)(@changesets/types@7.0.0)(@changesets/write@1.0.0)(@commander-js/extra-typings@14.0.0(commander@14.0.3))(@manypkg/get-packages@3.1.0)(@octokit/rest@22.0.1)(commander@14.0.3)(dayjs@1.11.21)(ts-morph@27.0.2)
       '@qualcomm-ui/eslint-config-angular':
         specifier: workspace:*
         version: link:packages/configs/eslint-config-angular
@@ -9046,8 +9046,8 @@ packages:
   '@protobufjs/utf8@1.1.2':
     resolution: {integrity: sha512-b1UQwcEZ4yCnMCD8DAL1VlbvBJE9/IX4FTIp7BG1xYpf29SLazLSrqUkj4w7Y5y7cCVP6E5tcqqcI0xemPkHug==}
 
-  '@qualcomm-ui/changesets-cli@3.1.0':
-    resolution: {integrity: sha512-UWToblUQsQeWFoaJvUZwv6qkeYZKhCxavnKeRYo38zjuX2Pmg6TXdUu1UuILC5hCQqU0xGjnL5GlCbUFaKhbjw==}
+  '@qualcomm-ui/changesets-cli@3.4.0':
+    resolution: {integrity: sha512-xX/QlT3WoObrk+NIM/ExdSFOMDQ7IdALM6hjkk1/WM/CIMTGZEf0P8UZLAW79i5ugT0M666XquPJeF9mvYZD8w==}
     hasBin: true
     peerDependencies:
       '@actions/core': '>=1.11.1'
@@ -22195,7 +22195,7 @@ snapshots:
 
   '@protobufjs/utf8@1.1.2': {}
 
-  '@qualcomm-ui/changesets-cli@3.1.0(@actions/core@1.11.1)(@changesets/read@1.0.0)(@changesets/types@7.0.0)(@changesets/write@1.0.0)(@commander-js/extra-typings@14.0.0(commander@14.0.3))(@manypkg/get-packages@3.1.0)(@octokit/rest@22.0.1)(commander@14.0.3)(dayjs@1.11.21)(ts-morph@27.0.2)':
+  '@qualcomm-ui/changesets-cli@3.4.0(@actions/core@1.11.1)(@changesets/read@1.0.0)(@changesets/types@7.0.0)(@changesets/write@1.0.0)(@commander-js/extra-typings@14.0.0(commander@14.0.3))(@manypkg/get-packages@3.1.0)(@octokit/rest@22.0.1)(commander@14.0.3)(dayjs@1.11.21)(ts-morph@27.0.2)':
     dependencies:
       '@actions/core': 1.11.1
       '@changesets/read': 1.0.0

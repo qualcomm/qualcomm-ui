@@ -29,6 +29,10 @@ import type {Booleanish} from "@qualcomm-ui/utils/coercion"
 
 import {useSegmentedControlContext} from "./segmented-control-context.service"
 
+/**
+ * @deprecated in next-release, migrate to `CoreRadioRootDirective` from
+ * `@qualcomm-ui/angular-core/radio`
+ */
 @Directive()
 export class CoreSegmentedControlItemDirective
   implements OnInit, SignalifyInput<SegmentedControlItemApiProps>

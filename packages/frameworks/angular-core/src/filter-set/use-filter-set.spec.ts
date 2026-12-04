@@ -30,7 +30,7 @@ class LoadedResolverComponent {
 
   readonly filterSet = useFilterSet({
     filters,
-    getFilterCollection: () => this.owners(),
+    getFilterCollection: () => this.owners() as any,
     getFilterOptionCounts: () => this.ownerCounts(),
   })
 

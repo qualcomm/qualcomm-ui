@@ -42,6 +42,20 @@ ruleTester.run("accessible-name", accessibleName, {
       code: `<button q-header-bar-action-icon-button></button>`,
       errors: [{messageId: "missingLabel"}],
     },
+    {
+      code: `<fieldset q-segment-group defaultValue="list"><label q-segment-group-item value="list" text="List"></label></fieldset>`,
+      errors: [
+        {data: {componentName: "q-segment-group"}, messageId: "missingLabel"},
+      ],
+    },
+    {
+      code: `<fieldset q-segment-group aria-label=""></fieldset>`,
+      errors: [{messageId: "missingLabel"}],
+    },
+    {
+      code: `<fieldset q-segment-group [attr.aria-label]="''"></fieldset>`,
+      errors: [{messageId: "missingLabel"}],
+    },
   ],
   valid: [
     {
@@ -64,6 +78,18 @@ ruleTester.run("accessible-name", accessibleName, {
     },
     {
       code: `<button q-header-bar-action-icon-button aria-label="Settings"></button>`,
+    },
+    {
+      code: `<fieldset q-segment-group aria-label="View"></fieldset>`,
+    },
+    {
+      code: `<fieldset q-segment-group aria-labelledby="view-label"></fieldset>`,
+    },
+    {
+      code: `<fieldset q-segment-group [attr.aria-label]="viewLabel"></fieldset>`,
+    },
+    {
+      code: `<fieldset q-segment-group aria-label="View"><label q-segment-group-item value="list" text="List"></label></fieldset>`,
     },
     {
       code: `<button q-button>Click me</button>`,

@@ -8,6 +8,10 @@ import {useId, useOnDestroy} from "@qualcomm-ui/angular-core/common"
 import {useTrackBindings} from "@qualcomm-ui/angular-core/machine"
 import type {SignalifyInput} from "@qualcomm-ui/angular-core/signals"
 
+/**
+ * @deprecated in next-release, migrate to `CoreRadioItemLabelDirective` from
+ * `@qualcomm-ui/angular-core/radio`
+ */
 @Directive()
 export class CoreSegmentedControlItemTextDirective
   implements OnInit, SignalifyInput<{id?: string}>

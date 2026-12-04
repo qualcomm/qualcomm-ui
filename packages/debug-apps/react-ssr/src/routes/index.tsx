@@ -31,6 +31,7 @@ const components = [
   "progress",
   "progress-ring",
   "radio",
+  "segment-group",
   "segmented-control",
   "select",
   "side-nav",

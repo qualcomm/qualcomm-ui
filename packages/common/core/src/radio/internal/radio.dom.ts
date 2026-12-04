@@ -40,10 +40,19 @@ export const domEls: ScopeDomElements<RadioElementIds, Scope> = {
   root: (scope) => scope.getById(domIds.root(scope)),
 }
 
-export function getInputEls(ctx: Scope): HTMLInputElement[] {
+export function getInputEls(
+  ctx: Scope,
+  opts: {includeDisabled?: boolean} = {},
+): HTMLInputElement[] {
   const ownerId = CSS.escape(domIds.root(ctx))
-  const selector = `input[type=radio][data-ownedby='${ownerId}']:not([disabled])`
+  const selector = `input[type=radio][data-ownedby='${ownerId}']${opts.includeDisabled ? "" : ":not([disabled])"}`
   return queryAll<HTMLInputElement>(domEls.root(ctx), selector)
+}
+
+export function syncInputCheckedState(ctx: Scope, value: string | null): void {
+  for (const inputEl of getInputEls(ctx, {includeDisabled: true})) {
+    inputEl.checked = inputEl.value === value
+  }
 }
 
 export function getFirstEnabledInputEl(

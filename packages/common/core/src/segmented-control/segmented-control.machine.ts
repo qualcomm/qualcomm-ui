@@ -7,6 +7,9 @@ import {createMachine, type MachineConfig} from "@qualcomm-ui/utils/machine"
 import {domIds, getFirstCheckedItemValue} from "./internal/index.js"
 import type {SegmentedControlSchema} from "./segmented-control.types.js"
 
+/**
+ * @deprecated in next-release, migrate to `radioMachine` from `@qualcomm-ui/core/radio`
+ */
 export const segmentedControlMachine: MachineConfig<SegmentedControlSchema> =
   createMachine<SegmentedControlSchema>({
     actions: {

@@ -47,6 +47,22 @@ type InitTrackerFn = ((opts?: TrackBindingsConfig) => void) & {
 }
 
 /**
+ * `checked` is a boolean attribute, so any value, including `"false"`, checks the
+ * input. Adding it to a radio that the user hasn't changed also unchecks every
+ * other radio in its group. When bindings are applied in a single pass, such as
+ * during hydration, a later radio's `checked="false"` would uncheck the correct
+ * radio. The attribute is only rendered when the input is checked.
+ */
+function setChecked(el: HTMLElement, value: unknown, renderer: Renderer2) {
+  if (value) {
+    renderer.setAttribute(el, "checked", "")
+  } else {
+    renderer.removeAttribute(el, "checked")
+  }
+  renderer.setProperty(el, "checked", !!value)
+}
+
+/**
  * Creates a reactive property binding system that dynamically applies computed
  * properties to a host element. This function sets up an effect that watches for
  * changes in the provided property getter and efficiently updates the DOM element
@@ -168,6 +184,7 @@ export function useTrackBindings(propGetter: () => Dict): InitTrackerFn {
           renderer.setProperty(el, "textContent", "")
           continue
         case "checked":
+          renderer.removeAttribute(el, "checked")
           renderer.setProperty(el, "checked", false)
           continue
       }
@@ -197,8 +214,10 @@ export function useTrackBindings(propGetter: () => Dict): InitTrackerFn {
           removeStyle(prevProps[name] as StyleObject)
           addStyle(value as StyleObject)
           continue
-        case "value":
         case "checked":
+          setChecked(el, value, renderer)
+          continue
+        case "value":
         case "textContent":
           renderer.setAttribute(el, name, `${value}`)
           renderer.setProperty(el, name, value)
@@ -322,8 +341,10 @@ export function applyBindings(
         removeStyle(value as StyleObject)
         addStyle(value as StyleObject)
         continue
-      case "value":
       case "checked":
+        setChecked(el, value, renderer)
+        continue
+      case "value":
       case "textContent":
         renderer.setAttribute(el, name, `${value}`)
         renderer.setProperty(el, name, value)

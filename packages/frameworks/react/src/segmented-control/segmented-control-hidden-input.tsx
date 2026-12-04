@@ -12,6 +12,10 @@ import {mergeProps} from "@qualcomm-ui/utils/merge-props"
 
 import {useQdsSegmentedControlContext} from "./qds-segmented-control-context.js"
 
+/**
+ * @deprecated in next-release, migrate to `SegmentGroupHiddenInputProps` from
+ * `@qualcomm-ui/react/segment-group`
+ */
 export interface SegmentedControlHiddenInputProps extends ElementRenderProp<"input"> {}
 
 /**

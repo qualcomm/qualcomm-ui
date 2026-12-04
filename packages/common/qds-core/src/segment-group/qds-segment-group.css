@@ -1,0 +1,154 @@
+.qui-segment-group__root {
+  --segment-group-padding: var(--spacing-50);
+  --segment-group-radius: var(--border-radius-100);
+
+  background-color: var(--color-utility-opacity-neutral-02);
+  border: 0;
+  border-radius: var(--segment-group-radius);
+  box-sizing: border-box;
+  display: inline-flex;
+  gap: var(--spacing-50);
+  margin: 0;
+  padding: var(--segment-group-padding);
+
+  &[data-orientation="vertical"] {
+    flex-direction: column;
+  }
+
+  &[data-shape="rounded"] {
+    --segment-group-radius: var(--border-radius-max);
+  }
+
+  &[data-layout="hug"] {
+    width: fit-content;
+  }
+  &[data-layout="fill"] {
+    width: 100%;
+    &[data-orientation="horizontal"] > .qui-segment-group__item {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+  }
+
+  &[data-emphasis="inverse"] {
+    --item-text-checked: var(--color-text-neutral-primary);
+    --item-bg-checked: var(--color-interactive-background-inverse-fill-idle);
+  }
+  &[data-emphasis="brand"] {
+    --item-text-checked: var(--color-utility-persistent-white);
+    --item-bg-checked: var(--color-interactive-background-primary-idle);
+  }
+  &[data-emphasis="high-contrast"] {
+    --item-text-checked: var(--color-text-neutral-inverse);
+    --item-bg-checked: var(--color-background-neutral-10);
+  }
+  &[data-emphasis="neutral"] {
+    --item-text-checked: var(--color-utility-persistent-white);
+    --item-bg-checked: var(--color-interactive-background-neutral-idle);
+  }
+}
+
+.qui-segment-group__item {
+  align-items: center;
+  border-radius: var(--segment-group-radius);
+  box-sizing: border-box;
+  color: var(--color-text-neutral-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  justify-content: center;
+  padding-inline: var(--item-padding-icon);
+  position: relative;
+  text-box: cap alphabetic;
+  user-select: none;
+  white-space: nowrap;
+
+  &:has(.qui-segment-group__item-text:not(:empty)) {
+    padding-inline: var(--item-padding-text);
+  }
+
+  > .qui-icon__root {
+    --icon-size: var(--item-icon-size);
+  }
+
+  &[data-size="sm"] {
+    --item-padding-icon: var(--spacing-200);
+    --item-padding-text: var(--spacing-300);
+    --item-icon-size: var(--sizing-300);
+    block-size: var(--sizing-700);
+    font: var(--font-static-body-xs-bold);
+    gap: var(--spacing-150);
+
+    &[data-density="compact"] {
+      --item-padding-icon: var(--spacing-100);
+      --item-padding-text: var(--spacing-300);
+      block-size: var(--sizing-500);
+    }
+  }
+  &[data-size="md"] {
+    --item-padding-icon: var(--spacing-250);
+    --item-padding-text: var(--spacing-400);
+    --item-icon-size: var(--sizing-400);
+    block-size: var(--sizing-900);
+    font: var(--font-static-body-sm-bold);
+    gap: var(--spacing-200);
+  }
+  &[data-size="lg"] {
+    --item-padding-icon: var(--spacing-300);
+    --item-padding-text: var(--spacing-500);
+    --item-icon-size: var(--sizing-500);
+    block-size: var(--sizing-1100);
+    font: var(--font-static-body-lg-bold);
+    gap: var(--spacing-300);
+  }
+
+  &:has(.qui-segment-group__item-text:empty) {
+    gap: 0;
+  }
+
+  /* Applies to both md and lg, since there is no lg compact variant.
+   * This rule must come after the data-size rules. */
+  &[data-density="compact"] {
+    --item-padding-icon: var(--spacing-150);
+    --item-padding-text: var(--spacing-300);
+    --item-icon-size: var(--sizing-300);
+    block-size: var(--sizing-600);
+    font: var(--font-static-body-xs-bold);
+    gap: var(--spacing-150);
+  }
+
+  &[data-hover] {
+    background-color: var(--color-interactive-background-ghost-hover);
+    color: var(--color-interactive-text-neutral-hover);
+  }
+
+  &:active {
+    background-color: var(--color-interactive-background-ghost-pressed);
+    color: var(--color-interactive-text-neutral-pressed);
+  }
+
+  &[data-state="checked"] {
+    background-color: var(--item-bg-checked);
+    color: var(--item-text-checked);
+
+    &:active {
+      background-color: var(--item-bg-checked);
+    }
+  }
+
+  &[data-disabled] {
+    background-color: var(--color-utility-disabled-background);
+    color: var(--color-utility-disabled-text);
+    cursor: default;
+  }
+
+  &[data-focus-visible],
+  &:has([data-radio-part="item-hidden-input"]:focus-visible) {
+    box-shadow: 0 0 0 2px var(--color-utility-focus-border);
+    outline: none;
+    &[data-state="checked"] {
+      box-shadow:
+        inset 0 0 0 1px var(--color-background-neutral-00),
+        0 0 0 2px var(--color-utility-focus-border);
+    }
+  }
+}
