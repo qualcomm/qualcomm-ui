@@ -304,8 +304,13 @@ export abstract class AbstractRadioFormControlDirective
 
   registerOnChange(fn: (value: any) => void): void {
     this.onChange = (_value) => {
-      fn(_value)
+      /**
+       * Set the local value before notifying the form control. A
+       * `valueChanges` subscriber can write a different value back through
+       * `writeValue` during `fn`, and that write has to win.
+       */
       this.value.set(_value)
+      fn(_value)
       this.valueChanged.emit(_value)
     }
   }
