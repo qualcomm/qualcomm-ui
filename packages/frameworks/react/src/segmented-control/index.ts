@@ -37,6 +37,10 @@ interface SegmentedControlComponent {
   Root: typeof Root
 }
 
+/**
+ * @deprecated in next-release, migrate to `SegmentGroup` from
+ * `@qualcomm-ui/react/segment-group`
+ */
 export const SegmentedControl: SegmentedControlComponent = {
   HiddenInput,
   Item,

@@ -10,6 +10,10 @@ import {
 } from "./segmented-control-item-root.js"
 import {SegmentedControlItemText} from "./segmented-control-item-text.js"
 
+/**
+ * @deprecated in next-release, migrate to `SegmentGroupItemProps` from
+ * `@qualcomm-ui/react/segment-group`
+ */
 export interface SegmentedControlItemProps extends SegmentedControlItemRootProps {
   /**
    * The simple component doesn't support children.

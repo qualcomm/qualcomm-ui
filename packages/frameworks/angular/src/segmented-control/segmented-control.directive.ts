@@ -23,6 +23,9 @@ import {
   QdsSegmentedControlContextService,
 } from "./qds-segmented-control-context.service"
 
+/**
+ * @deprecated in next-release, migrate to `<fieldset q-segment-group>`
+ */
 @Directive({
   providers: [
     provideSegmentedControlContext(),

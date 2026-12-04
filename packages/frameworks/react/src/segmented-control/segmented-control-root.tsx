@@ -26,6 +26,10 @@ import {mergeProps} from "@qualcomm-ui/utils/merge-props"
 
 import {QdsSegmentedControlContextProvider} from "./qds-segmented-control-context.js"
 
+/**
+ * @deprecated in next-release, migrate to `SegmentGroupRootProps` from
+ * `@qualcomm-ui/react/segment-group`
+ */
 export interface SegmentedControlRootProps
   extends
     Omit<ElementRenderProp<"fieldset">, "defaultValue" | "dir" | "disabled">,

@@ -14,6 +14,9 @@ import {normalizeProps, useMachine} from "@qualcomm-ui/react-core/machine"
 
 import {useSegmentedControlContext} from "./segmented-control-context.js"
 
+/**
+ * @deprecated in next-release, migrate to `useRadio` from `@qualcomm-ui/react-core/radio`
+ */
 export function useSegmentedControl(
   props: SegmentedControlApiProps,
 ): SegmentedControlApi {
@@ -21,6 +24,9 @@ export function useSegmentedControl(
   return createSegmentedControlApi(machine, normalizeProps)
 }
 
+/**
+ * @deprecated in next-release, migrate to `useRadioItem` from `@qualcomm-ui/react-core/radio`
+ */
 export function useSegmentedControlItem({
   disabled,
   value,
