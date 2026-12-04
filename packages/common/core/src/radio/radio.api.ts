@@ -103,6 +103,7 @@ export function createRadioApi(
         "aria-invalid": booleanAriaAttr(prop("invalid")),
         "aria-labelledby": domIds.label(scope),
         "aria-orientation": prop("orientation"),
+        "aria-readonly": booleanAriaAttr(readOnly),
         "data-disabled": booleanDataAttr(groupDisabled),
         "data-orientation": prop("orientation"),
         dir,
@@ -269,6 +270,7 @@ export function createRadioApi(
             send({type: "SET_ACTIVE", value: null})
           }
         },
+        required: prop("required"),
         style: visuallyHiddenStyle,
         type: "radio",
         value: itemProps.value,
