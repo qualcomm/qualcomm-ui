@@ -1,5 +1,23 @@
 # @qualcomm-ui/core Changelog
 
+## 1.16.3
+
+Dec 4th, 2026
+
+### Bug Fixes
+
+* [radio]: keep checked radio in sync with controlled value ([1e04481](https://github.com/qualcomm/qualcomm-ui/commit/1e04481))
+* [radio]: apply native required and aria-readonly attributes ([6ed801a](https://github.com/qualcomm/qualcomm-ui/commit/6ed801a))
+* [radio]: restore defaultValue on reset for groups linked by `form` ([3406e08](https://github.com/qualcomm/qualcomm-ui/commit/3406e08))
+
+### Miscellaneous Chores
+
+* [segmented-control]: deprecate in favor of segment group ([c6ad561](https://github.com/qualcomm/qualcomm-ui/commit/c6ad561))
+
+### Dependency Updates
+
+* [@qualcomm-ui/dom 1.3.7](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#137)
+
 ## 1.16.2
 
 Dec 2nd, 2026

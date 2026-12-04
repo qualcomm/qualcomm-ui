@@ -1,5 +1,18 @@
 # @qualcomm-ui/react-core Changelog
 
+## 1.13.1
+
+Dec 4th, 2026
+
+### Miscellaneous Chores
+
+* [segmented-control]: deprecate in favor of segment group ([c6ad561](https://github.com/qualcomm/qualcomm-ui/commit/c6ad561))
+
+### Dependency Updates
+
+* [@qualcomm-ui/core 1.16.3](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1163)
+* [@qualcomm-ui/dom 1.3.7](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#137)
+
 ## 1.13.0
 
 Dec 2nd, 2026

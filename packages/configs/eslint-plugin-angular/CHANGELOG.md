@@ -1,5 +1,17 @@
 # @qualcomm-ui/eslint-plugin-angular Changelog
 
+## 1.3.0
+
+Dec 4th, 2026
+
+### Features
+
+* [accessible-name]: require a label on segment group ([91e332b](https://github.com/qualcomm/qualcomm-ui/commit/91e332b))
+
+### Tests
+
+* [accessible-name]: cover segment group ([efe7cf9](https://github.com/qualcomm/qualcomm-ui/commit/efe7cf9))
+
 ## 1.2.3
 
 Aug 16th, 2026

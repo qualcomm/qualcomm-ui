@@ -1,6 +1,6 @@
 {
   "name": "@qualcomm-ui/qds-core",
-  "version": "2.3.1",
+  "version": "2.4.0",
   "description": "qds core components",
   "license": "BSD-3-Clause-Clear",
   "author": "Ryan Bower",
@@ -61,7 +61,7 @@
   "devDependencies": {
     "@figma/rest-api-spec": "^0.31.0",
     "@qualcomm-ui/cli": "catalog:",
-    "@qualcomm-ui/core": "workspace:^1.16.2",
+    "@qualcomm-ui/core": "workspace:^1.16.3",
     "@qualcomm-ui/css-utils": "catalog:",
     "@qualcomm-ui/tsconfig": "catalog:",
     "@qualcomm-ui/utils": "workspace:^1.8.0",
@@ -83,7 +83,7 @@
     "vite": "catalog:"
   },
   "peerDependencies": {
-    "@qualcomm-ui/core": "workspace:^1.16.2",
+    "@qualcomm-ui/core": "workspace:^1.16.3",
     "@qualcomm-ui/utils": "workspace:^1.8.0"
   },
   "qui": {

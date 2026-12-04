@@ -1,5 +1,29 @@
 # @qualcomm-ui/angular Changelog
 
+## 4.5.0
+
+Dec 4th, 2026
+
+### Features
+
+* [segment-group]: add segment group component ([ac9bc19](https://github.com/qualcomm/qualcomm-ui/commit/ac9bc19))
+
+### Tests
+
+* [segment-group]: cover the angular and react components ([470e215](https://github.com/qualcomm/qualcomm-ui/commit/470e215))
+* [radio]: cover form integration and controlled value ([7cac3f1](https://github.com/qualcomm/qualcomm-ui/commit/7cac3f1))
+
+### Miscellaneous Chores
+
+* [segmented-control]: deprecate in favor of segment group ([c6ad561](https://github.com/qualcomm/qualcomm-ui/commit/c6ad561))
+* replace the analog vitest tsconfig with the spec tsconfig ([83c1b1d](https://github.com/qualcomm/qualcomm-ui/commit/83c1b1d))
+
+### Dependency Updates
+
+* [@qualcomm-ui/core 1.16.3](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1163)
+* [@qualcomm-ui/qds-core 2.4.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#240)
+* [@qualcomm-ui/angular-core 3.8.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/angular-core/CHANGELOG.md#381)
+
 ## 4.4.0
 
 Dec 2nd, 2026

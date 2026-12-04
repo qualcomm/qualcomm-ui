@@ -14,7 +14,7 @@ import type {
 const parts = segmentedControlAnatomy.parts
 
 /**
- * @deprecated in next-release, migrate to `createRadioApi` from `@qualcomm-ui/core/radio`
+ * @deprecated in 1.16.3, migrate to `createRadioApi` from `@qualcomm-ui/core/radio`
  */
 export function createSegmentedControlApi(
   machine: Machine<SegmentedControlSchema>,
