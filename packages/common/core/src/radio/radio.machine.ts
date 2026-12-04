@@ -8,7 +8,8 @@ import {trackFocusVisible} from "@qualcomm-ui/dom/focus-visible"
 import {
   dispatchInputCheckedEvent,
   raf,
-  trackFormControl,
+  trackFieldsetDisabled,
+  trackFormReset,
 } from "@qualcomm-ui/dom/query"
 import {
   createGuards,
@@ -109,15 +110,36 @@ export const radioMachine: MachineConfig<RadioSchema> =
       trackFocusVisible({scope}) {
         return trackFocusVisible({root: scope.getRootNode?.()})
       },
-      trackFormControlState({context, scope}) {
-        return trackFormControl(domEls.root(scope), {
-          onFieldsetDisabledChange(disabled) {
+      trackFormControlState({context, prop, scope}) {
+        const rootEl = domEls.root(scope)
+        if (!rootEl) {
+          return
+        }
+        /**
+         * The root can itself be a fieldset, so the search for a disabled
+         * ancestor fieldset starts at its parent. The form is resolved from the
+         * `form` prop when set, because the inputs can belong to a form that
+         * doesn't contain the root.
+         */
+        const formId = prop("form")
+        const formEl = formId
+          ? (rootEl.getRootNode() as Document | ShadowRoot).getElementById(
+              formId,
+            )
+          : rootEl.closest("form")
+        const cleanups = [
+          trackFieldsetDisabled(rootEl.parentElement, (disabled) => {
             context.set("fieldsetDisabled", disabled)
-          },
-          onFormReset() {
-            context.set("value", context.initial("value")!)
-          },
-        })
+          }),
+          trackFormReset(formEl, () => {
+            context.set("value", context.initial("value") ?? null)
+          }),
+        ]
+        return () => {
+          for (const cleanup of cleanups) {
+            cleanup?.()
+          }
+        }
       },
     },
     guards: {
