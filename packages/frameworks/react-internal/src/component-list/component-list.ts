@@ -209,11 +209,10 @@ export const componentList: UiComponent[] = [
     url: "/components/search-input",
   },
   {
-    description:
-      "Presents selectable segments for single or multi-select interactions.",
+    description: "Presents a linear set of mutually exclusive options.",
     fileName: "segmented-control.svg",
-    name: "Segmented Control",
-    url: "/components/segmented-control",
+    name: "Segment Group",
+    url: "/components/segment-group",
   },
   {
     description: "A select dropdown lets users choose one option from a list.",
