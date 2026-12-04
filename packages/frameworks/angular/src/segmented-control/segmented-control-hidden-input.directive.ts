@@ -10,7 +10,7 @@ import {useQdsSegmentedControlContext} from "./qds-segmented-control-context.ser
 /**
  * The segmented control item hidden input.
  *
- * @deprecated in next-release, migrate to `<input q-segment-group-hidden-input>`
+ * @deprecated in 4.5.0, migrate to `<input q-segment-group-hidden-input>`
  */
 @Directive({
   selector: "[q-segmented-control-hidden-input]",

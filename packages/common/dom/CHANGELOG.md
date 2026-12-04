@@ -1,5 +1,13 @@
 # @qualcomm-ui/dom Changelog
 
+## 1.3.7
+
+Dec 4th, 2026
+
+### Bug Fixes
+
+* [radio]: restore defaultValue on reset for groups linked by `form` ([3406e08](https://github.com/qualcomm/qualcomm-ui/commit/3406e08))
+
 ## 1.3.6
 
 Dec 1st, 2026

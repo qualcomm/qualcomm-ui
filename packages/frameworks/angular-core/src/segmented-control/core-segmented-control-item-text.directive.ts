@@ -9,7 +9,7 @@ import {useTrackBindings} from "@qualcomm-ui/angular-core/machine"
 import type {SignalifyInput} from "@qualcomm-ui/angular-core/signals"
 
 /**
- * @deprecated in next-release, migrate to `CoreRadioItemLabelDirective` from
+ * @deprecated in 3.8.1, migrate to `CoreRadioItemLabelDirective` from
  * `@qualcomm-ui/angular-core/radio`
  */
 @Directive()

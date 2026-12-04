@@ -9,7 +9,7 @@ import type {LucideIconOrString} from "@qualcomm-ui/angular-core/lucide"
 import {SegmentedControlItemRootDirective} from "./segmented-control-item-root.directive"
 
 /**
- * @deprecated in next-release, migrate to `<label q-segment-group-item>`
+ * @deprecated in 4.5.0, migrate to `<label q-segment-group-item>`
  */
 @Component({
   providers: [provideCheckboxContext()],

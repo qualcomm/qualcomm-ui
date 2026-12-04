@@ -52,7 +52,7 @@
   "devDependencies": {
     "@qualcomm-ui/cli": "catalog:",
     "@qualcomm-ui/css-utils": "catalog:",
-    "@qualcomm-ui/qds-core": "workspace:^2.3.1",
+    "@qualcomm-ui/qds-core": "workspace:^2.4.0",
     "@qualcomm-ui/tsconfig": "catalog:",
     "@qualcomm-ui/vite": "catalog:",
     "npm-run-all2": "catalog:",
