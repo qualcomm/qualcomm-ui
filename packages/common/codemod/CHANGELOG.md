@@ -8,41 +8,41 @@ Dec 1st, 2026
 
 * add table-toolbar, table-pagination, and table-title-bar codemods ([05815f0](https://github.com/qualcomm/qualcomm-ui/commit/05815f0))
 
-### Tests
-
-* cover the table codemods ([ed29df6](https://github.com/qualcomm/qualcomm-ui/commit/ed29df6))
-
 ### Code Refactoring
 
 * share the named import lookup between codemods ([4995009](https://github.com/qualcomm/qualcomm-ui/commit/4995009))
 
-### Miscellaneous Chores
+### Tests
 
-* **deps:** update dependencies [@qualcomm-ui/utils@1.8.0]
+* cover the table codemods ([ed29df6](https://github.com/qualcomm/qualcomm-ui/commit/ed29df6))
+
+### Dependency Updates
+
+* [@qualcomm-ui/utils 1.8.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#180)
 
 ## 1.5.3
 
 Nov 24th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/utils@1.7.0]
+* [@qualcomm-ui/utils 1.7.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#170)
 
 ## 1.5.2
 
 Nov 23rd, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/utils@1.6.1]
+* [@qualcomm-ui/utils 1.6.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#161)
 
 ## 1.5.1
 
 Nov 12th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/utils@1.6.0]
+* [@qualcomm-ui/utils 1.6.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#160)
 
 ## 1.5.0
 
@@ -59,7 +59,10 @@ Nov 9th, 2026
 ### Miscellaneous Chores
 
 * update codemod dependency to local workspace ([8b4e69d](https://github.com/qualcomm/qualcomm-ui/commit/8b4e69d))
-* **deps:** update dependencies [@qualcomm-ui/utils@1.5.1]
+
+### Dependency Updates
+
+* [@qualcomm-ui/utils 1.5.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#151)
 
 ## 1.4.0
 

@@ -8,17 +8,19 @@ Dec 1st, 2026
 
 * [type-refs]: select refs named by written parameter types ([586df65](https://github.com/qualcomm/qualcomm-ui/commit/586df65))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/utils@1.8.0, @qualcomm-ui/typedoc-common@1.3.0, @qualcomm-ui/mdx-common@2.8.1]
+* [@qualcomm-ui/utils 1.8.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#180)
+* [@qualcomm-ui/typedoc-common 1.3.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/typedoc-common/CHANGELOG.md#130)
+* [@qualcomm-ui/mdx-common 2.8.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-common/CHANGELOG.md#281)
 
 ## 5.2.1
 
 Nov 24th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/utils@1.7.0]
+* [@qualcomm-ui/utils 1.7.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#170)
 
 ## 5.2.0
 
@@ -36,9 +38,11 @@ Nov 23rd, 2026
 
 * [type-docs]: cover type ref selection and resolved prop types ([7c49ff5](https://github.com/qualcomm/qualcomm-ui/commit/7c49ff5))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/utils@1.6.1, @qualcomm-ui/mdx-common@2.8.0, @qualcomm-ui/typedoc-common@1.2.0]
+* [@qualcomm-ui/utils 1.6.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#161)
+* [@qualcomm-ui/mdx-common 2.8.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-common/CHANGELOG.md#280)
+* [@qualcomm-ui/typedoc-common 1.2.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/typedoc-common/CHANGELOG.md#120)
 
 ## 5.1.1
 
@@ -48,9 +52,10 @@ Nov 19th, 2026
 
 * [qui-docs]: add typescoop guide ([ad0b5dc](https://github.com/qualcomm/qualcomm-ui/commit/ad0b5dc))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/typedoc-common@1.1.0, @qualcomm-ui/mdx-common@2.7.2]
+* [@qualcomm-ui/typedoc-common 1.1.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/typedoc-common/CHANGELOG.md#110)
+* [@qualcomm-ui/mdx-common 2.7.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-common/CHANGELOG.md#272)
 
 ## 5.1.0
 
@@ -71,17 +76,19 @@ Nov 12th, 2026
 
 * [docs-plugin]: fix type errors in spec files ([abf9e0b](https://github.com/qualcomm/qualcomm-ui/commit/abf9e0b))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/utils@1.6.0]
+* [@qualcomm-ui/utils 1.6.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#160)
 
 ## 5.0.1
 
 Nov 9th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/mdx-common@2.7.1, @qualcomm-ui/typedoc-common@1.0.9, @qualcomm-ui/utils@1.5.1]
+* [@qualcomm-ui/mdx-common 2.7.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-common/CHANGELOG.md#271)
+* [@qualcomm-ui/typedoc-common 1.0.9](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/typedoc-common/CHANGELOG.md#109)
+* [@qualcomm-ui/utils 1.5.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#151)
 
 ## 5.0.0
 
@@ -111,9 +118,9 @@ Nov 2nd, 2026
 
 * [shiki-themes]: use custom light theme ([2652e06](https://github.com/qualcomm/qualcomm-ui/commit/2652e06))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/mdx-common@2.7.0]
+* [@qualcomm-ui/mdx-common 2.7.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-common/CHANGELOG.md#270)
 
 ## 4.0.1
 
@@ -132,18 +139,18 @@ Oct 30th, 2026
 * [mdx]: unwrap mdx paragraph child elements (images, JSX children) ([0296a44](https://github.com/qualcomm/qualcomm-ui/commit/0296a44))
 * [sectionizer]: collect h1 and surrounding elements into page intro section ([10e545c](https://github.com/qualcomm/qualcomm-ui/commit/10e545c))
 
+### Performance Improvements
+
+* [vite-plugins]: remove sourcemap from dev build, optimize virtual module size ([b193c46](https://github.com/qualcomm/qualcomm-ui/commit/b193c46))
+
 ### Code Refactoring
 
 * [docs-plugin]: update link and page title linter, deprecate old settings ([6c3947f](https://github.com/qualcomm/qualcomm-ui/commit/6c3947f))
 * [alerts]: remove default titles from GFM alerts ([a183d43](https://github.com/qualcomm/qualcomm-ui/commit/a183d43))
 
-### Performance Improvements
+### Dependency Updates
 
-* [vite-plugins]: remove sourcemap from dev build, optimize virtual module size ([b193c46](https://github.com/qualcomm/qualcomm-ui/commit/b193c46))
-
-### Miscellaneous Chores
-
-* **deps:** update dependencies [@qualcomm-ui/mdx-common@2.6.2]
+* [@qualcomm-ui/mdx-common 2.6.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-common/CHANGELOG.md#262)
 
 ## 3.11.1
 
@@ -179,9 +186,9 @@ Sep 8th, 2026
 
 * [docs-plugin]: use stable unique identifier for section ids ([8c9b2c6](https://github.com/qualcomm/qualcomm-ui/commit/8c9b2c6))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/mdx-common@2.6.1]
+* [@qualcomm-ui/mdx-common 2.6.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-common/CHANGELOG.md#261)
 
 ## 3.10.0
 
@@ -191,9 +198,9 @@ Aug 31st, 2026
 
 * [search]: support semantic search knowledge exports ([9567b40](https://github.com/qualcomm/qualcomm-ui/commit/9567b40))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/mdx-common@2.6.0]
+* [@qualcomm-ui/mdx-common 2.6.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-common/CHANGELOG.md#260)
 
 ## 3.9.4
 
@@ -203,17 +210,17 @@ Aug 30th, 2026
 
 * [docs-plugin]: index component types for lookup without emitting rows ([76c57a8](https://github.com/qualcomm/qualcomm-ui/commit/76c57a8))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/utils@1.5.0]
+* [@qualcomm-ui/utils 1.5.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#150)
 
 ## 3.9.3
 
 Aug 18th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/utils@1.4.0]
+* [@qualcomm-ui/utils 1.4.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#140)
 
 ## 3.9.2
 
@@ -227,9 +234,9 @@ Aug 16th, 2026
 
 - [types]: support TS 6.0 ([4ed7651](https://github.com/qualcomm/qualcomm-ui/commit/4ed7651))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/utils@1.3.3]
+- [@qualcomm-ui/utils 1.3.3](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#133)
 
 ## 3.9.1
 
@@ -237,7 +244,9 @@ Aug 11th, 2026
 
 ## Miscellaneous Chores
 
-- **deps:** update dependencies [@qualcomm-ui/tailwind-plugin@1.10.0]
+### Dependency Updates
+
+- [@qualcomm-ui/tailwind-plugin 1.10.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/tailwind-plugin/CHANGELOG.md#1100)
 
 ## 3.9.0
 
@@ -251,17 +260,17 @@ Aug 6th, 2026
 
 - search types ([2beccfb](https://github.com/qualcomm/qualcomm-ui/commit/2beccfb))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/mdx-common@2.5.0]
+- [@qualcomm-ui/mdx-common 2.5.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-common/CHANGELOG.md#250)
 
 ## 3.8.7
 
 Jul 16th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/tailwind-plugin@1.9.0]
+- [@qualcomm-ui/tailwind-plugin 1.9.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/tailwind-plugin/CHANGELOG.md#190)
 
 ## 3.8.6
 
@@ -296,17 +305,19 @@ Jun 10th, 2026
 
 - apply lint updates ([a70177d](https://github.com/qualcomm/qualcomm-ui/commit/a70177d))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/typedoc-common@1.0.8, @qualcomm-ui/utils@1.3.2, @qualcomm-ui/mdx-common@2.4.2]
+- [@qualcomm-ui/typedoc-common 1.0.8](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/typedoc-common/CHANGELOG.md#108)
+- [@qualcomm-ui/utils 1.3.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#132)
+- [@qualcomm-ui/mdx-common 2.4.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-common/CHANGELOG.md#242)
 
 ## 3.8.3
 
 Jun 5th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/tailwind-plugin@1.7.3]
+- [@qualcomm-ui/tailwind-plugin 1.7.3](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/tailwind-plugin/CHANGELOG.md#173)
 
 ## 3.8.2
 
@@ -512,12 +523,6 @@ Mar 28th, 2026
 
 - [search-indexer]: populate frontmatter data field ([c6c9417](https://github.com/qualcomm/qualcomm-ui/commit/c6c9417))
 
-### Code Refactoring
-
-- [docs-layout]: separate page header from page actions ([58fc23e](https://github.com/qualcomm/qualcomm-ui/commit/58fc23e))
-- [remark-pipeline]: remove unused Processor type import ([4193ed0](https://github.com/qualcomm/qualcomm-ui/commit/4193ed0))
-- [knowledge-exporter]: improve type safety ([09f7a0e](https://github.com/qualcomm/qualcomm-ui/commit/09f7a0e))
-
 ### Performance Improvements
 
 - [search-indexer]: skip rebuilding git metadata map when already populated ([e90a579](https://github.com/qualcomm/qualcomm-ui/commit/e90a579))
@@ -525,6 +530,12 @@ Mar 28th, 2026
 - [section-extractor]: hoist remark processors to module level ([127cfd7](https://github.com/qualcomm/qualcomm-ui/commit/127cfd7))
 - [knowledge-exporter]: add page-level caching ([fddcd20](https://github.com/qualcomm/qualcomm-ui/commit/fddcd20))
 - [knowledge-exporter]: hoist formatThemeNodes await outside processor creation ([ad16586](https://github.com/qualcomm/qualcomm-ui/commit/ad16586))
+
+### Code Refactoring
+
+- [docs-layout]: separate page header from page actions ([58fc23e](https://github.com/qualcomm/qualcomm-ui/commit/58fc23e))
+- [remark-pipeline]: remove unused Processor type import ([4193ed0](https://github.com/qualcomm/qualcomm-ui/commit/4193ed0))
+- [knowledge-exporter]: improve type safety ([09f7a0e](https://github.com/qualcomm/qualcomm-ui/commit/09f7a0e))
 
 ### Tests
 
@@ -571,29 +582,29 @@ Mar 6th, 2026
 
 - [docs-plugin]: add KnowledgeExporter and remark pipeline ([1a546a6](https://github.com/qualcomm/qualcomm-ui/commit/1a546a6))
 
+### Bug Fixes
+
+- forward pageIdPrefix down to knowledge consumers ([9f0b18c](https://github.com/qualcomm/qualcomm-ui/commit/9f0b18c))
+
 ### Code Refactoring
 
 - [docs-plugin]: extract PluginState and add virtual modules ([7820f49](https://github.com/qualcomm/qualcomm-ui/commit/7820f49))
 - [docs-plugin]: fix exported types ([2a12df1](https://github.com/qualcomm/qualcomm-ui/commit/2a12df1))
 - [docs-plugin]: clean up type imports ([25e49d1](https://github.com/qualcomm/qualcomm-ui/commit/25e49d1))
 
+### Documentation
+
+- [qui-docs]: update ai-knowledge guide ([137ad67](https://github.com/qualcomm/qualcomm-ui/commit/137ad67))
+
 ### Tests
 
 - [docs-plugin]: update knowledge and section tests ([a949f23](https://github.com/qualcomm/qualcomm-ui/commit/a949f23))
 - [docs-plugin]: rename remix test fixtures to react-router ([b32584f](https://github.com/qualcomm/qualcomm-ui/commit/b32584f))
 
-### Documentation
-
-- [qui-docs]: update ai-knowledge guide ([137ad67](https://github.com/qualcomm/qualcomm-ui/commit/137ad67))
-
 ### Miscellaneous Chores
 
 - [mdx-vite]: update build script to watch virtual module types ([6e66362](https://github.com/qualcomm/qualcomm-ui/commit/6e66362))
 - **deps:** update dependencies [@qualcomm-ui/mdx-common]
-
-### Bug Fixes
-
-- forward pageIdPrefix down to knowledge consumers ([9f0b18c](https://github.com/qualcomm/qualcomm-ui/commit/9f0b18c))
 
 ## 2.17.2
 
@@ -631,13 +642,13 @@ Feb 14th, 2026
 
 Feb 8th, 2026
 
-### Tests
-
-- [knowledge]: update expectations for intro content and H1-only pages
-
 ### Bug Fixes
 
 - [knowledge]: capture content before first target-depth heading
+
+### Tests
+
+- [knowledge]: update expectations for intro content and H1-only pages
 
 ## 2.16.1
 
@@ -682,10 +693,6 @@ Feb 3rd, 2026
 - [ai-knowledge]: add markdown section extractor
 - [ai-knowledge]: add plugin system for modular MDX transformations
 
-### Tests
-
-- knowledge generator regression tests
-
 ### Bug Fixes
 
 - [ai-knowledge]: handle legacy single-config mode when CLI provides output path
@@ -699,6 +706,10 @@ Feb 3rd, 2026
 - [ai-knowledge]: parse imports using TypeScript compiler for accuracy
 - [ai-knowledge]: extract CLI command to separate module for cleaner separation
 - [ai-knowledge]: improve demo imports and section extraction
+
+### Tests
+
+- knowledge generator regression tests
 
 ## 2.14.3
 
@@ -877,19 +888,19 @@ Dec 15th, 2025
 
 Dec 12th, 2025
 
-### Tests
+### Bug Fixes
 
-- [docs-plugin]: add coverage for code annotation stripping
-- [docs-plugin]: add unit tests for code annotation removal
-- [docs-plugin]: move vitest specs to **tests** structure
+- [docs-plugin]: annotations do not hide lines from copy data
 
 ### Documentation
 
 - [markdown]: reorder markdown guide sections for clarity
 
-### Bug Fixes
+### Tests
 
-- [docs-plugin]: annotations do not hide lines from copy data
+- [docs-plugin]: add coverage for code annotation stripping
+- [docs-plugin]: add unit tests for code annotation removal
+- [docs-plugin]: move vitest specs to **tests** structure
 
 ## 2.6.3
 
@@ -973,16 +984,16 @@ Dec 4th, 2025
 
 Dec 4th, 2025
 
-### Code Refactoring
-
-- [knowledge-config]: remove knowledgeId requirement from generation command
-- [generate-knowledge]: reorganize functions into class for shared state/config
-
 ### Bug Fixes
 
 - [knowledge-upload]: more resilient duplication handling
 - [generate-knowledge]: remove links in aggregate output mode
 - [knowledge-upload]: do not retry upload after specific errors
+
+### Code Refactoring
+
+- [knowledge-config]: remove knowledgeId requirement from generation command
+- [generate-knowledge]: reorganize functions into class for shared state/config
 
 ## 2.5.1
 
@@ -1054,6 +1065,12 @@ Nov 25th, 2025
 - [shiki]: improve removeCodeAnnotations to handle JSX block markers and cleanup blank lines
 - [angular-demo-plugin]: enhance code extraction to account for shiki annotations
 
+### Bug Fixes
+
+- [rag-knowledge-generator]: use entire path in filename to fix collisions
+- [docs-plugin]: adjust virtual module invalidation to prevent react-router hmr conflicts
+- [angular-demo-plugin]: recovery gracefully on stat failure
+
 ### Code Refactoring
 
 - [rag-knowledge-generator]: replace JSX regex with AST traversal
@@ -1064,12 +1081,6 @@ Nov 25th, 2025
 - [react-demo-plugin]: use Shiki transformers for preview extraction instead of manual HTML parsing
 - [shiki]: add completion callback to code attribute transformer
 
-### Bug Fixes
-
-- [rag-knowledge-generator]: use entire path in filename to fix collisions
-- [docs-plugin]: adjust virtual module invalidation to prevent react-router hmr conflicts
-- [angular-demo-plugin]: recovery gracefully on stat failure
-
 ### Miscellaneous Chores
 
 - **deps:** update dependencies [@qualcomm-ui/mdx-common]
@@ -1078,13 +1089,13 @@ Nov 25th, 2025
 
 Nov 23rd, 2025
 
-### Performance Improvements
-
-- [angular-demo-plugin]: remove redundant module invalidation
-
 ### Bug Fixes
 
 - [angular-demo-plugin]: relative file changes trigger demo update
+
+### Performance Improvements
+
+- [angular-demo-plugin]: remove redundant module invalidation
 
 ## 2.1.2
 

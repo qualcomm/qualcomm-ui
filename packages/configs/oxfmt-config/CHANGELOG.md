@@ -4,13 +4,13 @@
 
 Nov 4th, 2026
 
-### Miscellaneous Chores
-
-* update oxfmt peer dependency range ([1e7f32f](https://github.com/qualcomm/qualcomm-ui/commit/1e7f32f))
-
 ### Bug Fixes
 
 * [oxfmt]: update config ([5f15817](https://github.com/qualcomm/qualcomm-ui/commit/5f15817))
+
+### Miscellaneous Chores
+
+* update oxfmt peer dependency range ([1e7f32f](https://github.com/qualcomm/qualcomm-ui/commit/1e7f32f))
 
 ## 1.0.1
 

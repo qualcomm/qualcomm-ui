@@ -12,13 +12,13 @@ Aug 16th, 2026
 
 Jun 10th, 2026
 
-### Miscellaneous Chores
-
-- update shared eslint configs ([5ae86dc](https://github.com/qualcomm/qualcomm-ui/commit/5ae86dc))
-
 ### Code Refactoring
 
 - support nodenext resolution ([fc89d84](https://github.com/qualcomm/qualcomm-ui/commit/fc89d84))
+
+### Miscellaneous Chores
+
+- update shared eslint configs ([5ae86dc](https://github.com/qualcomm/qualcomm-ui/commit/5ae86dc))
 
 ## 1.2.1
 

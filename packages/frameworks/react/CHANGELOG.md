@@ -8,14 +8,19 @@ Dec 2nd, 2026
 
 * [stepper]: add `lazyMount` and `unmountOnExit` to control when step content is rendered ([f3b46b8](https://github.com/qualcomm/qualcomm-ui/commit/f3b46b844ebfb8d070476ff61566a799d35e307a))
 
-### Miscellaneous Chores
-
-* [deps]: use catalog for vitest-browser-react, update vitest ([73381b9](https://github.com/qualcomm/qualcomm-ui/commit/73381b9))
-* **deps:** update dependencies [@qualcomm-ui/react-core@1.13.0, @qualcomm-ui/core@1.16.2, @qualcomm-ui/qds-core@2.3.1]
-
 ### Tests
 
 * [input]: cover controlled value sync in react inputs ([3f33179](https://github.com/qualcomm/qualcomm-ui/commit/3f33179))
+
+### Miscellaneous Chores
+
+* [deps]: use catalog for vitest-browser-react, update vitest ([73381b9](https://github.com/qualcomm/qualcomm-ui/commit/73381b9))
+
+### Dependency Updates
+
+* [@qualcomm-ui/react-core 1.13.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#1130)
+* [@qualcomm-ui/core 1.16.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1162)
+* [@qualcomm-ui/qds-core 2.3.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#231)
 
 ## 2.4.0
 
@@ -27,12 +32,6 @@ Dec 1st, 2026
 * [table-toolbar]: size inputs in the toolbar to the table ([f83bfdd](https://github.com/qualcomm/qualcomm-ui/commit/f83bfdd))
 * [table-title-bar]: add TableTitleBar and deprecate Table.TitleBar ([64ee3b2](https://github.com/qualcomm/qualcomm-ui/commit/64ee3b2))
 * [input]: let surrounding components set the input size ([8c2b595](https://github.com/qualcomm/qualcomm-ui/commit/8c2b595))
-
-### Tests
-
-* [table-toolbar]: cover toolbar button and input sizes ([8823d80](https://github.com/qualcomm/qualcomm-ui/commit/8823d80))
-* [input]: cover input sizes from the input props context ([8c2ab21](https://github.com/qualcomm/qualcomm-ui/commit/8c2ab21))
-* [table-pagination]: cover useTablePagination from its new module ([65afdce](https://github.com/qualcomm/qualcomm-ui/commit/65afdce))
 
 ### Bug Fixes
 
@@ -46,9 +45,18 @@ Dec 1st, 2026
 
 * [combobox]: memoise virtual rows and render more rows ahead, so fast scrolling through long lists no longer shows blank frames ([0281819](https://github.com/qualcomm/qualcomm-ui/commit/0281819248ff23fe074b716ce86126be1c2b01d5))
 
-### Miscellaneous Chores
+### Tests
 
-* **deps:** update dependencies [@qualcomm-ui/qds-core@2.3.0, @qualcomm-ui/core@1.16.1, @qualcomm-ui/utils@1.8.0, @qualcomm-ui/react-core@1.12.1]
+* [table-toolbar]: cover toolbar button and input sizes ([8823d80](https://github.com/qualcomm/qualcomm-ui/commit/8823d80))
+* [input]: cover input sizes from the input props context ([8c2ab21](https://github.com/qualcomm/qualcomm-ui/commit/8c2ab21))
+* [table-pagination]: cover useTablePagination from its new module ([65afdce](https://github.com/qualcomm/qualcomm-ui/commit/65afdce))
+
+### Dependency Updates
+
+* [@qualcomm-ui/qds-core 2.3.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#230)
+* [@qualcomm-ui/core 1.16.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1161)
+* [@qualcomm-ui/utils 1.8.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#180)
+* [@qualcomm-ui/react-core 1.12.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#1121)
 
 ## 2.3.0
 
@@ -61,6 +69,11 @@ Nov 24th, 2026
 * [filters]: add filter controls ([a93202e](https://github.com/qualcomm/qualcomm-ui/commit/a93202e))
 * [filter-panel]: add the filter panel ([3c67889](https://github.com/qualcomm/qualcomm-ui/commit/3c67889))
 
+### Bug Fixes
+
+* [slider]: render repeated marker values once ([d1f1b79](https://github.com/qualcomm/qualcomm-ui/commit/d1f1b79))
+* [table]: count client-side rows in useTablePagination and warn on a missing totalCount ([04a28bb](https://github.com/qualcomm/qualcomm-ui/commit/04a28bb))
+
 ### Tests
 
 * [table-filters]: cover the filter bar ([a9d4bce](https://github.com/qualcomm/qualcomm-ui/commit/a9d4bce))
@@ -70,30 +83,31 @@ Nov 24th, 2026
 * [table]: cover useTablePagination counts ([75b179a](https://github.com/qualcomm/qualcomm-ui/commit/75b179a))
 * [slider]: cover repeated marker values ([fd437f1](https://github.com/qualcomm/qualcomm-ui/commit/fd437f1))
 
-### Bug Fixes
+### Dependency Updates
 
-* [slider]: render repeated marker values once ([d1f1b79](https://github.com/qualcomm/qualcomm-ui/commit/d1f1b79))
-* [table]: count client-side rows in useTablePagination and warn on a missing totalCount ([04a28bb](https://github.com/qualcomm/qualcomm-ui/commit/04a28bb))
-
-### Miscellaneous Chores
-
-* **deps:** update dependencies [@qualcomm-ui/utils@1.7.0, @qualcomm-ui/qds-core@2.2.0, @qualcomm-ui/core@1.16.0, @qualcomm-ui/react-core@1.12.0]
+* [@qualcomm-ui/utils 1.7.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#170)
+* [@qualcomm-ui/qds-core 2.2.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#220)
+* [@qualcomm-ui/core 1.16.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1160)
+* [@qualcomm-ui/react-core 1.12.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#1120)
 
 ## 2.2.2
 
 Nov 23rd, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/utils@1.6.1, @qualcomm-ui/react-core@1.11.1, @qualcomm-ui/core@1.15.1, @qualcomm-ui/qds-core@2.1.2]
+* [@qualcomm-ui/utils 1.6.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#161)
+* [@qualcomm-ui/react-core 1.11.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#1111)
+* [@qualcomm-ui/core 1.15.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1151)
+* [@qualcomm-ui/qds-core 2.1.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#212)
 
 ## 2.2.1
 
 Nov 13th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/qds-core@2.1.1]
+* [@qualcomm-ui/qds-core 2.1.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#211)
 
 ## 2.2.0
 
@@ -109,9 +123,12 @@ Nov 12th, 2026
 
 * [tree]: honor lazyMount and unmountOnExit for branch content ([82004ca](https://github.com/qualcomm/qualcomm-ui/commit/82004ca))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/core@1.15.0, @qualcomm-ui/react-core@1.11.0, @qualcomm-ui/utils@1.6.0, @qualcomm-ui/qds-core@2.1.0]
+* [@qualcomm-ui/core 1.15.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1150)
+* [@qualcomm-ui/react-core 1.11.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#1110)
+* [@qualcomm-ui/utils 1.6.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#160)
+* [@qualcomm-ui/qds-core 2.1.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#210)
 
 ## 2.1.0
 
@@ -134,9 +151,9 @@ Nov 11th, 2026
 
 * [inline-icon-button]: add deprecation comment ([a43eb07](https://github.com/qualcomm/qualcomm-ui/commit/a43eb07))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/qds-core@2.0.2]
+* [@qualcomm-ui/qds-core 2.0.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#202)
 
 ## 2.0.1
 
@@ -145,7 +162,13 @@ Nov 9th, 2026
 ### Miscellaneous Chores
 
 * update documentation link in readme ([eecc3d8](https://github.com/qualcomm/qualcomm-ui/commit/eecc3d8))
-* **deps:** update dependencies [@qualcomm-ui/core@1.14.1, @qualcomm-ui/qds-core@2.0.1, @qualcomm-ui/utils@1.5.1, @qualcomm-ui/react-core@1.10.1]
+
+### Dependency Updates
+
+* [@qualcomm-ui/core 1.14.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1141)
+* [@qualcomm-ui/qds-core 2.0.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#201)
+* [@qualcomm-ui/utils 1.5.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#151)
+* [@qualcomm-ui/react-core 1.10.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#1101)
 
 ## 2.0.0
 
@@ -167,7 +190,10 @@ Upgrade automatically with our codemod. Learn more [here](https://react.qui.qual
 ### Miscellaneous Chores
 
 * [react-compiler]: optimize components, fix warnings ([41e2d48](https://github.com/qualcomm/qualcomm-ui/commit/41e2d48))
-* **deps:** update dependencies [@qualcomm-ui/qds-core@2.0.0]
+
+### Dependency Updates
+
+* [@qualcomm-ui/qds-core 2.0.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#200)
 
 ## 1.32.1
 
@@ -193,9 +219,11 @@ Oct 20th, 2026
 * [image-viewer]: use popup approach for interactive image ([49b09e3](https://github.com/qualcomm/qualcomm-ui/commit/49b09e3))
 * [menu]: deprecate `selected`/`onSelect` on trigger items, which never emitted ([2817557](https://github.com/qualcomm/qualcomm-ui/commit/2817557bb3fbfb120171d71ef28b87df498b6ab6))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/core@1.14.0, @qualcomm-ui/qds-core@1.39.0, @qualcomm-ui/react-core@1.10.0]
+* [@qualcomm-ui/core 1.14.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1140)
+* [@qualcomm-ui/qds-core 1.39.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1390)
+* [@qualcomm-ui/react-core 1.10.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#1100)
 
 ## 1.31.2
 
@@ -205,17 +233,19 @@ Sep 29th, 2026
 
 * [tag]: truncate long labels with an ellipsis ([55ff3ad](https://github.com/qualcomm/qualcomm-ui/commit/55ff3ad8bab7c236cfee7116bca9146c3e4bdb6e))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/core@1.13.1, @qualcomm-ui/qds-core@1.38.2, @qualcomm-ui/react-core@1.9.1]
+* [@qualcomm-ui/core 1.13.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1131)
+* [@qualcomm-ui/qds-core 1.38.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1382)
+* [@qualcomm-ui/react-core 1.9.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#191)
 
 ## 1.31.1
 
 Sep 25th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/qds-core@1.38.1]
+* [@qualcomm-ui/qds-core 1.38.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1381)
 
 ## 1.31.0
 
@@ -226,9 +256,10 @@ Sep 2nd, 2026
 * [select]: add item group components ([a8f8e5e](https://github.com/qualcomm/qualcomm-ui/commit/a8f8e5e))
 * [combobox]: add item group components ([2b27b58](https://github.com/qualcomm/qualcomm-ui/commit/2b27b58))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/qds-core@1.38.0, @qualcomm-ui/react-core@1.9.0]
+* [@qualcomm-ui/qds-core 1.38.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1380)
+* [@qualcomm-ui/react-core 1.9.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#190)
 
 ## 1.30.0
 
@@ -238,9 +269,9 @@ Aug 31st, 2026
 
 * migrate build from babel to vite react-compiler ([1b2b8f9](https://github.com/qualcomm/qualcomm-ui/commit/1b2b8f9))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/react-core@1.8.0]
+* [@qualcomm-ui/react-core 1.8.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#180)
 
 ## 1.29.0
 
@@ -254,9 +285,12 @@ Aug 30th, 2026
 * [tag]: allow customizing the dismiss button label ([b86bf8e](https://github.com/qualcomm/qualcomm-ui/commit/b86bf8e))
 * [select]: label remove buttons with the selected item text ([39b2c7b](https://github.com/qualcomm/qualcomm-ui/commit/39b2c7b))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/core@1.13.0, @qualcomm-ui/utils@1.5.0, @qualcomm-ui/qds-core@1.37.0, @qualcomm-ui/react-core@1.7.0]
+* [@qualcomm-ui/core 1.13.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1130)
+* [@qualcomm-ui/utils 1.5.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#150)
+* [@qualcomm-ui/qds-core 1.37.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1370)
+* [@qualcomm-ui/react-core 1.7.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#170)
 
 ## 1.28.1
 
@@ -266,9 +300,9 @@ Aug 20th, 2026
 
 * [build]: adjust "use client" banner ([c4c648a](https://github.com/qualcomm/qualcomm-ui/commit/c4c648a))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/react-core@1.6.1]
+* [@qualcomm-ui/react-core 1.6.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#161)
 
 ## 1.28.0
 
@@ -289,25 +323,31 @@ Aug 18th, 2026
 
 * [listbox]: cover component selection ([ca10975](https://github.com/qualcomm/qualcomm-ui/commit/ca10975))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/core@1.12.0, @qualcomm-ui/qds-core@1.36.0, @qualcomm-ui/utils@1.4.0, @qualcomm-ui/react-core@1.6.0]
+* [@qualcomm-ui/core 1.12.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1120)
+* [@qualcomm-ui/qds-core 1.36.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1360)
+* [@qualcomm-ui/utils 1.4.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#140)
+* [@qualcomm-ui/react-core 1.6.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#160)
 
 ## 1.27.5
 
 Aug 16th, 2026
 
-### Tests
-
-- [checkmark]: add missing await for updated test dependency ([1541d76](https://github.com/qualcomm/qualcomm-ui/commit/1541d76))
-
 ### Code Refactoring
 
 - [types]: support TS 6.0 ([4ed7651](https://github.com/qualcomm/qualcomm-ui/commit/4ed7651))
 
-### Miscellaneous Chores
+### Tests
 
-- **deps:** update dependencies [@qualcomm-ui/utils@1.3.3, @qualcomm-ui/core@1.11.8, @qualcomm-ui/react-core@1.5.10, @qualcomm-ui/qds-core@1.35.1]
+- [checkmark]: add missing await for updated test dependency ([1541d76](https://github.com/qualcomm/qualcomm-ui/commit/1541d76))
+
+### Dependency Updates
+
+- [@qualcomm-ui/utils 1.3.3](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#133)
+- [@qualcomm-ui/core 1.11.8](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1118)
+- [@qualcomm-ui/react-core 1.5.10](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#1510)
+- [@qualcomm-ui/qds-core 1.35.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1351)
 
 ## 1.27.4
 
@@ -317,23 +357,26 @@ Aug 11th, 2026
 
 - [accordion]: prevent open animation from triggering on mount ([b79bab4](https://github.com/qualcomm/qualcomm-ui/commit/b79bab4))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/qds-core@1.35.0]
+- [@qualcomm-ui/qds-core 1.35.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1350)
 
 ## 1.27.3
 
 Aug 6th, 2026
 
-### Miscellaneous Chores
-
-- deprecate inline-icon-button component ([8e39d9c](https://github.com/qualcomm/qualcomm-ui/commit/8e39d9c))
-- **deps:** update dependencies [@qualcomm-ui/qds-core@1.34.0]
-
 ### Bug Fixes
 
 - [dialog/drawer]: use compact icon button for close action ([45634a1](https://github.com/qualcomm/qualcomm-ui/commit/45634a1))
 - [component icons]: apply icon sizes explicitly, update sizes to match latest figma designs ([ac19397](https://github.com/qualcomm/qualcomm-ui/commit/ac19397))
+
+### Miscellaneous Chores
+
+- deprecate inline-icon-button component ([8e39d9c](https://github.com/qualcomm/qualcomm-ui/commit/8e39d9c))
+
+### Dependency Updates
+
+- [@qualcomm-ui/qds-core 1.34.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1340)
 
 ## 1.27.2
 
@@ -343,9 +386,11 @@ Jul 28th, 2026
 
 - [tabs]: improve focus state test coverage ([b388a69](https://github.com/qualcomm/qualcomm-ui/commit/b388a69))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/core@1.11.7, @qualcomm-ui/qds-core@1.33.2, @qualcomm-ui/react-core@1.5.9]
+- [@qualcomm-ui/core 1.11.7](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1117)
+- [@qualcomm-ui/qds-core 1.33.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1332)
+- [@qualcomm-ui/react-core 1.5.9](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#159)
 
 ## 1.27.1
 
@@ -355,9 +400,9 @@ Jul 27th, 2026
 
 - [tabs]: reveal contained tab dismiss buttons on hover ([6a01d50](https://github.com/qualcomm/qualcomm-ui/commit/6a01d50))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/qds-core@1.33.1]
+- [@qualcomm-ui/qds-core 1.33.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1331)
 
 ## 1.27.0
 
@@ -367,9 +412,9 @@ Jul 23rd, 2026
 
 - update design tokens and add dragonfly theme ([9913cf8](https://github.com/qualcomm/qualcomm-ui/commit/9913cf8))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/qds-core@1.33.0]
+- [@qualcomm-ui/qds-core 1.33.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1330)
 
 ## 1.26.1
 
@@ -387,17 +432,18 @@ Jul 16th, 2026
 
 - [side-nav]: add size variants and adjust item padding ([093ab43](https://github.com/qualcomm/qualcomm-ui/commit/093ab43))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/qds-core@1.32.0, @qualcomm-ui/react-core@1.5.8]
+- [@qualcomm-ui/qds-core 1.32.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1320)
+- [@qualcomm-ui/react-core 1.5.8](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#158)
 
 ## 1.25.5
 
 Jul 13th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/qds-core@1.31.0]
+- [@qualcomm-ui/qds-core 1.31.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1310)
 
 ## 1.25.4
 
@@ -407,17 +453,17 @@ Jul 10th, 2026
 
 - [combobox]: reset scroll timeout on unmount ([6ab034d](https://github.com/qualcomm/qualcomm-ui/commit/6ab034d))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/qds-core@1.30.4]
+- [@qualcomm-ui/qds-core 1.30.4](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1304)
 
 ## 1.25.3
 
 Jul 7th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/qds-core@1.30.3]
+- [@qualcomm-ui/qds-core 1.30.3](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1303)
 
 ## 1.25.2
 
@@ -427,9 +473,9 @@ Jul 2nd, 2026
 
 - [button]: icon sizes ([e0994ba](https://github.com/qualcomm/qualcomm-ui/commit/e0994ba))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/qds-core@1.30.2]
+- [@qualcomm-ui/qds-core 1.30.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1302)
 
 ## 1.25.1
 
@@ -439,9 +485,11 @@ Jul 1st, 2026
 
 - nested overlay z-index and unit selector position ([7d800e7](https://github.com/qualcomm/qualcomm-ui/commit/7d800e7))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/qds-core@1.30.1, @qualcomm-ui/core@1.11.6, @qualcomm-ui/react-core@1.5.8]
+- [@qualcomm-ui/qds-core 1.30.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1301)
+- [@qualcomm-ui/core 1.11.6](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1116)
+- [@qualcomm-ui/react-core 1.5.8](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#158)
 
 ## 1.25.0
 
@@ -451,14 +499,17 @@ Jun 29th, 2026
 
 - [tag]: support anchor navigation with active and disabled states ([841b3b6](https://github.com/qualcomm/qualcomm-ui/commit/841b3b6))
 
-### Miscellaneous Chores
-
-- [code-connect]: update tag link and dismissible mappings ([700e036](https://github.com/qualcomm/qualcomm-ui/commit/700e036))
-- **deps:** update dependencies [@qualcomm-ui/qds-core@1.30.0]
-
 ### Tests
 
 - [tag]: cover anchor navigation and disabled states ([ac75267](https://github.com/qualcomm/qualcomm-ui/commit/ac75267))
+
+### Miscellaneous Chores
+
+- [code-connect]: update tag link and dismissible mappings ([700e036](https://github.com/qualcomm/qualcomm-ui/commit/700e036))
+
+### Dependency Updates
+
+- [@qualcomm-ui/qds-core 1.30.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1300)
 
 ## 1.24.4
 
@@ -472,33 +523,38 @@ Jun 10th, 2026
 
 - apply lint updates ([40c2768](https://github.com/qualcomm/qualcomm-ui/commit/40c2768))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/react-core@1.5.7, @qualcomm-ui/utils@1.3.2, @qualcomm-ui/qds-core@1.29.3, @qualcomm-ui/core@1.11.5]
+- [@qualcomm-ui/react-core 1.5.7](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#157)
+- [@qualcomm-ui/utils 1.3.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#132)
+- [@qualcomm-ui/qds-core 1.29.3](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1293)
+- [@qualcomm-ui/core 1.11.5](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1115)
 
 ## 1.24.3
 
 Jun 5th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/react-core@1.5.6]
+- [@qualcomm-ui/react-core 1.5.6](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#156)
 
 ## 1.24.2
 
 Jun 5th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/core@1.11.4, @qualcomm-ui/qds-core@1.29.2, @qualcomm-ui/react-core@1.5.5]
+- [@qualcomm-ui/core 1.11.4](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1114)
+- [@qualcomm-ui/qds-core 1.29.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1292)
+- [@qualcomm-ui/react-core 1.5.5](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#155)
 
 ## 1.24.1
 
 Jun 4th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/qds-core@1.29.1]
+- [@qualcomm-ui/qds-core 1.29.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#1291)
 
 ## 1.24.0
 
@@ -622,14 +678,14 @@ Apr 29th, 2026
 - [alert-banner]: fix styles, add dedicated button component ([8ddea37](https://github.com/qualcomm/qualcomm-ui/commit/8ddea37))
 - [breadcrumbs]: add overflow component ([603c6e5](https://github.com/qualcomm/qualcomm-ui/commit/603c6e5))
 
-### Documentation
-
-- [alert-banner]: add jsdoc comment ([52c2a46](https://github.com/qualcomm/qualcomm-ui/commit/52c2a46))
-
 ### Code Refactoring
 
 - [breadcrumbs]: change default item trigger to anchor element ([f08b622](https://github.com/qualcomm/qualcomm-ui/commit/f08b622))
 - [breadcrumbs]: default item trigger to <span> ([b36b903](https://github.com/qualcomm/qualcomm-ui/commit/b36b903))
+
+### Documentation
+
+- [alert-banner]: add jsdoc comment ([52c2a46](https://github.com/qualcomm/qualcomm-ui/commit/52c2a46))
 
 ### Miscellaneous Chores
 
@@ -675,6 +731,10 @@ Apr 19th, 2026
 
 Apr 19th, 2026
 
+### Bug Fixes
+
+- [card]: omit dir from CardAvatarProps for Avatar compatibility ([16fb057](https://github.com/qualcomm/qualcomm-ui/commit/16fb057))
+
 ### Code Refactoring
 
 - [checkmark]: update anatomy attributes ([ad9b1a1](https://github.com/qualcomm/qualcomm-ui/commit/ad9b1a1))
@@ -682,10 +742,6 @@ Apr 19th, 2026
 - [header-bar]: update anatomy attributes ([f3398c9](https://github.com/qualcomm/qualcomm-ui/commit/f3398c9))
 - [combobox]: update anatomy attributes ([c429e3a](https://github.com/qualcomm/qualcomm-ui/commit/c429e3a))
 - [combobox]: update positioner and control selectors ([f313e96](https://github.com/qualcomm/qualcomm-ui/commit/f313e96))
-
-### Bug Fixes
-
-- [card]: omit dir from CardAvatarProps for Avatar compatibility ([16fb057](https://github.com/qualcomm/qualcomm-ui/commit/16fb057))
 
 ### Miscellaneous Chores
 
@@ -1236,15 +1292,15 @@ Nov 14th, 2025
 
 Nov 14th, 2025
 
-### Performance Improvements
-
-- use simple css transition on mobile
-
 ### Bug Fixes
 
 - exclude dependencies from bundle
 - element preflight styles
 - shiki inner html padding
+
+### Performance Improvements
+
+- use simple css transition on mobile
 
 ### Miscellaneous Chores
 
