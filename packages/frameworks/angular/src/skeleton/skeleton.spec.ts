@@ -4,13 +4,13 @@
 import {Component, signal} from "@angular/core"
 import {render} from "@testing-library/angular"
 import {describe, expect, test} from "vitest"
-import {page} from "vitest/browser"
+import {page, userEvent} from "vitest/browser"
 
 import {SkeletonModule} from "@qualcomm-ui/angular/skeleton"
 
 /**
  * Skeleton parts have no role or accessible name, so they are located by test id.
- * Text and row parts render one bar per direct child.
+ * The text part renders one bar per direct child.
  */
 function bars(testId: string): Element[] {
   return Array.from(page.getByTestId(testId).element().children)
@@ -86,56 +86,232 @@ describe("Skeleton", () => {
     })
   })
 
-  describe("row", () => {
-    test("renders four columns by default", async () => {
+  describe("overlay", () => {
+    /**
+     * Each overlay test wraps a "Save" counter button between "Before" and
+     * "After" buttons, so tabbing from "Before" either skips the wrapped content
+     * or lands on it.
+     */
+    async function expectContentBlocked() {
+      await expect
+        .element(page.getByRole("button", {name: "Save"}))
+        .not.toBeInTheDocument()
+
+      await expectContentIgnoresInput()
+    }
+
+    /**
+     * The click is forced to skip Playwright's actionability checks, which
+     * reject hidden content. It still dispatches a real pointer click at the
+     * content's position. The click count is asserted last, after the focus
+     * round trips, so a click that did land has been rendered by then.
+     */
+    async function expectContentIgnoresInput() {
+      await page.getByText("Save").click({force: true})
+
+      await page.getByRole("button", {name: "Before"}).click()
+      await userEvent.tab()
+      await expect
+        .element(page.getByRole("button", {name: "After"}))
+        .toHaveFocus()
+
+      await expect
+        .element(page.getByRole("status"))
+        .toHaveTextContent("Clicks: 0")
+    }
+
+    async function expectContentInteractive() {
+      await page.getByRole("button", {name: "Before"}).click()
+      await userEvent.tab()
+      await expect
+        .element(page.getByRole("button", {name: "Save"}))
+        .toHaveFocus()
+
+      await page.getByRole("button", {name: "Save"}).click()
+      await expect
+        .element(page.getByRole("status"))
+        .toHaveTextContent("Clicks: 1")
+    }
+
+    test("blocks the content while loading by default", async () => {
       @Component({
         imports: [SkeletonModule],
         template: `
-          <div data-test-id="row" q-skeleton-row></div>
-        `,
-      })
-      class TestComponent {}
-
-      await render(TestComponent)
-
-      await expect.poll(() => bars("row")).toHaveLength(4)
-    })
-
-    test("renders the number of columns set by a static attribute", async () => {
-      @Component({
-        imports: [SkeletonModule],
-        template: `
-          <div columns="2" data-test-id="row" q-skeleton-row></div>
-        `,
-      })
-      class TestComponent {}
-
-      await render(TestComponent)
-
-      await expect.poll(() => bars("row")).toHaveLength(2)
-    })
-
-    test("re-renders the columns when the bound value changes", async () => {
-      @Component({
-        imports: [SkeletonModule],
-        template: `
-          <button type="button" (click)="columns.set(6)">More columns</button>
-          <button type="button" (click)="columns.set(1)">Fewer columns</button>
-          <div data-test-id="row" q-skeleton-row [columns]="columns()"></div>
+          <button type="button">Before</button>
+          <div q-skeleton-overlay>
+            <button type="button" (click)="clicks.set(clicks() + 1)">
+              Save
+            </button>
+          </div>
+          <button type="button">After</button>
+          <output>Clicks: {{ clicks() }}</output>
         `,
       })
       class TestComponent {
-        readonly columns = signal(3)
+        readonly clicks = signal(0)
       }
 
       await render(TestComponent)
-      await expect.poll(() => bars("row")).toHaveLength(3)
 
-      await page.getByRole("button", {name: "More columns"}).click()
-      await expect.poll(() => bars("row")).toHaveLength(6)
+      await expectContentBlocked()
+    })
 
-      await page.getByRole("button", {name: "Fewer columns"}).click()
-      await expect.poll(() => bars("row")).toHaveLength(1)
+    test("blocks the content with a static loading attribute", async () => {
+      @Component({
+        imports: [SkeletonModule],
+        template: `
+          <button type="button">Before</button>
+          <div loading q-skeleton-overlay>
+            <button type="button" (click)="clicks.set(clicks() + 1)">
+              Save
+            </button>
+          </div>
+          <button type="button">After</button>
+          <output>Clicks: {{ clicks() }}</output>
+        `,
+      })
+      class TestComponent {
+        readonly clicks = signal(0)
+      }
+
+      await render(TestComponent)
+
+      await expectContentBlocked()
+    })
+
+    test("blocks the content when loading is bound to true", async () => {
+      @Component({
+        imports: [SkeletonModule],
+        template: `
+          <button type="button">Before</button>
+          <div q-skeleton-overlay [loading]="true">
+            <button type="button" (click)="clicks.set(clicks() + 1)">
+              Save
+            </button>
+          </div>
+          <button type="button">After</button>
+          <output>Clicks: {{ clicks() }}</output>
+        `,
+      })
+      class TestComponent {
+        readonly clicks = signal(0)
+      }
+
+      await render(TestComponent)
+
+      await expectContentBlocked()
+    })
+
+    test("blocks content that forces itself visible while loading", async () => {
+      @Component({
+        imports: [SkeletonModule],
+        template: `
+          <button type="button">Before</button>
+          <div q-skeleton-overlay>
+            <button
+              style="visibility: visible"
+              type="button"
+              (click)="clicks.set(clicks() + 1)"
+            >
+              Save
+            </button>
+          </div>
+          <button type="button">After</button>
+          <output>Clicks: {{ clicks() }}</output>
+        `,
+      })
+      class TestComponent {
+        readonly clicks = signal(0)
+      }
+
+      await render(TestComponent)
+
+      /**
+       * vitest's role queries don't account for `inert`, so the visible button
+       * still matches by role here even though browsers drop inert content from
+       * the accessibility tree. Only the focus and pointer checks apply.
+       */
+      await expectContentIgnoresInput()
+    })
+
+    test("leaves the content interactive when loading is bound to false", async () => {
+      @Component({
+        imports: [SkeletonModule],
+        template: `
+          <button type="button">Before</button>
+          <div q-skeleton-overlay [loading]="false">
+            <button type="button" (click)="clicks.set(clicks() + 1)">
+              Save
+            </button>
+          </div>
+          <button type="button">After</button>
+          <output>Clicks: {{ clicks() }}</output>
+        `,
+      })
+      class TestComponent {
+        readonly clicks = signal(0)
+      }
+
+      await render(TestComponent)
+
+      await expectContentInteractive()
+    })
+
+    test("leaves the content interactive with a static loading attribute of false", async () => {
+      @Component({
+        imports: [SkeletonModule],
+        template: `
+          <button type="button">Before</button>
+          <div loading="false" q-skeleton-overlay>
+            <button type="button" (click)="clicks.set(clicks() + 1)">
+              Save
+            </button>
+          </div>
+          <button type="button">After</button>
+          <output>Clicks: {{ clicks() }}</output>
+        `,
+      })
+      class TestComponent {
+        readonly clicks = signal(0)
+      }
+
+      await render(TestComponent)
+
+      await expectContentInteractive()
+    })
+
+    test("unblocks the same content without replacing it when loading finishes", async () => {
+      @Component({
+        imports: [SkeletonModule],
+        template: `
+          <button type="button">Before</button>
+          <div q-skeleton-overlay [loading]="loading()">
+            <button type="button" (click)="clicks.set(clicks() + 1)">
+              Save
+            </button>
+          </div>
+          <button type="button">After</button>
+          <output>Clicks: {{ clicks() }}</output>
+          <button type="button" (click)="loading.set(false)">
+            Finish loading
+          </button>
+        `,
+      })
+      class TestComponent {
+        readonly clicks = signal(0)
+        readonly loading = signal(true)
+      }
+
+      await render(TestComponent)
+      await expectContentBlocked()
+      const contentWhileLoading = page.getByText("Save").element()
+
+      await page.getByRole("button", {name: "Finish loading"}).click()
+
+      await expectContentInteractive()
+      expect(page.getByRole("button", {name: "Save"}).element()).toBe(
+        contentWhileLoading,
+      )
     })
   })
 
@@ -162,13 +338,6 @@ describe("Skeleton", () => {
           lines="2"
           q-skeleton-text
         ></div>
-        <div
-          class="meta"
-          columns="3"
-          data-test-id="row"
-          id="meta-placeholder"
-          q-skeleton-row
-        ></div>
       `,
     })
     class TestComponent {}
@@ -179,7 +348,6 @@ describe("Skeleton", () => {
       {className: "avatar", id: "avatar-placeholder", testId: "circle"},
       {className: "title", id: "title-placeholder", testId: "bar"},
       {className: "body", id: "body-placeholder", testId: "text"},
-      {className: "meta", id: "meta-placeholder", testId: "row"},
     ]
     for (const {className, id, testId} of parts) {
       const part = page.getByTestId(testId)

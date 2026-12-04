@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: BSD-3-Clause-Clear
 
 import type {AnatomyPart, AnatomyPartName} from "@qualcomm-ui/utils/anatomy"
+import type {BooleanDataAttr} from "@qualcomm-ui/utils/attributes"
 
 import type {skeletonAnatomy} from "./skeleton.anatomy.js"
 import type {skeletonClasses} from "./skeleton.classes.js"
@@ -19,18 +20,31 @@ export interface QdsSkeletonCircleBindings extends Part<"circle"> {
   className: SkeletonClasses["circle"]
 }
 
-export interface QdsSkeletonTextBindings extends Part<"text"> {
-  className: SkeletonClasses["text"]
+export interface QdsSkeletonOverlayProps {
+  /**
+   * Whether the wrapped content is still loading. While `true`, the overlay
+   * covers its children with a placeholder of the same size and makes them
+   * inert. When `false`, the children render as if the overlay weren't there.
+   *
+   * @default true
+   */
+  loading?: boolean
 }
 
-export interface QdsSkeletonRowBindings extends Part<"row"> {
-  className: SkeletonClasses["row"]
+export interface QdsSkeletonOverlayBindings extends Part<"overlay"> {
+  className: SkeletonClasses["overlay"]
+  "data-loading": BooleanDataAttr
+  inert: boolean
+}
+
+export interface QdsSkeletonTextBindings extends Part<"text"> {
+  className: SkeletonClasses["text"]
 }
 
 export interface QdsSkeletonApi {
   // group: bindings
   getBarBindings(): QdsSkeletonBarBindings
   getCircleBindings(): QdsSkeletonCircleBindings
-  getRowBindings(): QdsSkeletonRowBindings
+  getOverlayBindings(props: QdsSkeletonOverlayProps): QdsSkeletonOverlayBindings
   getTextBindings(): QdsSkeletonTextBindings
 }

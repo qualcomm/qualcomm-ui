@@ -1,7 +1,7 @@
 import {Component} from "@angular/core"
 
 import {SkeletonLoadingDemo} from "@qualcomm-ui/angular-docs/components+/skeleton+/demos/skeleton-loading-demo"
-import {SkeletonRowDemo} from "@qualcomm-ui/angular-docs/components+/skeleton+/demos/skeleton-row-demo"
+import {SkeletonOverlayDemo} from "@qualcomm-ui/angular-docs/components+/skeleton+/demos/skeleton-overlay-demo"
 import {SkeletonShowcaseDemo} from "@qualcomm-ui/angular-docs/components+/skeleton+/demos/skeleton-showcase-demo"
 import {SkeletonSizingDemo} from "@qualcomm-ui/angular-docs/components+/skeleton+/demos/skeleton-sizing-demo"
 import {SkeletonTextDemo} from "@qualcomm-ui/angular-docs/components+/skeleton+/demos/skeleton-text-demo"
@@ -9,7 +9,7 @@ import {SkeletonTextDemo} from "@qualcomm-ui/angular-docs/components+/skeleton+/
 @Component({
   imports: [
     SkeletonLoadingDemo,
-    SkeletonRowDemo,
+    SkeletonOverlayDemo,
     SkeletonShowcaseDemo,
     SkeletonSizingDemo,
     SkeletonTextDemo,
@@ -24,9 +24,9 @@ import {SkeletonTextDemo} from "@qualcomm-ui/angular-docs/components+/skeleton+/
         </div>
       </div>
       <div class="section">
-        <h2 class="section-title">Row</h2>
+        <h2 class="section-title">Overlay</h2>
         <div class="demo-container">
-          <skeleton-row />
+          <skeleton-overlay />
         </div>
       </div>
       <div class="section">

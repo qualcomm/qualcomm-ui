@@ -4,6 +4,6 @@
 export const skeletonClasses = {
   bar: "qui-skeleton__bar",
   circle: "qui-skeleton__circle",
-  row: "qui-skeleton__row",
+  overlay: "qui-skeleton__overlay",
   text: "qui-skeleton__text",
 } as const

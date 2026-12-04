@@ -5,20 +5,20 @@ import {NgModule} from "@angular/core"
 
 import {SkeletonBarDirective} from "./skeleton-bar.directive"
 import {SkeletonCircleDirective} from "./skeleton-circle.directive"
-import {SkeletonRowDirective} from "./skeleton-row.directive"
+import {SkeletonOverlayDirective} from "./skeleton-overlay.directive"
 import {SkeletonTextDirective} from "./skeleton-text.directive"
 
 @NgModule({
   declarations: [
     SkeletonBarDirective,
     SkeletonCircleDirective,
-    SkeletonRowDirective,
+    SkeletonOverlayDirective,
     SkeletonTextDirective,
   ],
   exports: [
     SkeletonBarDirective,
     SkeletonCircleDirective,
-    SkeletonRowDirective,
+    SkeletonOverlayDirective,
     SkeletonTextDirective,
   ],
 })

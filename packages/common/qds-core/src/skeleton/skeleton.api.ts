@@ -1,6 +1,7 @@
 // Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 // SPDX-License-Identifier: BSD-3-Clause-Clear
 
+import {booleanDataAttr} from "@qualcomm-ui/utils/attributes"
 import type {PropNormalizer} from "@qualcomm-ui/utils/machine"
 
 import {skeletonAnatomy} from "./skeleton.anatomy.js"
@@ -9,7 +10,8 @@ import type {
   QdsSkeletonApi,
   QdsSkeletonBarBindings,
   QdsSkeletonCircleBindings,
-  QdsSkeletonRowBindings,
+  QdsSkeletonOverlayBindings,
+  QdsSkeletonOverlayProps,
   QdsSkeletonTextBindings,
 } from "./skeleton.types.js"
 
@@ -32,10 +34,16 @@ export function createQdsSkeletonApi(
         className: skeletonClasses.circle,
       })
     },
-    getRowBindings(): QdsSkeletonRowBindings {
+    getOverlayBindings(
+      props: QdsSkeletonOverlayProps,
+    ): QdsSkeletonOverlayBindings {
+      const loading = props.loading ?? true
+
       return normalize.element({
-        ...parts.row,
-        className: skeletonClasses.row,
+        ...parts.overlay,
+        className: skeletonClasses.overlay,
+        "data-loading": booleanDataAttr(loading),
+        inert: loading,
       })
     },
     getTextBindings(): QdsSkeletonTextBindings {

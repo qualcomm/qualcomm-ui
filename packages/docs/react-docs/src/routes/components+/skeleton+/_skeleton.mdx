@@ -39,6 +39,7 @@ Skeleton parts have no size props. Size each part with your own classes, such as
 
 - `Skeleton.Bar` fills the width of its container and is `1em` tall, so it matches the current font size.
 - `Skeleton.Circle` keeps a 1:1 aspect ratio, so a width class such as `w-10` is enough.
+- `Skeleton.Overlay` takes the size of the content it wraps. See [Overlay](./#overlay).
 
 <Demo name="SkeletonSizingDemo" component={demos.SkeletonSizingDemo} />
 
@@ -52,16 +53,6 @@ Use `Skeleton.Text` in place of a block of text, such as an article summary. Set
 
 <Demo name="SkeletonTextDemo" component={demos.SkeletonTextDemo} />
 
-### Row
-
-::: terms
-table placeholder, list placeholder, loading rows, data grid, columns
-:::
-
-`Skeleton.Row` renders `<div>` elements, not table markup, so it can't go directly inside a `<table>` or `Table.Body`. Render rows in place of a table or list while its data loads. Set [columns](./#columns) to match the number of columns.
-
-<Demo name="SkeletonRowDemo" component={demos.SkeletonRowDemo} />
-
 ### Loading
 
 ::: terms
@@ -71,6 +62,21 @@ accessibility, a11y, screen reader, assistive technology, aria-busy
 Put `aria-busy` on the container that stays mounted while its content loads, such as a profile card that shows skeletons until its data arrives. Assistive technology can wait for `aria-busy` to return to `false` before it reads the card. A container that unmounts with the skeleton parts never reports that loading finished.
 
 <Demo name="SkeletonLoadingDemo" component={demos.SkeletonLoadingDemo} />
+
+### Overlay
+
+::: terms
+wrap content, cover content, content size, inert, remount, rounded avatar, full width
+:::
+
+`Skeleton.Overlay` wraps the real content instead of replacing it, so the placeholder always matches the size of that content, such as a profile card with an avatar, a name, and a job title. The content never remounts when loading finishes.
+
+While [loading](./#loading-1) is `true`, the overlay covers its children and makes them inert. When `loading` is `false`, the overlay has no effect on layout.
+
+- The overlay has the same corner radius as `Skeleton.Bar`. Add a radius class such as `rounded-full` to the overlay around round content, like an avatar.
+- Add `w-full` to the overlay around content that fills its container, such as a full-width input.
+
+<Demo name="SkeletonOverlayDemo" component={demos.SkeletonOverlayDemo} />
 
 ## API
 
@@ -92,8 +98,8 @@ Put `aria-busy` on the container that stays mounted while its content loads, suc
 
 <TypeDocAttributes name={["QdsSkeletonTextBindings"]} />
 
-### \<Skeleton.Row\>
+### \<Skeleton.Overlay\>
 
-<TypeDocProps name="SkeletonRowProps" />
+<TypeDocProps name="SkeletonOverlayProps" />
 
-<TypeDocAttributes name={["QdsSkeletonRowBindings"]} />
+<TypeDocAttributes name={["QdsSkeletonOverlayBindings"]} />

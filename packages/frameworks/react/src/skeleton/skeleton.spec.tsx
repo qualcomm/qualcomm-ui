@@ -1,13 +1,15 @@
-import {describe, expect, test} from "vitest"
-import {render} from "vitest-browser-react"
-import {type Locator, page} from "vitest/browser"
+import {useEffect} from "react"
 
-import {Skeleton} from "@qualcomm-ui/react/skeleton"
+import {describe, expect, test, vi} from "vitest"
+import {render} from "vitest-browser-react"
+import {cdp, type Locator, page, userEvent} from "vitest/browser"
+
+import {Skeleton, type SkeletonOverlayProps} from "@qualcomm-ui/react/skeleton"
 
 /**
- * Text and Row don't accept children, so everything they render inside
- * themselves is one of their generated bars. Those bars have no role, name, or
- * forwarded props to query by, so they're read from the container instead.
+ * Text doesn't accept children, so everything it renders inside itself is one
+ * of its generated bars. Those bars have no role, name, or forwarded props to
+ * query by, so they're read from the container instead.
  */
 function getBars(container: Locator): Locator[] {
   return Array.from(container.element().children, (child) =>
@@ -19,13 +21,71 @@ const parts = [
   {name: "Bar", Part: Skeleton.Bar},
   {name: "Circle", Part: Skeleton.Circle},
   {name: "Text", Part: Skeleton.Text},
-  {name: "Row", Part: Skeleton.Row},
+  {name: "Overlay", Part: Skeleton.Overlay},
 ]
 
-const barGroups = [
-  {name: "Text", Part: Skeleton.Text},
-  {name: "Row", Part: Skeleton.Row},
+const loadingStates: {name: string; props: SkeletonOverlayProps}[] = [
+  {name: "by default", props: {}},
+  {name: "when loading is true", props: {loading: true}},
 ]
+
+interface OverlayWithButtonProps extends SkeletonOverlayProps {
+  onSave?: () => void
+}
+
+/**
+ * Surrounds the overlay with focusable buttons so that tab order shows whether
+ * the overlay's content can receive focus.
+ */
+function OverlayWithButton({onSave, ...props}: OverlayWithButtonProps) {
+  return (
+    <>
+      <button type="button">Before</button>
+      <Skeleton.Overlay {...props}>
+        <button onClick={onSave} type="button">
+          Save
+        </button>
+      </Skeleton.Overlay>
+      <button type="button">After</button>
+    </>
+  )
+}
+
+function MountCounter({onMount}: {onMount: () => void}) {
+  useEffect(() => {
+    onMount()
+  }, [onMount])
+
+  return <p>Quarterly report</p>
+}
+
+function getSaveButton() {
+  return page.getByRole("button", {name: "Save"})
+}
+
+/**
+ * The locator engine doesn't treat `inert` as hidden, so `getByRole` still
+ * matches inert elements that are visible. Chromium's accessibility tree, which
+ * is what assistive technology reads, leaves them out, so it's read over CDP.
+ */
+async function getAccessibleButtonNames(): Promise<string[]> {
+  const session = cdp()
+  const {frameTree} = await session.send("Page.getFrameTree")
+  const frames = [frameTree]
+  for (const frame of frames) {
+    frames.push(...(frame.childFrames ?? []))
+  }
+  const trees = await Promise.all(
+    frames.map(({frame}) =>
+      session.send("Accessibility.getFullAXTree", {frameId: frame.id}),
+    ),
+  )
+  return trees.flatMap(({nodes}) =>
+    nodes
+      .filter((node) => !node.ignored && node.role?.value === "button")
+      .map((node) => String(node.name?.value)),
+  )
+}
 
 describe("Skeleton", () => {
   describe("Text", () => {
@@ -59,34 +119,159 @@ describe("Skeleton", () => {
     })
   })
 
-  describe("Row", () => {
-    test("renders four bars by default", async () => {
-      await render(<Skeleton.Row data-test-id="row" />)
+  describe("Overlay", () => {
+    test.each(loadingStates)(
+      "hides its children from assistive technology $name",
+      async ({props}) => {
+        await render(<OverlayWithButton {...props} />)
 
-      expect(getBars(page.getByTestId("row"))).toHaveLength(4)
-    })
+        await expect.element(getSaveButton()).not.toBeInTheDocument()
+      },
+    )
 
-    test("renders one bar per column", async () => {
-      await render(<Skeleton.Row columns={2} data-test-id="row" />)
+    test.each(loadingStates)(
+      "skips its children in the tab order $name",
+      async ({props}) => {
+        await render(<OverlayWithButton {...props} />)
 
-      expect(getBars(page.getByTestId("row"))).toHaveLength(2)
-    })
+        await page.getByRole("button", {name: "Before"}).click()
+        await userEvent.tab()
 
-    test("renders no bars when columns is 0", async () => {
-      await render(<Skeleton.Row columns={0} data-test-id="row" />)
+        await expect
+          .element(page.getByRole("button", {name: "After"}))
+          .toHaveFocus()
+      },
+    )
 
-      expect(getBars(page.getByTestId("row"))).toHaveLength(0)
-    })
+    test.each(loadingStates)(
+      "ignores clicks on its children $name",
+      async ({props}) => {
+        const onSave = vi.fn()
+        await render(<OverlayWithButton {...props} onSave={onSave} />)
 
-    test("updates the number of bars when columns changes", async () => {
-      const screen = await render(
-        <Skeleton.Row columns={3} data-test-id="row" />,
+        await page
+          .getByRole("button", {includeHidden: true, name: "Save"})
+          .click({force: true})
+
+        expect(onSave).not.toHaveBeenCalled()
+      },
+    )
+
+    test("blocks children that force themselves visible while loading", async () => {
+      const onSave = vi.fn()
+      await render(
+        <>
+          <button type="button">Before</button>
+          <Skeleton.Overlay>
+            <button
+              onClick={onSave}
+              style={{visibility: "visible"}}
+              type="button"
+            >
+              Save
+            </button>
+          </Skeleton.Overlay>
+          <button type="button">After</button>
+        </>,
       )
-      expect(getBars(page.getByTestId("row"))).toHaveLength(3)
+      // The child overrides the overlay's hidden styling, so only inert keeps
+      // it out of reach.
+      await expect.element(getSaveButton()).toBeVisible()
 
-      await screen.rerender(<Skeleton.Row columns={1} data-test-id="row" />)
+      const accessibleButtons = await getAccessibleButtonNames()
+      expect(accessibleButtons).toContain("Before")
+      expect(accessibleButtons).not.toContain("Save")
 
-      expect(getBars(page.getByTestId("row"))).toHaveLength(1)
+      await page.getByRole("button", {name: "Before"}).click()
+      await userEvent.tab()
+      await expect
+        .element(page.getByRole("button", {name: "After"}))
+        .toHaveFocus()
+
+      await getSaveButton().click({force: true})
+      expect(onSave).not.toHaveBeenCalled()
+    })
+
+    test("exposes its children to assistive technology when loading is false", async () => {
+      await render(<OverlayWithButton loading={false} />)
+
+      await expect.element(getSaveButton()).toBeVisible()
+    })
+
+    test("includes its children in the tab order when loading is false", async () => {
+      await render(<OverlayWithButton loading={false} />)
+
+      await page.getByRole("button", {name: "Before"}).click()
+      await userEvent.tab()
+
+      await expect.element(getSaveButton()).toHaveFocus()
+    })
+
+    test("passes clicks to its children when loading is false", async () => {
+      const onSave = vi.fn()
+      await render(<OverlayWithButton loading={false} onSave={onSave} />)
+
+      await getSaveButton().click()
+
+      expect(onSave).toHaveBeenCalledOnce()
+    })
+
+    test("makes its children interactive when loading switches to false", async () => {
+      const onSave = vi.fn()
+      const screen = await render(<OverlayWithButton loading onSave={onSave} />)
+      await expect.element(getSaveButton()).not.toBeInTheDocument()
+
+      await screen.rerender(
+        <OverlayWithButton loading={false} onSave={onSave} />,
+      )
+      await page.getByRole("button", {name: "Before"}).click()
+      await userEvent.tab()
+      await expect.element(getSaveButton()).toHaveFocus()
+      await getSaveButton().click()
+
+      expect(onSave).toHaveBeenCalledOnce()
+    })
+
+    test("keeps its children mounted when loading switches to false", async () => {
+      const onMount = vi.fn()
+      const screen = await render(
+        <Skeleton.Overlay>
+          <MountCounter onMount={onMount} />
+        </Skeleton.Overlay>,
+      )
+
+      await screen.rerender(
+        <Skeleton.Overlay loading={false}>
+          <MountCounter onMount={onMount} />
+        </Skeleton.Overlay>,
+      )
+
+      await expect.element(page.getByText("Quarterly report")).toBeVisible()
+      expect(onMount).toHaveBeenCalledOnce()
+    })
+
+    test("keeps its children's state when loading toggles", async () => {
+      const screen = await render(
+        <Skeleton.Overlay loading={false}>
+          <input aria-label="Title" />
+        </Skeleton.Overlay>,
+      )
+      await page.getByRole("textbox", {name: "Title"}).fill("Draft")
+
+      await screen.rerender(
+        <Skeleton.Overlay loading>
+          <input aria-label="Title" />
+        </Skeleton.Overlay>,
+      )
+      await screen.rerender(
+        <Skeleton.Overlay loading={false}>
+          <input aria-label="Title" />
+        </Skeleton.Overlay>,
+      )
+
+      await expect
+        .element(page.getByRole("textbox", {name: "Title"}))
+        .toHaveValue("Draft")
     })
   })
 
@@ -135,17 +320,14 @@ describe("Skeleton", () => {
       },
     )
 
-    test.each(barGroups)(
-      "renders bars inside $name when it uses render",
-      async ({Part}) => {
-        await render(
-          <ul>
-            <Part render={<li />} />
-          </ul>,
-        )
+    test("renders bars inside Text when it uses render", async () => {
+      await render(
+        <ul>
+          <Skeleton.Text render={<li />} />
+        </ul>,
+      )
 
-        expect(getBars(page.getByRole("listitem")).length).toBeGreaterThan(0)
-      },
-    )
+      expect(getBars(page.getByRole("listitem")).length).toBeGreaterThan(0)
+    })
   })
 })

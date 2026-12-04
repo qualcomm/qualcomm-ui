@@ -41,6 +41,7 @@ Skeleton parts have no size inputs. Size each part with your own classes, such a
 
 - `q-skeleton-bar` fills the width of its container and is `1em` tall, so it matches the current font size.
 - `q-skeleton-circle` keeps a 1:1 aspect ratio, so a width class such as `w-10` is enough.
+- `q-skeleton-overlay` takes the size of the content it wraps. See [Overlay](./#overlay).
 
 <QdsDemo name="SkeletonSizingDemo" />
 
@@ -54,16 +55,6 @@ Use `q-skeleton-text` in place of a block of text, such as an article summary. S
 
 <QdsDemo name="SkeletonTextDemo" />
 
-### Row
-
-::: terms
-table placeholder, list placeholder, loading rows, data grid, columns
-:::
-
-`q-skeleton-row` renders `<div>` elements, not table markup, so it can't go directly inside a `<table>` or `q-table-body`. Render rows in place of a table or list while its data loads. Set [columns](./#columns) to match the number of columns.
-
-<QdsDemo name="SkeletonRowDemo" />
-
 ### Loading
 
 ::: terms
@@ -73,6 +64,21 @@ accessibility, a11y, screen reader, assistive technology, aria-busy
 Put `aria-busy` on the container that stays mounted while its content loads, such as a profile card that shows skeletons until its data arrives. Assistive technology can wait for `aria-busy` to return to `false` before it reads the card. A container that unmounts with the skeleton parts never reports that loading finished.
 
 <QdsDemo name="SkeletonLoadingDemo" />
+
+### Overlay
+
+::: terms
+wrap content, cover content, content size, inert, remount, rounded avatar, full width
+:::
+
+`q-skeleton-overlay` wraps the real content instead of replacing it, so the placeholder always matches the size of that content, such as a profile card with an avatar, a name, and a job title. The content never remounts when loading finishes.
+
+While [loading](./#loading-1) is `true`, the overlay covers its children and makes them inert. When `loading` is `false`, the overlay has no effect on layout.
+
+- The overlay has the same corner radius as `q-skeleton-bar`. Add a radius class such as `rounded-full` to the overlay around round content, like an avatar.
+- Add `w-full` to the overlay around content that fills its container, such as a full-width input.
+
+<QdsDemo name="SkeletonOverlayDemo" />
 
 ## API
 
@@ -94,8 +100,8 @@ Put `aria-busy` on the container that stays mounted while its content loads, suc
 
 <TypeDocAngularAttributes name="QdsSkeletonTextBindings" />
 
-### q-skeleton-row
+### q-skeleton-overlay
 
-<TypeDocProps name="SkeletonRowDirective" />
+<TypeDocProps name="SkeletonOverlayDirective" />
 
-<TypeDocAngularAttributes name="QdsSkeletonRowBindings" />
+<TypeDocAngularAttributes name="QdsSkeletonOverlayBindings" />

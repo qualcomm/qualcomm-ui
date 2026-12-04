@@ -1,5 +1,6 @@
 .qui-skeleton__bar,
-.qui-skeleton__circle {
+.qui-skeleton__circle,
+.qui-skeleton__overlay[data-loading] {
   animation: qui-skeleton__pulse 2s ease-in-out infinite;
   background: var(--color-border-neutral-01);
 }
@@ -29,17 +30,18 @@
   }
 }
 
-.qui-skeleton__row {
-  align-items: center;
-  box-sizing: border-box;
-  display: flex;
-  gap: var(--spacing-800);
-  min-height: var(--sizing-1200);
-  padding: var(--spacing-150) var(--spacing-400);
-  width: 100%;
+.qui-skeleton__overlay {
+  display: contents;
 
-  > .qui-skeleton__bar {
-    flex: 1;
+  &[data-loading] {
+    border-radius: var(--border-radius-100);
+    color: transparent;
+    display: grid;
+    width: fit-content;
+
+    * {
+      visibility: hidden;
+    }
   }
 }
 
