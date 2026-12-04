@@ -40,21 +40,6 @@ export function getInlineIconButtonStatus(
       : "unchanged"
 }
 
-/**
- * Returns the separator that puts a new attribute on its own line when the
- * attribute starting at `offset` is on its own line, or a space otherwise.
- */
-export function getAttributeSeparator(content: string, offset: number): string {
-  let start = offset
-  while (
-    start > 0 &&
-    (content[start - 1] === " " || content[start - 1] === "\t")
-  ) {
-    start--
-  }
-  return content[start - 1] === "\n" ? `\n${content.slice(start, offset)}` : " "
-}
-
 export function describeInlineIconButtonResult(
   {manual, replaced, status}: InlineIconButtonResult,
   dryRun: boolean,
