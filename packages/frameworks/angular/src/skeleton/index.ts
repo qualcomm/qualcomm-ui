@@ -1,6 +1,6 @@
 export * from "./qds-skeleton-api"
 export * from "./qds-skeleton-overlay-context.service"
-export * from "./skeleton-bar.directive"
+export * from "./skeleton-box.directive"
 export * from "./skeleton-circle.directive"
 export * from "./skeleton-overlay-provider.directive"
 export * from "./skeleton-overlay.directive"

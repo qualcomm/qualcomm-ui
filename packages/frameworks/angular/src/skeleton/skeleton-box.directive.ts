@@ -12,12 +12,12 @@ import {qdsSkeletonApi} from "./qds-skeleton-api"
  * current font size by default.
  */
 @Directive({
-  selector: "[q-skeleton-bar]",
+  selector: "[q-skeleton-box]",
   standalone: false,
 })
-export class SkeletonBarDirective implements OnInit {
+export class SkeletonBoxDirective implements OnInit {
   protected readonly trackBindings = useTrackBindings(() =>
-    qdsSkeletonApi.getBarBindings(),
+    qdsSkeletonApi.getBoxBindings(),
   )
 
   ngOnInit() {

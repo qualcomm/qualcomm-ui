@@ -41,7 +41,7 @@ width, height, dimensions, custom size, tailwind, aspect ratio
 
 Skeleton parts have no size props. Size each part with your own classes or inline styles.
 
-- `Skeleton.Bar` fills the width of its container and is `1em` tall, so it matches the current font size.
+- `Skeleton.Box` fills the width of its container and is `1em` tall, so it matches the current font size.
 - `Skeleton.Circle` keeps a 1:1 aspect ratio, so a width class such as `w-10` is enough.
 - `Skeleton.Overlay` takes the size of the content it wraps. See [Overlay](#overlay).
 
@@ -54,6 +54,9 @@ paragraph placeholder, text lines, multiline, line count
 :::
 
 Use `Skeleton.Text` in place of a block of text, such as an article summary. Set [lines](#lines) to match the length of the text it replaces.
+
+- Give `Skeleton.Text` the same font styles as the text it replaces.
+- Each line is as tall as the line height, like a line of real text. Each placeholder is as thick as the font size and shrinks if needed to leave at least 6px between placeholders.
 
 <Demo name="SkeletonTextDemo" component={demos.SkeletonTextDemo} />
 
@@ -77,8 +80,8 @@ The `Skeleton.Overlay` can infer the dimensions of child elements.
 
 While [loading](#loading-1) is `true`, the overlay covers its children and makes them inert. When `loading` is `false`, the overlay has no effect on layout.
 
-- The overlay has the same corner radius as `Skeleton.Bar`. Add a radius class such as `rounded-full` to the overlay around round content, like an avatar.
-- Add `w-full` to the overlay around content that fills its container, such as a full-width input.
+- Add a radius class such as `rounded-full` to the overlay around round content.
+- Add `w-full` to the overlay around content that fills its container.
 
 <Demo name="SkeletonOverlayDemo" component={demos.SkeletonOverlayDemo} />
 
@@ -100,13 +103,13 @@ An overlay's own `loading` prop overrides the provider. Set it on an overlay who
 ### Overlay Text
 
 ::: terms
-text variant, line bars, wrapped text, paragraph, line height, font size
+text variant, line placeholders, wrapped text, paragraph, line height, font size
 :::
 
-Set [variant](#variant) to `text` on an overlay around text, such as the author name, job title, and paragraph of a post. The overlay draws one bar per line of the real text instead of a single block, so a wrapped paragraph looks like `Skeleton.Text`.
+Set [variant](#variant) to `text` on an overlay around text. The overlay draws one placeholder per line of the real text instead of a single block, so a wrapped paragraph retains its line height and font size.
 
-- Wrap a single text element, such as a `span` or `p`. The bars match that element's font size and line height. Text placed directly inside the overlay uses the overlay's font.
-- Every bar spans the full width of the element. Unlike `Skeleton.Text`, the last line is not shorter.
+- Wrap a single text element, such as a `span` or `p`. The placeholders match that element's font size and line height. Text placed directly inside the overlay uses the overlay's font style.
+- When the text wraps, the last placeholder is 60% of the element's width, like `Skeleton.Text`. This width is fixed and does not follow the length of the real last line.
 
 <Demo
   name="SkeletonOverlayTextDemo"
@@ -115,11 +118,11 @@ Set [variant](#variant) to `text` on an overlay around text, such as the author 
 
 ## API
 
-### \<Skeleton.Bar\>
+### \<Skeleton.Box\>
 
-<TypeDocProps name="SkeletonBarProps" />
+<TypeDocProps name="SkeletonBoxProps" />
 
-<TypeDocAttributes name={["QdsSkeletonBarBindings"]} />
+<TypeDocAttributes name={["QdsSkeletonBoxBindings"]} />
 
 ### \<Skeleton.Circle\>
 

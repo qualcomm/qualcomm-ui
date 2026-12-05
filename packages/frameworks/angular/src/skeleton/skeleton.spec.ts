@@ -10,9 +10,9 @@ import {SkeletonModule} from "@qualcomm-ui/angular/skeleton"
 
 /**
  * Skeleton parts have no role or accessible name, so they are located by test id.
- * The text part renders one bar per direct child.
+ * The text part renders one box per direct child.
  */
-function bars(testId: string): Element[] {
+function boxes(testId: string): Element[] {
   return Array.from(page.getByTestId(testId).element().children)
 }
 
@@ -29,7 +29,7 @@ describe("Skeleton", () => {
 
       await render(TestComponent)
 
-      await expect.poll(() => bars("text")).toHaveLength(3)
+      await expect.poll(() => boxes("text")).toHaveLength(3)
     })
 
     test("renders the number of lines set by a static attribute", async () => {
@@ -43,7 +43,7 @@ describe("Skeleton", () => {
 
       await render(TestComponent)
 
-      await expect.poll(() => bars("text")).toHaveLength(5)
+      await expect.poll(() => boxes("text")).toHaveLength(5)
     })
 
     test("re-renders the lines when the bound value changes", async () => {
@@ -60,13 +60,13 @@ describe("Skeleton", () => {
       }
 
       await render(TestComponent)
-      await expect.poll(() => bars("text")).toHaveLength(2)
+      await expect.poll(() => boxes("text")).toHaveLength(2)
 
       await page.getByRole("button", {name: "More lines"}).click()
-      await expect.poll(() => bars("text")).toHaveLength(5)
+      await expect.poll(() => boxes("text")).toHaveLength(5)
 
       await page.getByRole("button", {name: "Fewer lines"}).click()
-      await expect.poll(() => bars("text")).toHaveLength(1)
+      await expect.poll(() => boxes("text")).toHaveLength(1)
     })
 
     test("falls back to three lines when bound to undefined", async () => {
@@ -82,7 +82,7 @@ describe("Skeleton", () => {
 
       await render(TestComponent)
 
-      await expect.poll(() => bars("text")).toHaveLength(3)
+      await expect.poll(() => boxes("text")).toHaveLength(3)
     })
   })
 
@@ -256,7 +256,7 @@ describe("Skeleton", () => {
 
       /**
        * The text variant keeps the wrapped element visible so it can draw the
-       * bars, so as above, only the focus and pointer checks apply.
+       * lines, so as above, only the focus and pointer checks apply.
        */
       await expectContentIgnoresInput()
     })
@@ -674,9 +674,9 @@ describe("Skeleton", () => {
         ></div>
         <div
           class="title"
-          data-test-id="bar"
+          data-test-id="box"
           id="title-placeholder"
-          q-skeleton-bar
+          q-skeleton-box
         ></div>
         <div
           class="body"
@@ -693,7 +693,7 @@ describe("Skeleton", () => {
 
     const parts = [
       {className: "avatar", id: "avatar-placeholder", testId: "circle"},
-      {className: "title", id: "title-placeholder", testId: "bar"},
+      {className: "title", id: "title-placeholder", testId: "box"},
       {className: "body", id: "body-placeholder", testId: "text"},
     ]
     for (const {className, id, testId} of parts) {

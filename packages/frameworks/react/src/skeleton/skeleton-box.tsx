@@ -11,14 +11,14 @@ import {mergeProps} from "@qualcomm-ui/utils/merge-props"
 
 import {qdsSkeletonApi} from "./qds-skeleton-context.js"
 
-export interface SkeletonBarProps extends ElementRenderProp<"div"> {}
+export interface SkeletonBoxProps extends ElementRenderProp<"div"> {}
 
 /**
  * A rectangular placeholder. Fills the width of its container and matches the
  * current font size by default. Renders a `<div>` element by default.
  */
-export function SkeletonBar(props: SkeletonBarProps): ReactElement {
-  const mergedProps = mergeProps(qdsSkeletonApi.getBarBindings(), props)
+export function SkeletonBox(props: SkeletonBoxProps): ReactElement {
+  const mergedProps = mergeProps(qdsSkeletonApi.getBoxBindings(), props)
 
   return <PolymorphicElement as="div" {...mergedProps} />
 }

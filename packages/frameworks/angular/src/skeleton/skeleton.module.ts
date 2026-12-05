@@ -3,7 +3,7 @@
 
 import {NgModule} from "@angular/core"
 
-import {SkeletonBarDirective} from "./skeleton-bar.directive"
+import {SkeletonBoxDirective} from "./skeleton-box.directive"
 import {SkeletonCircleDirective} from "./skeleton-circle.directive"
 import {SkeletonOverlayProviderDirective} from "./skeleton-overlay-provider.directive"
 import {SkeletonOverlayDirective} from "./skeleton-overlay.directive"
@@ -11,14 +11,14 @@ import {SkeletonTextDirective} from "./skeleton-text.directive"
 
 @NgModule({
   declarations: [
-    SkeletonBarDirective,
+    SkeletonBoxDirective,
     SkeletonCircleDirective,
     SkeletonOverlayDirective,
     SkeletonOverlayProviderDirective,
     SkeletonTextDirective,
   ],
   exports: [
-    SkeletonBarDirective,
+    SkeletonBoxDirective,
     SkeletonCircleDirective,
     SkeletonOverlayDirective,
     SkeletonOverlayProviderDirective,

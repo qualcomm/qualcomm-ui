@@ -43,7 +43,7 @@ width, height, dimensions, custom size, tailwind, aspect ratio
 
 Skeleton parts have no size inputs. Size each part with your own classes, such as Tailwind's `h-4 w-32`, so it matches the element it replaces.
 
-- `q-skeleton-bar` fills the width of its container and is `1em` tall, so it matches the current font size.
+- `q-skeleton-box` fills the width of its container and is `1em` tall, so it matches the current font size.
 - `q-skeleton-circle` keeps a 1:1 aspect ratio, so a width class such as `w-10` is enough.
 - `q-skeleton-overlay` takes the size of the content it wraps. See [Overlay](./#overlay).
 
@@ -56,6 +56,9 @@ paragraph placeholder, text lines, multiline, line count
 :::
 
 Use `q-skeleton-text` in place of a block of text, such as an article summary. Set [lines](./#lines) to match the length of the text it replaces.
+
+- Give `q-skeleton-text` the same font class or font styles as the text it replaces, such as `font-body-md`. This makes it as tall as that text, so the layout does not shift when the text loads.
+- Each line is as tall as the line height, like a line of real text. Each placeholder is as thick as the font size and shrinks if needed to leave at least 6px between placeholders.
 
 <QdsDemo name="SkeletonTextDemo" />
 
@@ -79,7 +82,7 @@ wrap content, cover content, content size, inert, remount, rounded avatar, full 
 
 While [loading](./#loading-1) is `true`, the overlay covers its children and makes them inert. When `loading` is `false`, the overlay has no effect on layout.
 
-- The overlay has the same corner radius as `q-skeleton-bar`. Add a radius class such as `rounded-full` to the overlay around round content, like an avatar.
+- The overlay has the same corner radius as `q-skeleton-box`. Add a radius class such as `rounded-full` to the overlay around round content, like an avatar.
 - Add `w-full` to the overlay around content that fills its container, such as a full-width input.
 
 <QdsDemo name="SkeletonOverlayDemo" />
@@ -99,23 +102,23 @@ An overlay's own `loading` input overrides the provider. Set it on an overlay wh
 ### Overlay Text
 
 ::: terms
-text variant, line bars, wrapped text, paragraph, line height, font size
+text variant, line placeholders, wrapped text, paragraph, line height, font size
 :::
 
-Set [variant](./#variant) to `text` on a `q-skeleton-overlay` around text, such as the author name, job title, and paragraph of a post. The overlay draws one bar per line of the real text instead of a single block, so a wrapped paragraph looks like `q-skeleton-text`.
+Set [variant](./#variant) to `text` on a `q-skeleton-overlay` around text, such as the author name, job title, and paragraph of a post. The overlay draws one placeholder per line of the real text instead of a single block, so a wrapped paragraph looks like `q-skeleton-text`.
 
-- Wrap a single text element, such as a `span` or `p`. The bars match that element's font size and line height. Text placed directly inside the overlay uses the overlay's font.
-- Every bar spans the full width of the element. Unlike `q-skeleton-text`, the last line is not shorter.
+- Wrap a single text element, such as a `span` or `p`. The placeholders match that element's font size and line height. Text placed directly inside the overlay uses the overlay's font.
+- When the text wraps, the last placeholder is 60% of the element's width, like `q-skeleton-text`. This width is fixed and does not follow the length of the real last line.
 
 <QdsDemo name="SkeletonOverlayTextDemo" />
 
 ## API
 
-### q-skeleton-bar
+### q-skeleton-box
 
-<TypeDocProps name="SkeletonBarDirective" />
+<TypeDocProps name="SkeletonBoxDirective" />
 
-<TypeDocAngularAttributes name="QdsSkeletonBarBindings" />
+<TypeDocAngularAttributes name="QdsSkeletonBoxBindings" />
 
 ### q-skeleton-circle
 

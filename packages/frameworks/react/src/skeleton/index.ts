@@ -1,4 +1,4 @@
-export type {SkeletonBarProps} from "./skeleton-bar.js"
+export type {SkeletonBoxProps} from "./skeleton-box.js"
 export type {SkeletonCircleProps} from "./skeleton-circle.js"
 export type {SkeletonOverlayProviderProps} from "./skeleton-overlay-provider.js"
 export type {SkeletonOverlayProps} from "./skeleton-overlay.js"

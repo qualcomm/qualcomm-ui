@@ -6,10 +6,10 @@ export function SkeletonSizingDemo(): ReactElement {
   return (
     <div className="flex w-80 flex-col gap-4">
       {/* preview */}
-      <Skeleton.Bar className="h-40 rounded-lg" />
+      <Skeleton.Box className="h-16 rounded-md" />
       <div className="flex items-center gap-3">
-        <Skeleton.Circle className="w-6" />
-        <Skeleton.Bar className="h-3 w-32" />
+        <Skeleton.Circle className="w-8" />
+        <Skeleton.Box className="h-4 w-32" />
       </div>
       {/* preview */}
     </div>

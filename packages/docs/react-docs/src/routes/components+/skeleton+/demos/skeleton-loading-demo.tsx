@@ -15,8 +15,8 @@ export function SkeletonLoadingDemo(): ReactElement {
       <div aria-busy={loading} className="flex items-center gap-4">
         {loading ? (
           <>
-            <Skeleton.Circle />
-            <Skeleton.Text lines={2} />
+            <Skeleton.Circle className="w-12" />
+            <Skeleton.Text className="font-body-md-bold" lines={2} />
           </>
         ) : (
           <>

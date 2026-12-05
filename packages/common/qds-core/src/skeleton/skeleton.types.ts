@@ -12,8 +12,8 @@ type SkeletonClasses = typeof skeletonClasses
 type PartName = AnatomyPartName<typeof skeletonAnatomy>
 interface Part<P extends PartName> extends AnatomyPart<"skeleton", P> {}
 
-export interface QdsSkeletonBarBindings extends Part<"bar"> {
-  className: SkeletonClasses["bar"]
+export interface QdsSkeletonBoxBindings extends Part<"box"> {
+  className: SkeletonClasses["box"]
 }
 
 export interface QdsSkeletonCircleBindings extends Part<"circle"> {
@@ -37,8 +37,9 @@ export interface QdsSkeletonOverlayProps {
   /**
    * The shape of the placeholder.
    * - `block`: covers the content with a single placeholder.
-   * - `text`: draws one bar per line of the wrapped text element, sized from
-   *   that element's font size and line height, with a gap between lines.
+   * - `text`: draws a placeholder for each line of the wrapped text element,
+   *   sized from that element's font size and line height, with a gap between
+   *   lines. When the text wraps, the last line is shorter.
    *
    * @default 'block'
    */
@@ -69,7 +70,7 @@ export interface QdsSkeletonTextBindings extends Part<"text"> {
 
 export interface QdsSkeletonApi {
   // group: bindings
-  getBarBindings(): QdsSkeletonBarBindings
+  getBoxBindings(): QdsSkeletonBoxBindings
   getCircleBindings(): QdsSkeletonCircleBindings
   getOverlayBindings(props: QdsSkeletonOverlayProps): QdsSkeletonOverlayBindings
   getTextBindings(): QdsSkeletonTextBindings

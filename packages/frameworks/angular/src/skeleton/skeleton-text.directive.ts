@@ -14,14 +14,14 @@ import {useTrackBindings} from "@qualcomm-ui/angular-core/machine"
 import {qdsSkeletonApi} from "./qds-skeleton-api"
 
 /**
- * A stack of bars that stands in for a paragraph of text.
+ * A stack of boxes that stands in for a paragraph of text.
  */
 @Component({
   selector: "[q-skeleton-text]",
   standalone: false,
   template: `
     @for (line of lineIndexes(); track line) {
-      <div q-skeleton-bar></div>
+      <div q-skeleton-box></div>
     }
   `,
 })

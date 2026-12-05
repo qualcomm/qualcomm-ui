@@ -3,7 +3,7 @@
 
 import {type Anatomy, createAnatomy} from "@qualcomm-ui/utils/anatomy"
 
-const parts = ["bar", "circle", "overlay", "text"] as const
+const parts = ["box", "circle", "overlay", "text"] as const
 
 export const skeletonAnatomy: Anatomy<"skeleton", (typeof parts)[number]> =
   createAnatomy("skeleton").parts(...parts)

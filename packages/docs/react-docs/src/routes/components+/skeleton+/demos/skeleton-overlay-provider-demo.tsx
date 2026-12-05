@@ -18,7 +18,7 @@ export function SkeletonOverlayProviderDemo(): ReactElement {
       <Skeleton.OverlayProvider loading={loading}>
         <Card.Root aria-busy={loading} className="w-72" variant="outline">
           <Card.Media>
-            <Skeleton.Overlay>
+            <Skeleton.Overlay className="rounded-full">
               <Card.Avatar>
                 <Avatar.Content icon={User} />
               </Card.Avatar>
@@ -26,10 +26,10 @@ export function SkeletonOverlayProviderDemo(): ReactElement {
           </Card.Media>
           <Card.Content>
             <Card.Heading>
-              <Skeleton.Overlay>
+              <Skeleton.Overlay variant="text">
                 <Card.HeadingText>Card Title</Card.HeadingText>
               </Skeleton.Overlay>
-              <Skeleton.Overlay>
+              <Skeleton.Overlay variant="text">
                 <Card.SubheadingText>Subheading</Card.SubheadingText>
               </Skeleton.Overlay>
             </Card.Heading>
@@ -44,8 +44,12 @@ export function SkeletonOverlayProviderDemo(): ReactElement {
             </Skeleton.Overlay>
           </Card.Content>
           <Card.Footer>
-            <Card.Button variant="secondary">Cancel</Card.Button>
-            <Card.Button variant="primary">Confirm</Card.Button>
+            <Skeleton.Overlay>
+              <Card.Button variant="secondary">Cancel</Card.Button>
+            </Skeleton.Overlay>
+            <Skeleton.Overlay>
+              <Card.Button variant="primary">Confirm</Card.Button>
+            </Skeleton.Overlay>
           </Card.Footer>
         </Card.Root>
       </Skeleton.OverlayProvider>

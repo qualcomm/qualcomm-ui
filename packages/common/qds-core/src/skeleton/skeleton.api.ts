@@ -8,7 +8,7 @@ import {skeletonAnatomy} from "./skeleton.anatomy.js"
 import {skeletonClasses} from "./skeleton.classes.js"
 import type {
   QdsSkeletonApi,
-  QdsSkeletonBarBindings,
+  QdsSkeletonBoxBindings,
   QdsSkeletonCircleBindings,
   QdsSkeletonOverlayBindings,
   QdsSkeletonOverlayProps,
@@ -22,10 +22,10 @@ export function createQdsSkeletonApi(
 ): QdsSkeletonApi {
   return {
     // group: bindings
-    getBarBindings(): QdsSkeletonBarBindings {
+    getBoxBindings(): QdsSkeletonBoxBindings {
       return normalize.element({
-        ...parts.bar,
-        className: skeletonClasses.bar,
+        ...parts.box,
+        className: skeletonClasses.box,
       })
     },
     getCircleBindings(): QdsSkeletonCircleBindings {

@@ -10,7 +10,7 @@ import {
 import {mergeProps} from "@qualcomm-ui/utils/merge-props"
 
 import {qdsSkeletonApi} from "./qds-skeleton-context.js"
-import {SkeletonBar} from "./skeleton-bar.js"
+import {SkeletonBox} from "./skeleton-box.js"
 
 export interface SkeletonTextProps extends Omit<
   ElementRenderProp<"div">,
@@ -25,7 +25,7 @@ export interface SkeletonTextProps extends Omit<
 }
 
 /**
- * A stack of bars that stands in for a paragraph of text. Renders a `<div>`
+ * A stack of boxes that stands in for a paragraph of text. Renders a `<div>`
  * element by default.
  */
 export function SkeletonText({
@@ -37,7 +37,7 @@ export function SkeletonText({
   return (
     <PolymorphicElement as="div" {...mergedProps}>
       {Array.from({length: lines}, (_, index) => (
-        <SkeletonBar key={index} />
+        <SkeletonBox key={index} />
       ))}
     </PolymorphicElement>
   )

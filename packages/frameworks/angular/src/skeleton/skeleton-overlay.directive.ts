@@ -40,8 +40,9 @@ export class SkeletonOverlayDirective
   /**
    * The shape of the placeholder.
    * - `block`: covers the content with a single placeholder.
-   * - `text`: draws one bar per line of the wrapped text element, sized from
-   *   that element's font size and line height, with a gap between lines.
+   * - `text`: draws a placeholder for each line of the wrapped text element,
+   *   sized from that element's font size and line height, with a gap between
+   *   lines. When the text wraps, the last line is shorter.
    *
    * @default 'block'
    */

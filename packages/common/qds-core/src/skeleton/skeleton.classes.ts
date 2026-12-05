@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: BSD-3-Clause-Clear
 
 export const skeletonClasses = {
-  bar: "qui-skeleton__bar",
+  box: "qui-skeleton__box",
   circle: "qui-skeleton__circle",
   overlay: "qui-skeleton__overlay",
   text: "qui-skeleton__text",

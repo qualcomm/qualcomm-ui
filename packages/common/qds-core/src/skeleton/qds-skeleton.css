@@ -1,4 +1,4 @@
-.qui-skeleton__bar,
+.qui-skeleton__box,
 .qui-skeleton__circle,
 .qui-skeleton__overlay[data-loading]::before,
 .qui-skeleton__overlay[data-loading][data-variant="text"]:not(:has(> *)),
@@ -7,7 +7,7 @@
   background: var(--color-border-neutral-01);
 }
 
-.qui-skeleton__bar {
+.qui-skeleton__box {
   border-radius: var(--border-radius-100);
   display: block;
   height: 1em;
@@ -24,10 +24,20 @@
 .qui-skeleton__text {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-200);
   width: 100%;
 
-  > .qui-skeleton__bar:last-child:not(:only-child) {
+  /*
+   * Each box fills one line box of the current font, like the lines drawn by
+   * the overlay's text variant, so the placeholder is as tall as a paragraph
+   * with the same number of lines.
+   */
+  > .qui-skeleton__box {
+    --skeleton-line-thickness: min(1em, 1lh - var(--spacing-150));
+    height: var(--skeleton-line-thickness);
+    margin-block: calc((1lh - var(--skeleton-line-thickness)) / 2);
+  }
+
+  > .qui-skeleton__box:last-child:not(:only-child) {
     width: 60%;
   }
 }
@@ -65,76 +75,121 @@
     }
 
     /*
-     * The bars are drawn on the wrapped text element because its own font
+     * The lines are drawn on the wrapped text element because its own font
      * classes set the size and line height that `1em` and `1lh` resolve
      * against. The overlay inherits its parent's font instead. When the
-     * overlay wraps a text node directly, it draws the bars itself.
+     * overlay wraps a text node directly, it draws the lines itself.
      */
     &:not(:has(> *)),
     > * {
-      --skeleton-bar-height: min(1em, 1lh - var(--spacing-200));
-      --skeleton-bar-top: calc((1lh - var(--skeleton-bar-height)) / 2);
-      --skeleton-bar-bottom: calc(
-        var(--skeleton-bar-top) + var(--skeleton-bar-height)
+      --skeleton-line-thickness: min(1em, 1lh - var(--spacing-150));
+      --skeleton-line-top: calc((1lh - var(--skeleton-line-thickness)) / 2);
+      --skeleton-line-bottom: calc(
+        var(--skeleton-line-top) + var(--skeleton-line-thickness)
       );
-      --skeleton-bar-radius: var(--border-radius-100);
-      --skeleton-bar-corner-top: radial-gradient(
-        circle at var(--skeleton-bar-radius)
-          calc(var(--skeleton-bar-top) + var(--skeleton-bar-radius)),
-        #000 calc(var(--skeleton-bar-radius) - 0.5px),
-        transparent var(--skeleton-bar-radius)
+      --skeleton-line-radius: var(--border-radius-100);
+      --skeleton-line-last-width: 60%;
+      --skeleton-line-middle: linear-gradient(
+        transparent var(--skeleton-line-top),
+        #000 0 var(--skeleton-line-bottom),
+        transparent 0
       );
-      --skeleton-bar-corner-bottom: radial-gradient(
-        circle at var(--skeleton-bar-radius)
-          calc(var(--skeleton-bar-bottom) - var(--skeleton-bar-radius)),
-        #000 calc(var(--skeleton-bar-radius) - 0.5px),
-        transparent var(--skeleton-bar-radius)
+      --skeleton-line-band: linear-gradient(
+        transparent calc(var(--skeleton-line-top) + var(--skeleton-line-radius)),
+        #000 0 calc(var(--skeleton-line-bottom) - var(--skeleton-line-radius)),
+        transparent 0
       );
+      --skeleton-line-start-top: radial-gradient(
+        circle at var(--skeleton-line-radius)
+          calc(var(--skeleton-line-top) + var(--skeleton-line-radius)),
+        #000 calc(var(--skeleton-line-radius) - 0.5px),
+        transparent var(--skeleton-line-radius)
+      );
+      --skeleton-line-start-bottom: radial-gradient(
+        circle at var(--skeleton-line-radius)
+          calc(var(--skeleton-line-bottom) - var(--skeleton-line-radius)),
+        #000 calc(var(--skeleton-line-radius) - 0.5px),
+        transparent var(--skeleton-line-radius)
+      );
+      --skeleton-line-end-top: radial-gradient(
+        circle at calc(100% - var(--skeleton-line-radius))
+          calc(var(--skeleton-line-top) + var(--skeleton-line-radius)),
+        #000 calc(var(--skeleton-line-radius) - 0.5px),
+        transparent var(--skeleton-line-radius)
+      );
+      --skeleton-line-end-bottom: radial-gradient(
+        circle at calc(100% - var(--skeleton-line-radius))
+          calc(var(--skeleton-line-bottom) - var(--skeleton-line-radius)),
+        #000 calc(var(--skeleton-line-radius) - 0.5px),
+        transparent var(--skeleton-line-radius)
+      );
+
+      /*
+       * Each line of text repeats a tile one line tall that holds a rounded
+       * rectangle. The background color is semi-transparent, so the rectangle
+       * is built from overlapping mask layers instead of overlapping
+       * backgrounds, which would darken where they overlap.
+       *
+       * The layers form three groups, listed top to bottom:
+       * 1. A shorter rounded rectangle anchored to the last line.
+       * 2. An intersect layer that removes the last line from the repeating
+       *    lines. Its cutoff never goes above the first line, so text that
+       *    fits on one line keeps its full width, like `qui-skeleton__text`
+       *    with a single box.
+       * 3. The full-width rounded rectangle repeated on every line.
+       */
+      mask-clip: content-box;
+      mask-composite:
+        add, add, add, add, add, add, intersect, add, add, add, add, add, add;
+      mask-image:
+        var(--skeleton-line-middle), var(--skeleton-line-band),
+        var(--skeleton-line-start-top), var(--skeleton-line-start-bottom),
+        var(--skeleton-line-end-top), var(--skeleton-line-end-bottom),
+        linear-gradient(#000 max(1lh, 100% - 1lh), transparent 0),
+        var(--skeleton-line-middle), var(--skeleton-line-band),
+        var(--skeleton-line-start-top), var(--skeleton-line-start-bottom),
+        var(--skeleton-line-end-top), var(--skeleton-line-end-bottom);
+      mask-origin: content-box;
+      mask-position:
+        var(--skeleton-line-radius) 100%,
+        0 100%,
+        0 100%,
+        0 100%,
+        0 100%,
+        0 100%,
+        0 0,
+        var(--skeleton-line-radius) 0,
+        0 0,
+        0 0,
+        0 0,
+        0 0,
+        0 0;
+      mask-repeat:
+        no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat,
+        no-repeat, repeat-y, repeat-y, repeat-y, repeat-y, repeat-y, repeat-y;
+      mask-size:
+        calc(var(--skeleton-line-last-width) - 2 * var(--skeleton-line-radius))
+          1lh,
+        var(--skeleton-line-last-width) 1lh,
+        var(--skeleton-line-last-width) 1lh,
+        var(--skeleton-line-last-width) 1lh,
+        var(--skeleton-line-last-width) 1lh,
+        var(--skeleton-line-last-width) 1lh,
+        100% 100%,
+        calc(100% - 2 * var(--skeleton-line-radius)) 1lh,
+        100% 1lh,
+        100% 1lh,
+        100% 1lh,
+        100% 1lh,
+        100% 1lh;
       /*
        * Consumers often load these styles in a cascade layer below their
        * utilities, so a text color utility on the wrapped element would win
        * over `color`. Utilities don't set the fill color.
        */
-      -webkit-text-fill-color: transparent;
       text-decoration-color: transparent;
+      -webkit-text-fill-color: transparent;
       text-shadow: none;
-
-      /*
-       * Each line repeats a tile one line tall that holds a rounded bar. The
-       * background color is semi-transparent, so the bar's rounded rectangle
-       * is built from overlapping mask layers instead of overlapping
-       * backgrounds, which would darken where they overlap.
-       */
-      mask-clip: content-box;
-      mask-image:
-        linear-gradient(
-          transparent var(--skeleton-bar-top),
-          #000 0 var(--skeleton-bar-bottom),
-          transparent 0
-        ),
-        linear-gradient(
-          transparent calc(var(--skeleton-bar-top) + var(--skeleton-bar-radius)),
-          #000 0 calc(var(--skeleton-bar-bottom) - var(--skeleton-bar-radius)),
-          transparent 0
-        ),
-        var(--skeleton-bar-corner-top), var(--skeleton-bar-corner-bottom),
-        var(--skeleton-bar-corner-top), var(--skeleton-bar-corner-bottom);
-      mask-origin: content-box;
-      mask-position:
-        var(--skeleton-bar-radius) 0,
-        0 0,
-        0 0,
-        0 0,
-        100% 0,
-        100% 0;
-      mask-repeat: repeat-y;
-      mask-size:
-        calc(100% - 2 * var(--skeleton-bar-radius)) 1lh,
-        100% 1lh,
-        calc(2 * var(--skeleton-bar-radius)) 1lh,
-        calc(2 * var(--skeleton-bar-radius)) 1lh,
-        calc(2 * var(--skeleton-bar-radius)) 1lh,
-        calc(2 * var(--skeleton-bar-radius)) 1lh;
     }
 
     > * {

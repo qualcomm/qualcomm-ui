@@ -8,17 +8,17 @@ import {Skeleton, type SkeletonOverlayProps} from "@qualcomm-ui/react/skeleton"
 
 /**
  * Text doesn't accept children, so everything it renders inside itself is one
- * of its generated bars. Those bars have no role, name, or forwarded props to
+ * of its generated boxes. Those boxes have no role, name, or forwarded props to
  * query by, so they're read from the container instead.
  */
-function getBars(container: Locator): Locator[] {
+function getBoxes(container: Locator): Locator[] {
   return Array.from(container.element().children, (child) =>
     page.elementLocator(child),
   )
 }
 
 const parts = [
-  {name: "Bar", Part: Skeleton.Bar},
+  {name: "Box", Part: Skeleton.Box},
   {name: "Circle", Part: Skeleton.Circle},
   {name: "Text", Part: Skeleton.Text},
   {name: "Overlay", Part: Skeleton.Overlay},
@@ -122,33 +122,33 @@ async function getAccessibleButtonNames(): Promise<string[]> {
 
 describe("Skeleton", () => {
   describe("Text", () => {
-    test("renders three bars by default", async () => {
+    test("renders three boxes by default", async () => {
       await render(<Skeleton.Text data-test-id="text" />)
 
-      expect(getBars(page.getByTestId("text"))).toHaveLength(3)
+      expect(getBoxes(page.getByTestId("text"))).toHaveLength(3)
     })
 
-    test("renders one bar per line", async () => {
+    test("renders one box per line", async () => {
       await render(<Skeleton.Text data-test-id="text" lines={5} />)
 
-      expect(getBars(page.getByTestId("text"))).toHaveLength(5)
+      expect(getBoxes(page.getByTestId("text"))).toHaveLength(5)
     })
 
-    test("renders no bars when lines is 0", async () => {
+    test("renders no boxes when lines is 0", async () => {
       await render(<Skeleton.Text data-test-id="text" lines={0} />)
 
-      expect(getBars(page.getByTestId("text"))).toHaveLength(0)
+      expect(getBoxes(page.getByTestId("text"))).toHaveLength(0)
     })
 
-    test("updates the number of bars when lines changes", async () => {
+    test("updates the number of boxes when lines changes", async () => {
       const screen = await render(
         <Skeleton.Text data-test-id="text" lines={2} />,
       )
-      expect(getBars(page.getByTestId("text"))).toHaveLength(2)
+      expect(getBoxes(page.getByTestId("text"))).toHaveLength(2)
 
       await screen.rerender(<Skeleton.Text data-test-id="text" lines={6} />)
 
-      expect(getBars(page.getByTestId("text"))).toHaveLength(6)
+      expect(getBoxes(page.getByTestId("text"))).toHaveLength(6)
     })
   })
 
@@ -229,7 +229,7 @@ describe("Skeleton", () => {
       const onSave = vi.fn()
       await render(<OverlayWithButton onSave={onSave} variant="text" />)
       // The text variant keeps the wrapped element visible so it can draw the
-      // bars, so only inert keeps it out of reach.
+      // lines, so only inert keeps it out of reach.
       const accessibleButtons = await getAccessibleButtonNames()
       expect(accessibleButtons).toContain("Before")
       expect(accessibleButtons).not.toContain("Save")
@@ -505,14 +505,14 @@ describe("Skeleton", () => {
       },
     )
 
-    test("renders bars inside Text when it uses render", async () => {
+    test("renders boxes inside Text when it uses render", async () => {
       await render(
         <ul>
           <Skeleton.Text render={<li />} />
         </ul>,
       )
 
-      expect(getBars(page.getByRole("listitem")).length).toBeGreaterThan(0)
+      expect(getBoxes(page.getByRole("listitem")).length).toBeGreaterThan(0)
     })
   })
 })
