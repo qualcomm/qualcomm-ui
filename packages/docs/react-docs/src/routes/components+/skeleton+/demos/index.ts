@@ -1,5 +1,7 @@
 export * from "./skeleton-loading-demo"
 export * from "./skeleton-overlay-demo"
+export * from "./skeleton-overlay-provider-demo"
+export * from "./skeleton-overlay-text-demo"
 export * from "./skeleton-showcase-demo"
 export * from "./skeleton-sizing-demo"
 export * from "./skeleton-text-demo"

@@ -3,6 +3,10 @@ title: Skeleton
 description: Skeletons are placeholder shapes that stand in for content while it loads. They hold the space the content will fill, so the layout stays in place when the data arrives.
 component: Skeleton
 aliases: [placeholder, loading placeholder, loading state, content loader, shimmer, ghost]
+badges:
+  - id: beta
+    label: Beta
+    url: /versioning#beta
 ---
 
 import {TypeDocAttributes, TypeDocProps} from "@qualcomm-ui/react-mdx/typedoc"
@@ -35,11 +39,11 @@ Show skeletons in place of content that is still loading, such as a profile card
 width, height, dimensions, custom size, tailwind, aspect ratio
 :::
 
-Skeleton parts have no size props. Size each part with your own classes, such as Tailwind's `h-4 w-32`, so it matches the element it replaces.
+Skeleton parts have no size props. Size each part with your own classes or inline styles.
 
 - `Skeleton.Bar` fills the width of its container and is `1em` tall, so it matches the current font size.
 - `Skeleton.Circle` keeps a 1:1 aspect ratio, so a width class such as `w-10` is enough.
-- `Skeleton.Overlay` takes the size of the content it wraps. See [Overlay](./#overlay).
+- `Skeleton.Overlay` takes the size of the content it wraps. See [Overlay](#overlay).
 
 <Demo name="SkeletonSizingDemo" component={demos.SkeletonSizingDemo} />
 
@@ -49,7 +53,7 @@ Skeleton parts have no size props. Size each part with your own classes, such as
 paragraph placeholder, text lines, multiline, line count
 :::
 
-Use `Skeleton.Text` in place of a block of text, such as an article summary. Set [lines](./#lines) to match the length of the text it replaces.
+Use `Skeleton.Text` in place of a block of text, such as an article summary. Set [lines](#lines) to match the length of the text it replaces.
 
 <Demo name="SkeletonTextDemo" component={demos.SkeletonTextDemo} />
 
@@ -69,14 +73,45 @@ Put `aria-busy` on the container that stays mounted while its content loads, suc
 wrap content, cover content, content size, inert, remount, rounded avatar, full width
 :::
 
-`Skeleton.Overlay` wraps the real content instead of replacing it, so the placeholder always matches the size of that content, such as a profile card with an avatar, a name, and a job title. The content never remounts when loading finishes.
+The `Skeleton.Overlay` can infer the dimensions of child elements.
 
-While [loading](./#loading-1) is `true`, the overlay covers its children and makes them inert. When `loading` is `false`, the overlay has no effect on layout.
+While [loading](#loading-1) is `true`, the overlay covers its children and makes them inert. When `loading` is `false`, the overlay has no effect on layout.
 
 - The overlay has the same corner radius as `Skeleton.Bar`. Add a radius class such as `rounded-full` to the overlay around round content, like an avatar.
 - Add `w-full` to the overlay around content that fills its container, such as a full-width input.
 
 <Demo name="SkeletonOverlayDemo" component={demos.SkeletonOverlayDemo} />
+
+### Overlay Provider
+
+::: terms
+shared loading state, multiple overlays, context, override, loading prop
+:::
+
+`Skeleton.OverlayProvider` sets [loading](#loading-2) for every `Skeleton.Overlay` inside it, so you don't pass `loading` to each overlay. Use it when several parts load together, such as the avatar, heading, and paragraph of a card. The provider renders no element.
+
+An overlay's own `loading` prop overrides the provider. Set it on an overlay whose content loads separately, such as an avatar that finishes before the rest of the card.
+
+<Demo
+  name="SkeletonOverlayProviderDemo"
+  component={demos.SkeletonOverlayProviderDemo}
+/>
+
+### Overlay Text
+
+::: terms
+text variant, line bars, wrapped text, paragraph, line height, font size
+:::
+
+Set [variant](#variant) to `text` on an overlay around text, such as the author name, job title, and paragraph of a post. The overlay draws one bar per line of the real text instead of a single block, so a wrapped paragraph looks like `Skeleton.Text`.
+
+- Wrap a single text element, such as a `span` or `p`. The bars match that element's font size and line height. Text placed directly inside the overlay uses the overlay's font.
+- Every bar spans the full width of the element. Unlike `Skeleton.Text`, the last line is not shorter.
+
+<Demo
+  name="SkeletonOverlayTextDemo"
+  component={demos.SkeletonOverlayTextDemo}
+/>
 
 ## API
 
@@ -103,3 +138,7 @@ While [loading](./#loading-1) is `true`, the overlay covers its children and mak
 <TypeDocProps name="SkeletonOverlayProps" />
 
 <TypeDocAttributes name={["QdsSkeletonOverlayBindings"]} />
+
+### \<Skeleton.OverlayProvider\>
+
+<TypeDocProps name="SkeletonOverlayProviderProps" />

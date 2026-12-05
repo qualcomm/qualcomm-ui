@@ -11,6 +11,7 @@ import {
 import {mergeProps} from "@qualcomm-ui/utils/merge-props"
 
 import {qdsSkeletonApi} from "./qds-skeleton-context.js"
+import {useSkeletonOverlayContext} from "./skeleton-overlay-context.js"
 
 export interface SkeletonOverlayProps
   extends QdsSkeletonOverlayProps, ElementRenderProp<"div"> {}
@@ -21,10 +22,15 @@ export interface SkeletonOverlayProps
  */
 export function SkeletonOverlay({
   loading,
+  variant,
   ...props
 }: SkeletonOverlayProps): ReactElement {
+  const context = useSkeletonOverlayContext()
   const mergedProps = mergeProps(
-    qdsSkeletonApi.getOverlayBindings({loading}),
+    qdsSkeletonApi.getOverlayBindings({
+      loading: loading ?? context?.loading,
+      variant,
+    }),
     props,
   )
 

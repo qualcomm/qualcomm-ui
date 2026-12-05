@@ -63,6 +63,39 @@ function getSaveButton() {
   return page.getByRole("button", {name: "Save"})
 }
 
+interface ButtonOverlayProps extends SkeletonOverlayProps {
+  label: string
+}
+
+/**
+ * Wraps a single labeled button, so whether that button is exposed to
+ * assistive technology shows whether this overlay is loading.
+ */
+function ButtonOverlay({label, ...props}: ButtonOverlayProps) {
+  return (
+    <Skeleton.Overlay {...props}>
+      <button type="button">{label}</button>
+    </Skeleton.Overlay>
+  )
+}
+
+/**
+ * Also checks that the button is rendered, so the hidden check can't pass just
+ * because the button is missing.
+ */
+async function expectOverlayLoading(label: string) {
+  await expect
+    .element(page.getByRole("button", {includeHidden: true, name: label}))
+    .toBeInTheDocument()
+  await expect
+    .element(page.getByRole("button", {name: label}))
+    .not.toBeInTheDocument()
+}
+
+async function expectOverlayLoaded(label: string) {
+  await expect.element(page.getByRole("button", {name: label})).toBeVisible()
+}
+
 /**
  * The locator engine doesn't treat `inert` as hidden, so `getByRole` still
  * matches inert elements that are visible. Chromium's accessibility tree, which
@@ -192,6 +225,31 @@ describe("Skeleton", () => {
       expect(onSave).not.toHaveBeenCalled()
     })
 
+    test("blocks its children while loading with the text variant", async () => {
+      const onSave = vi.fn()
+      await render(<OverlayWithButton onSave={onSave} variant="text" />)
+      // The text variant keeps the wrapped element visible so it can draw the
+      // bars, so only inert keeps it out of reach.
+      const accessibleButtons = await getAccessibleButtonNames()
+      expect(accessibleButtons).toContain("Before")
+      expect(accessibleButtons).not.toContain("Save")
+
+      await page.getByRole("button", {name: "Before"}).click()
+      await userEvent.tab()
+      await expect
+        .element(page.getByRole("button", {name: "After"}))
+        .toHaveFocus()
+
+      await getSaveButton().click({force: true})
+      expect(onSave).not.toHaveBeenCalled()
+    })
+
+    test("exposes its children with the text variant when loading is false", async () => {
+      await render(<OverlayWithButton loading={false} variant="text" />)
+
+      await expect.element(getSaveButton()).toBeVisible()
+    })
+
     test("exposes its children to assistive technology when loading is false", async () => {
       await render(<OverlayWithButton loading={false} />)
 
@@ -272,6 +330,133 @@ describe("Skeleton", () => {
       await expect
         .element(page.getByRole("textbox", {name: "Title"}))
         .toHaveValue("Draft")
+    })
+  })
+
+  describe("OverlayProvider", () => {
+    test("keeps every overlay inside it loading when loading is true", async () => {
+      await render(
+        <Skeleton.OverlayProvider loading>
+          <ButtonOverlay label="Edit" />
+          <div>
+            <ButtonOverlay label="Share" />
+          </div>
+        </Skeleton.OverlayProvider>,
+      )
+
+      await expectOverlayLoading("Edit")
+      await expectOverlayLoading("Share")
+    })
+
+    test("exposes the children of every overlay inside it when loading is false", async () => {
+      await render(
+        <Skeleton.OverlayProvider loading={false}>
+          <ButtonOverlay label="Edit" />
+          <div>
+            <ButtonOverlay label="Share" />
+          </div>
+        </Skeleton.OverlayProvider>,
+      )
+
+      await expectOverlayLoaded("Edit")
+      await expectOverlayLoaded("Share")
+    })
+
+    test("updates its overlays when loading changes", async () => {
+      const screen = await render(
+        <Skeleton.OverlayProvider loading>
+          <ButtonOverlay label="Edit" />
+        </Skeleton.OverlayProvider>,
+      )
+      await expectOverlayLoading("Edit")
+
+      await screen.rerender(
+        <Skeleton.OverlayProvider loading={false}>
+          <ButtonOverlay label="Edit" />
+        </Skeleton.OverlayProvider>,
+      )
+      await expectOverlayLoaded("Edit")
+
+      await screen.rerender(
+        <Skeleton.OverlayProvider loading>
+          <ButtonOverlay label="Edit" />
+        </Skeleton.OverlayProvider>,
+      )
+      await expectOverlayLoading("Edit")
+    })
+
+    test("keeps its overlays loading when loading is omitted", async () => {
+      await render(
+        <Skeleton.OverlayProvider>
+          <ButtonOverlay label="Edit" />
+        </Skeleton.OverlayProvider>,
+      )
+
+      await expectOverlayLoading("Edit")
+    })
+
+    test("lets an overlay set loading to false inside a loading provider", async () => {
+      await render(
+        <Skeleton.OverlayProvider loading>
+          <ButtonOverlay label="Edit" loading={false} />
+          <ButtonOverlay label="Share" />
+        </Skeleton.OverlayProvider>,
+      )
+
+      await expectOverlayLoaded("Edit")
+      await expectOverlayLoading("Share")
+    })
+
+    test("lets an overlay set loading to true inside a provider that isn't loading", async () => {
+      await render(
+        <Skeleton.OverlayProvider loading={false}>
+          <ButtonOverlay label="Edit" loading />
+          <ButtonOverlay label="Share" />
+        </Skeleton.OverlayProvider>,
+      )
+
+      await expectOverlayLoading("Edit")
+      await expectOverlayLoaded("Share")
+    })
+
+    test("uses the nearest provider when a loading provider is nested in one that isn't loading", async () => {
+      await render(
+        <Skeleton.OverlayProvider loading={false}>
+          <ButtonOverlay label="Edit" />
+          <Skeleton.OverlayProvider loading>
+            <ButtonOverlay label="Share" />
+          </Skeleton.OverlayProvider>
+        </Skeleton.OverlayProvider>,
+      )
+
+      await expectOverlayLoaded("Edit")
+      await expectOverlayLoading("Share")
+    })
+
+    test("uses the nearest provider when a provider that isn't loading is nested in a loading one", async () => {
+      await render(
+        <Skeleton.OverlayProvider loading>
+          <ButtonOverlay label="Edit" />
+          <Skeleton.OverlayProvider loading={false}>
+            <ButtonOverlay label="Share" />
+          </Skeleton.OverlayProvider>
+        </Skeleton.OverlayProvider>,
+      )
+
+      await expectOverlayLoading("Edit")
+      await expectOverlayLoaded("Share")
+    })
+
+    test("uses the outer provider's loading when a nested provider omits it", async () => {
+      await render(
+        <Skeleton.OverlayProvider loading={false}>
+          <Skeleton.OverlayProvider>
+            <ButtonOverlay label="Share" />
+          </Skeleton.OverlayProvider>
+        </Skeleton.OverlayProvider>,
+      )
+
+      await expectOverlayLoaded("Share")
     })
   })
 

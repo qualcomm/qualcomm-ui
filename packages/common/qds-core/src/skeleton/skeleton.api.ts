@@ -43,6 +43,7 @@ export function createQdsSkeletonApi(
         ...parts.overlay,
         className: skeletonClasses.overlay,
         "data-loading": booleanDataAttr(loading),
+        "data-variant": props.variant ?? "block",
         inert: loading,
       })
     },

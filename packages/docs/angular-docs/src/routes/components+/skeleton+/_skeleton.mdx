@@ -3,6 +3,10 @@ title: Skeleton
 description: Skeletons are placeholder shapes that stand in for content while it loads. They hold the space the content will fill, so the layout stays in place when the data arrives.
 component: Skeleton
 aliases: [placeholder, loading placeholder, loading state, content loader, shimmer, ghost]
+badges:
+  - id: beta
+    label: Beta
+    url: /versioning#beta
 ---
 
 import {
@@ -80,6 +84,31 @@ While [loading](./#loading-1) is `true`, the overlay covers its children and mak
 
 <QdsDemo name="SkeletonOverlayDemo" />
 
+### Overlay Provider
+
+::: terms
+shared loading state, multiple overlays, override, loading input, ng-container
+:::
+
+`q-skeleton-overlay-provider` sets [loading](./#loading-2) for every `q-skeleton-overlay` inside it, so you don't pass `loading` to each overlay. Use it when several parts load together, such as the avatar, heading, and paragraph of a card. The provider adds no bindings to its host, so it can go on an existing element, such as the card, or on an `ng-container`.
+
+An overlay's own `loading` input overrides the provider. Set it on an overlay whose content loads separately, such as an avatar that finishes before the rest of the card.
+
+<QdsDemo name="SkeletonOverlayProviderDemo" />
+
+### Overlay Text
+
+::: terms
+text variant, line bars, wrapped text, paragraph, line height, font size
+:::
+
+Set [variant](./#variant) to `text` on a `q-skeleton-overlay` around text, such as the author name, job title, and paragraph of a post. The overlay draws one bar per line of the real text instead of a single block, so a wrapped paragraph looks like `q-skeleton-text`.
+
+- Wrap a single text element, such as a `span` or `p`. The bars match that element's font size and line height. Text placed directly inside the overlay uses the overlay's font.
+- Every bar spans the full width of the element. Unlike `q-skeleton-text`, the last line is not shorter.
+
+<QdsDemo name="SkeletonOverlayTextDemo" />
+
 ## API
 
 ### q-skeleton-bar
@@ -105,3 +134,7 @@ While [loading](./#loading-1) is `true`, the overlay covers its children and mak
 <TypeDocProps name="SkeletonOverlayDirective" />
 
 <TypeDocAngularAttributes name="QdsSkeletonOverlayBindings" />
+
+### q-skeleton-overlay-provider
+
+<TypeDocProps name="SkeletonOverlayProviderDirective" />

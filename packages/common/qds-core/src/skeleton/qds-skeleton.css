@@ -1,6 +1,8 @@
 .qui-skeleton__bar,
 .qui-skeleton__circle,
-.qui-skeleton__overlay[data-loading] {
+.qui-skeleton__overlay[data-loading]::before,
+.qui-skeleton__overlay[data-loading][data-variant="text"]:not(:has(> *)),
+.qui-skeleton__overlay[data-loading][data-variant="text"] > * {
   animation: qui-skeleton__pulse 2s ease-in-out infinite;
   background: var(--color-border-neutral-01);
 }
@@ -37,10 +39,111 @@
     border-radius: var(--border-radius-100);
     color: transparent;
     display: grid;
+    position: relative;
     width: fit-content;
+
+    /*
+     * The placeholder is painted inset from the overlay's box so that
+     * overlays around content with no gap between it, such as stacked lines
+     * of text, still read as separate shapes. The inset doesn't affect layout.
+     */
+    &::before {
+      border-radius: inherit;
+      content: "";
+      inset: var(--skeleton-overlay-inset, var(--spacing-50));
+      position: absolute;
+    }
 
     * {
       visibility: hidden;
+    }
+  }
+
+  &[data-loading][data-variant="text"] {
+    &::before {
+      content: none;
+    }
+
+    /*
+     * The bars are drawn on the wrapped text element because its own font
+     * classes set the size and line height that `1em` and `1lh` resolve
+     * against. The overlay inherits its parent's font instead. When the
+     * overlay wraps a text node directly, it draws the bars itself.
+     */
+    &:not(:has(> *)),
+    > * {
+      --skeleton-bar-height: min(1em, 1lh - var(--spacing-200));
+      --skeleton-bar-top: calc((1lh - var(--skeleton-bar-height)) / 2);
+      --skeleton-bar-bottom: calc(
+        var(--skeleton-bar-top) + var(--skeleton-bar-height)
+      );
+      --skeleton-bar-radius: var(--border-radius-100);
+      --skeleton-bar-corner-top: radial-gradient(
+        circle at var(--skeleton-bar-radius)
+          calc(var(--skeleton-bar-top) + var(--skeleton-bar-radius)),
+        #000 calc(var(--skeleton-bar-radius) - 0.5px),
+        transparent var(--skeleton-bar-radius)
+      );
+      --skeleton-bar-corner-bottom: radial-gradient(
+        circle at var(--skeleton-bar-radius)
+          calc(var(--skeleton-bar-bottom) - var(--skeleton-bar-radius)),
+        #000 calc(var(--skeleton-bar-radius) - 0.5px),
+        transparent var(--skeleton-bar-radius)
+      );
+      /*
+       * Consumers often load these styles in a cascade layer below their
+       * utilities, so a text color utility on the wrapped element would win
+       * over `color`. Utilities don't set the fill color.
+       */
+      -webkit-text-fill-color: transparent;
+      text-decoration-color: transparent;
+      text-shadow: none;
+
+      /*
+       * Each line repeats a tile one line tall that holds a rounded bar. The
+       * background color is semi-transparent, so the bar's rounded rectangle
+       * is built from overlapping mask layers instead of overlapping
+       * backgrounds, which would darken where they overlap.
+       */
+      mask-clip: content-box;
+      mask-image:
+        linear-gradient(
+          transparent var(--skeleton-bar-top),
+          #000 0 var(--skeleton-bar-bottom),
+          transparent 0
+        ),
+        linear-gradient(
+          transparent calc(var(--skeleton-bar-top) + var(--skeleton-bar-radius)),
+          #000 0 calc(var(--skeleton-bar-bottom) - var(--skeleton-bar-radius)),
+          transparent 0
+        ),
+        var(--skeleton-bar-corner-top), var(--skeleton-bar-corner-bottom),
+        var(--skeleton-bar-corner-top), var(--skeleton-bar-corner-bottom);
+      mask-origin: content-box;
+      mask-position:
+        var(--skeleton-bar-radius) 0,
+        0 0,
+        0 0,
+        0 0,
+        100% 0,
+        100% 0;
+      mask-repeat: repeat-y;
+      mask-size:
+        calc(100% - 2 * var(--skeleton-bar-radius)) 1lh,
+        100% 1lh,
+        calc(2 * var(--skeleton-bar-radius)) 1lh,
+        calc(2 * var(--skeleton-bar-radius)) 1lh,
+        calc(2 * var(--skeleton-bar-radius)) 1lh,
+        calc(2 * var(--skeleton-bar-radius)) 1lh;
+    }
+
+    > * {
+      visibility: visible;
+
+      &::before,
+      &::after {
+        visibility: hidden;
+      }
     }
   }
 }

@@ -10,16 +10,15 @@ export function SkeletonOverlayDemo(): ReactElement {
   return (
     <div className="flex w-80 flex-col gap-6">
       <Switch checked={loading} label="Loading" onCheckedChange={setLoading} />
-
       {/* preview */}
-      <div aria-busy={loading} className="flex items-center gap-4">
+      <div aria-busy={loading} className="flex items-center gap-3">
         <Skeleton.Overlay className="rounded-full" loading={loading}>
           <Avatar.Root>
             <Avatar.Image alt="John Doe" src="/images/avatar-man.png" />
             <Avatar.Content>J</Avatar.Content>
           </Avatar.Root>
         </Skeleton.Overlay>
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col">
           <Skeleton.Overlay loading={loading}>
             <span className="text-neutral-primary font-body-md-bold">
               John Doe

@@ -5,10 +5,14 @@ import {booleanAttribute, Directive, input, type OnInit} from "@angular/core"
 
 import {useTrackBindings} from "@qualcomm-ui/angular-core/machine"
 import type {SignalifyInput} from "@qualcomm-ui/angular-core/signals"
-import type {QdsSkeletonOverlayProps} from "@qualcomm-ui/qds-core/skeleton"
+import type {
+  QdsSkeletonOverlayProps,
+  QdsSkeletonOverlayVariant,
+} from "@qualcomm-ui/qds-core/skeleton"
 import type {Booleanish} from "@qualcomm-ui/utils/coercion"
 
 import {qdsSkeletonApi} from "./qds-skeleton-api"
+import {useQdsSkeletonOverlayContext} from "./qds-skeleton-overlay-context.service"
 
 /**
  * Covers its children with a placeholder of the same size while they load.
@@ -24,6 +28,8 @@ export class SkeletonOverlayDirective
    * Whether the wrapped content is still loading. While `true`, the overlay
    * covers its children with a placeholder of the same size and makes them
    * inert. When `false`, the children render as if the overlay weren't there.
+   * When omitted, the overlay uses the `loading` value of the nearest
+   * `q-skeleton-overlay-provider`.
    *
    * @default true
    */
@@ -31,8 +37,25 @@ export class SkeletonOverlayDirective
     transform: booleanAttribute,
   })
 
+  /**
+   * The shape of the placeholder.
+   * - `block`: covers the content with a single placeholder.
+   * - `text`: draws one bar per line of the wrapped text element, sized from
+   *   that element's font size and line height, with a gap between lines.
+   *
+   * @default 'block'
+   */
+  readonly variant = input<QdsSkeletonOverlayVariant>()
+
+  protected readonly overlayContext = useQdsSkeletonOverlayContext({
+    optional: true,
+  })
+
   protected readonly trackBindings = useTrackBindings(() =>
-    qdsSkeletonApi.getOverlayBindings({loading: this.loading()}),
+    qdsSkeletonApi.getOverlayBindings({
+      loading: this.loading() ?? this.overlayContext?.().loading,
+      variant: this.variant(),
+    }),
   )
 
   ngOnInit() {

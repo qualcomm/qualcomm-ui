@@ -234,6 +234,56 @@ describe("Skeleton", () => {
       await expectContentIgnoresInput()
     })
 
+    test("blocks the content while loading with the text variant", async () => {
+      @Component({
+        imports: [SkeletonModule],
+        template: `
+          <button type="button">Before</button>
+          <div q-skeleton-overlay variant="text">
+            <button type="button" (click)="clicks.set(clicks() + 1)">
+              Save
+            </button>
+          </div>
+          <button type="button">After</button>
+          <output>Clicks: {{ clicks() }}</output>
+        `,
+      })
+      class TestComponent {
+        readonly clicks = signal(0)
+      }
+
+      await render(TestComponent)
+
+      /**
+       * The text variant keeps the wrapped element visible so it can draw the
+       * bars, so as above, only the focus and pointer checks apply.
+       */
+      await expectContentIgnoresInput()
+    })
+
+    test("leaves the content interactive with the text variant when loading is bound to false", async () => {
+      @Component({
+        imports: [SkeletonModule],
+        template: `
+          <button type="button">Before</button>
+          <div q-skeleton-overlay variant="text" [loading]="false">
+            <button type="button" (click)="clicks.set(clicks() + 1)">
+              Save
+            </button>
+          </div>
+          <button type="button">After</button>
+          <output>Clicks: {{ clicks() }}</output>
+        `,
+      })
+      class TestComponent {
+        readonly clicks = signal(0)
+      }
+
+      await render(TestComponent)
+
+      await expectContentInteractive()
+    })
+
     test("leaves the content interactive when loading is bound to false", async () => {
       @Component({
         imports: [SkeletonModule],
@@ -312,6 +362,303 @@ describe("Skeleton", () => {
       expect(page.getByRole("button", {name: "Save"}).element()).toBe(
         contentWhileLoading,
       )
+    })
+
+    describe("provider", () => {
+      test("blocks the content when the provider's loading is bound to true", async () => {
+        @Component({
+          imports: [SkeletonModule],
+          template: `
+            <button type="button">Before</button>
+            <div q-skeleton-overlay-provider [loading]="true">
+              <div q-skeleton-overlay>
+                <button type="button" (click)="clicks.set(clicks() + 1)">
+                  Save
+                </button>
+              </div>
+            </div>
+            <button type="button">After</button>
+            <output>Clicks: {{ clicks() }}</output>
+          `,
+        })
+        class TestComponent {
+          readonly clicks = signal(0)
+        }
+
+        await render(TestComponent)
+
+        await expectContentBlocked()
+      })
+
+      test("leaves the content interactive when the provider's loading is bound to false", async () => {
+        @Component({
+          imports: [SkeletonModule],
+          template: `
+            <button type="button">Before</button>
+            <div q-skeleton-overlay-provider [loading]="false">
+              <div q-skeleton-overlay>
+                <button type="button" (click)="clicks.set(clicks() + 1)">
+                  Save
+                </button>
+              </div>
+            </div>
+            <button type="button">After</button>
+            <output>Clicks: {{ clicks() }}</output>
+          `,
+        })
+        class TestComponent {
+          readonly clicks = signal(0)
+        }
+
+        await render(TestComponent)
+
+        await expectContentInteractive()
+      })
+
+      test("leaves the content interactive when the provider has a static loading attribute of false", async () => {
+        @Component({
+          imports: [SkeletonModule],
+          template: `
+            <button type="button">Before</button>
+            <div loading="false" q-skeleton-overlay-provider>
+              <div q-skeleton-overlay>
+                <button type="button" (click)="clicks.set(clicks() + 1)">
+                  Save
+                </button>
+              </div>
+            </div>
+            <button type="button">After</button>
+            <output>Clicks: {{ clicks() }}</output>
+          `,
+        })
+        class TestComponent {
+          readonly clicks = signal(0)
+        }
+
+        await render(TestComponent)
+
+        await expectContentInteractive()
+      })
+
+      test("unblocks the content when the provider's loading finishes", async () => {
+        @Component({
+          imports: [SkeletonModule],
+          template: `
+            <button type="button">Before</button>
+            <div q-skeleton-overlay-provider [loading]="loading()">
+              <div q-skeleton-overlay>
+                <button type="button" (click)="clicks.set(clicks() + 1)">
+                  Save
+                </button>
+              </div>
+            </div>
+            <button type="button">After</button>
+            <output>Clicks: {{ clicks() }}</output>
+            <button type="button" (click)="loading.set(false)">
+              Finish loading
+            </button>
+          `,
+        })
+        class TestComponent {
+          readonly clicks = signal(0)
+          readonly loading = signal(true)
+        }
+
+        await render(TestComponent)
+        await expectContentBlocked()
+
+        await page.getByRole("button", {name: "Finish loading"}).click()
+
+        await expectContentInteractive()
+      })
+
+      test("blocks the content when the provider has no loading input", async () => {
+        @Component({
+          imports: [SkeletonModule],
+          template: `
+            <button type="button">Before</button>
+            <div q-skeleton-overlay-provider>
+              <div q-skeleton-overlay>
+                <button type="button" (click)="clicks.set(clicks() + 1)">
+                  Save
+                </button>
+              </div>
+            </div>
+            <button type="button">After</button>
+            <output>Clicks: {{ clicks() }}</output>
+          `,
+        })
+        class TestComponent {
+          readonly clicks = signal(0)
+        }
+
+        await render(TestComponent)
+
+        await expectContentBlocked()
+      })
+
+      test("leaves the content interactive when the overlay sets loading to false inside a loading provider", async () => {
+        @Component({
+          imports: [SkeletonModule],
+          template: `
+            <button type="button">Before</button>
+            <div q-skeleton-overlay-provider [loading]="true">
+              <div q-skeleton-overlay [loading]="false">
+                <button type="button" (click)="clicks.set(clicks() + 1)">
+                  Save
+                </button>
+              </div>
+            </div>
+            <button type="button">After</button>
+            <output>Clicks: {{ clicks() }}</output>
+          `,
+        })
+        class TestComponent {
+          readonly clicks = signal(0)
+        }
+
+        await render(TestComponent)
+
+        await expectContentInteractive()
+      })
+
+      test("blocks the content when the overlay sets loading to true inside a provider that isn't loading", async () => {
+        @Component({
+          imports: [SkeletonModule],
+          template: `
+            <button type="button">Before</button>
+            <div q-skeleton-overlay-provider [loading]="false">
+              <div q-skeleton-overlay [loading]="true">
+                <button type="button" (click)="clicks.set(clicks() + 1)">
+                  Save
+                </button>
+              </div>
+            </div>
+            <button type="button">After</button>
+            <output>Clicks: {{ clicks() }}</output>
+          `,
+        })
+        class TestComponent {
+          readonly clicks = signal(0)
+        }
+
+        await render(TestComponent)
+
+        await expectContentBlocked()
+      })
+
+      test("follows the nearest provider when a provider that isn't loading is nested in a loading one", async () => {
+        @Component({
+          imports: [SkeletonModule],
+          template: `
+            <button type="button">Before</button>
+            <div q-skeleton-overlay-provider [loading]="true">
+              <div q-skeleton-overlay-provider [loading]="false">
+                <div q-skeleton-overlay>
+                  <button type="button" (click)="clicks.set(clicks() + 1)">
+                    Save
+                  </button>
+                </div>
+              </div>
+            </div>
+            <button type="button">After</button>
+            <output>Clicks: {{ clicks() }}</output>
+          `,
+        })
+        class TestComponent {
+          readonly clicks = signal(0)
+        }
+
+        await render(TestComponent)
+
+        await expectContentInteractive()
+      })
+
+      test("follows the nearest provider when a loading provider is nested in one that isn't loading", async () => {
+        @Component({
+          imports: [SkeletonModule],
+          template: `
+            <button type="button">Before</button>
+            <div q-skeleton-overlay-provider [loading]="false">
+              <div q-skeleton-overlay-provider [loading]="true">
+                <div q-skeleton-overlay>
+                  <button type="button" (click)="clicks.set(clicks() + 1)">
+                    Save
+                  </button>
+                </div>
+              </div>
+            </div>
+            <button type="button">After</button>
+            <output>Clicks: {{ clicks() }}</output>
+          `,
+        })
+        class TestComponent {
+          readonly clicks = signal(0)
+        }
+
+        await render(TestComponent)
+
+        await expectContentBlocked()
+      })
+
+      test("follows the outer provider when a nested provider has no loading input", async () => {
+        @Component({
+          imports: [SkeletonModule],
+          template: `
+            <button type="button">Before</button>
+            <div q-skeleton-overlay-provider [loading]="false">
+              <div q-skeleton-overlay-provider>
+                <div q-skeleton-overlay>
+                  <button type="button" (click)="clicks.set(clicks() + 1)">
+                    Save
+                  </button>
+                </div>
+              </div>
+            </div>
+            <button type="button">After</button>
+            <output>Clicks: {{ clicks() }}</output>
+          `,
+        })
+        class TestComponent {
+          readonly clicks = signal(0)
+        }
+
+        await render(TestComponent)
+
+        await expectContentInteractive()
+      })
+
+      test("unblocks the content when the loading of a provider on an ng-container finishes", async () => {
+        @Component({
+          imports: [SkeletonModule],
+          template: `
+            <button type="button">Before</button>
+            <ng-container q-skeleton-overlay-provider [loading]="loading()">
+              <div q-skeleton-overlay>
+                <button type="button" (click)="clicks.set(clicks() + 1)">
+                  Save
+                </button>
+              </div>
+            </ng-container>
+            <button type="button">After</button>
+            <output>Clicks: {{ clicks() }}</output>
+            <button type="button" (click)="loading.set(false)">
+              Finish loading
+            </button>
+          `,
+        })
+        class TestComponent {
+          readonly clicks = signal(0)
+          readonly loading = signal(true)
+        }
+
+        await render(TestComponent)
+        await expectContentBlocked()
+
+        await page.getByRole("button", {name: "Finish loading"}).click()
+
+        await expectContentInteractive()
+      })
     })
   })
 
