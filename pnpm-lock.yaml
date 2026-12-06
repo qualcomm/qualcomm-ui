@@ -342,8 +342,8 @@ catalogs:
       specifier: 4.18.1
       version: 4.18.1
     minimatch:
-      specifier: 11.0.8
-      version: 11.0.8
+      specifier: 11.0.10
+      version: 11.0.10
     ng-packagr:
       specifier: 21.2.0
       version: 21.2.0
@@ -884,7 +884,7 @@ importers:
         version: 4.18.1
       minimatch:
         specifier: 'catalog:'
-        version: 11.0.8
+        version: 11.0.10
       npm-run-all2:
         specifier: 'catalog:'
         version: 8.0.4
@@ -2333,7 +2333,7 @@ importers:
         version: 0.569.0(react@19.2.4)
       minimatch:
         specifier: 'catalog:'
-        version: 11.0.8
+        version: 11.0.10
       morgan:
         specifier: ^1.10.0
         version: 1.11.0(supports-color@10.2.2)
@@ -2649,7 +2649,7 @@ importers:
         version: 0.569.0(react@19.2.4)
       minimatch:
         specifier: 'catalog:'
-        version: 11.0.8
+        version: 11.0.10
       morgan:
         specifier: ^1.10.0
         version: 1.11.0(supports-color@10.2.2)
@@ -2899,7 +2899,7 @@ importers:
         version: 0.569.0(react@19.2.4)
       minimatch:
         specifier: 'catalog:'
-        version: 11.0.8
+        version: 11.0.10
       morgan:
         specifier: ^1.10.0
         version: 1.11.0(supports-color@10.2.2)
@@ -3318,7 +3318,7 @@ importers:
         version: 0.569.0(react@19.2.4)
       minimatch:
         specifier: 'catalog:'
-        version: 11.0.8
+        version: 11.0.10
       morgan:
         specifier: ^1.10.0
         version: 1.11.0(supports-color@10.2.2)
@@ -3559,7 +3559,7 @@ importers:
         version: 0.569.0(react@19.2.4)
       minimatch:
         specifier: 'catalog:'
-        version: 11.0.8
+        version: 11.0.10
       morgan:
         specifier: ^1.10.0
         version: 1.11.0(supports-color@10.2.2)
@@ -4500,7 +4500,7 @@ importers:
         version: 19.2.3(@types/react@19.2.7)
       minimatch:
         specifier: 'catalog:'
-        version: 11.0.8
+        version: 11.0.10
       npm-run-all2:
         specifier: 'catalog:'
         version: 8.0.4
@@ -14106,8 +14106,8 @@ packages:
     resolution: {integrity: sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==}
     engines: {node: 18 || 20 || >=22}
 
-  minimatch@11.0.8:
-    resolution: {integrity: sha512-nFQuYSTVrGvysVBps5Ih+0BdnYFN/Cj3C816r6+p7yK+FHrVLGE4O4N9AFwykrlNlvM2HYt+Rad1Uiro6h88Ig==}
+  minimatch@11.0.10:
+    resolution: {integrity: sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==}
     engines: {node: 20 || >=22}
 
   minimatch@3.1.5:
@@ -26489,7 +26489,7 @@ snapshots:
 
   glob@14.0.6:
     dependencies:
-      minimatch: 11.0.8
+      minimatch: 11.0.10
       minipass: 7.1.3
       path-scurry: 3.0.0
 
@@ -28444,7 +28444,7 @@ snapshots:
     dependencies:
       brace-expansion: 5.0.9
 
-  minimatch@11.0.8:
+  minimatch@11.0.10:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
       brace-expansion: 5.0.12
