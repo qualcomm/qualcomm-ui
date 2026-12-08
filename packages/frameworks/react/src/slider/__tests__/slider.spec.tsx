@@ -1351,6 +1351,21 @@ const formTests: MultiComponentTestCase[] = [
     composite: () => <CompositeSlider defaultValue={[50]} name="volume" />,
     simple: () => <SimpleSlider defaultValue={[50]} name="volume" />,
     testCase(component) {
+      test(`form: onChange fires when a thumb moves — ${component.name}`, async () => {
+        const onChange = vi.fn()
+        await render(<form onChange={onChange}>{component()}</form>)
+
+        await focusSliderThumb()
+        await userEvent.keyboard("{ArrowRight}")
+
+        await expect.poll(() => onChange).toHaveBeenCalled()
+      })
+    },
+  },
+  {
+    composite: () => <CompositeSlider defaultValue={[50]} name="volume" />,
+    simple: () => <SimpleSlider defaultValue={[50]} name="volume" />,
+    testCase(component) {
       test(`form: single name single thumb — ${component.name}`, async () => {
         await render(
           <form data-test-id="form" onSubmit={handleFormSubmit}>
