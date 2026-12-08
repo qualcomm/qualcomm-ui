@@ -839,6 +839,9 @@ importers:
       uuid:
         specifier: ^14.0.0
         version: 14.0.1
+      yaml:
+        specifier: ^2.9.0
+        version: 2.9.0
     devDependencies:
       '@qualcomm-ui/cli':
         specifier: 'catalog:'

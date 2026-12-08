@@ -31,6 +31,18 @@ describe("remote OpenAPI specs", () => {
         res.writeHead(404).end()
         return
       }
+      if (req.url === "/spec.yaml") {
+        res.setHeader("Content-Type", "text/plain")
+        res.end(
+          "openapi: 3.1.0\ninfo:\n  title: Remote\n  version: 1.0.0\npaths: {}\n",
+        )
+        return
+      }
+      if (req.url === "/broken.json") {
+        res.setHeader("Content-Type", "application/json")
+        res.end('{"openapi": "3.1.0",}')
+        return
+      }
       res.setHeader("Content-Type", "application/json")
       res.end(JSON.stringify(spec))
     })
@@ -82,6 +94,22 @@ describe("remote OpenAPI specs", () => {
     await prefetchRemoteSpecs([file])
     vi.restoreAllMocks()
     expect(fetchCount()).toBe(2)
+  })
+
+  test("loads a YAML spec whatever its content type", async () => {
+    const url = `${origin}/spec.yaml`
+    await prefetchRemoteSpecs([await writeMdx("yaml.mdx", url)])
+
+    expect(loadOpenApiSpec(url)).toMatchObject({info: spec.info})
+  })
+
+  test("reports a spec that can't be parsed as a parse error, not a fetch error", async () => {
+    const url = `${origin}/broken.json`
+    await prefetchRemoteSpecs([await writeMdx("broken.mdx", url)])
+
+    expect(() => loadOpenApiSpec(url)).toThrow(
+      new RegExp(`^${url.replaceAll(".", "\\.")} is not valid JSON: `),
+    )
   })
 
   test("skips MDX files that vanished since they were listed", async () => {

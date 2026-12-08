@@ -42,6 +42,17 @@ describe("processOpenApiSpec", () => {
     expect(second.operations[0].details.summary).toBe("List all the pets")
   })
 
+  test("loads a YAML spec", async () => {
+    await writeFile(
+      join(directory, "pets.yaml"),
+      "openapi: 3.1.0\ninfo:\n  title: Pets\n  version: 1.0.0\npaths:\n  /pets:\n    get:\n      summary: List pets\n",
+    )
+    expect(
+      processOpenApiSpec(join(directory, "pets.yaml")).operations[0].details
+        .summary,
+    ).toBe("List pets")
+  })
+
   test("doesn't cache a spec that failed to load", async () => {
     await writeFile(join(directory, "broken.json"), "{")
     expect(() => processOpenApiSpec(join(directory, "broken.json"))).toThrow()

@@ -9,6 +9,7 @@ import {dirname, resolve} from "node:path"
 import {fixPath} from "../path-utils.js"
 
 import type {OpenApiDocument} from "./get-operations.js"
+import {parseSpec} from "./parse-spec.js"
 import {getRemoteSpec, isRemoteSpec} from "./remote-specs.js"
 
 /**
@@ -30,11 +31,7 @@ function readLocalSpec(source: string): unknown {
     }
     throw error
   }
-  try {
-    return JSON.parse(contents)
-  } catch (error) {
-    throw new Error(`${source} is not valid JSON: ${(error as Error).message}`)
-  }
+  return parseSpec(source, contents)
 }
 
 /**

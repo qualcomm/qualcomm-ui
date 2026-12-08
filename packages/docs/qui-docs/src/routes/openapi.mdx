@@ -162,6 +162,7 @@ Operations follow their intro page. An intro page excluded from the knowledge ex
 
 ## Supported Specs and Limits
 
+- Specs can be JSON or YAML. The format is detected from the content: a spec that starts with `{` is parsed as JSON, anything else as YAML.
 - Swagger 2.0 and OpenAPI 3.x specs are upgraded to OpenAPI 3.2 on load. A warning lists anything that can't be upgraded losslessly.
 - Local `$ref`s (`#/...`) are inlined. Refs to other files are left as is.
 - A spec that fails to load fails the production build. The dev server logs a warning and renders the intro page with an empty API sidebar.

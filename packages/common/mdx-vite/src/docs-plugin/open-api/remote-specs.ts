@@ -5,6 +5,8 @@ import {readFile} from "node:fs/promises"
 
 import {parseFrontmatterYaml} from "../markdown/markdown-file-reader.js"
 
+import {parseSpec} from "./parse-spec.js"
+
 const remoteSpecs = new Map<string, unknown>()
 const fetchErrors = new Map<string, {error: Error; failedAt: number}>()
 
@@ -66,13 +68,13 @@ export async function prefetchRemoteSpecs(files: string[]): Promise<void> {
  * that references the spec. Failed specs are retried after `retryDelay`.
  */
 async function fetchSpec(url: string): Promise<void> {
+  let contents: string
   try {
     const response = await fetch(url, {signal: AbortSignal.timeout(30_000)})
     if (!response.ok) {
       throw new Error(`${response.status} ${response.statusText}`)
     }
-    remoteSpecs.set(url, await response.json())
-    fetchErrors.delete(url)
+    contents = await response.text()
   } catch (error) {
     const cause = (error as Error).cause as Error | undefined
     fetchErrors.set(url, {
@@ -81,5 +83,12 @@ async function fetchSpec(url: string): Promise<void> {
       ),
       failedAt: Date.now(),
     })
+    return
+  }
+  try {
+    remoteSpecs.set(url, parseSpec(url, contents))
+    fetchErrors.delete(url)
+  } catch (error) {
+    fetchErrors.set(url, {error: error as Error, failedAt: Date.now()})
   }
 }
