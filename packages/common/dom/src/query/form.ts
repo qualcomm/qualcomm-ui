@@ -57,6 +57,20 @@ export function setElementValue(
   el.setAttribute(property, value)
 }
 
+/**
+ * Like {@link setElementValue}, but React's value tracker sees the write.
+ */
+export function syncElementValue(
+  el: HTMLElementWithValue | null,
+  value: string,
+): void {
+  if (!el) {
+    return
+  }
+  el.value = value
+  el.setAttribute("value", value)
+}
+
 export function setElementChecked(
   el: HTMLInputElement | null,
   checked: boolean,
