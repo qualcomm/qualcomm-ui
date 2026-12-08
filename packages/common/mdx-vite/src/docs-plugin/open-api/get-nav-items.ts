@@ -44,8 +44,45 @@ function toNavItem(
 }
 
 /**
+ * Maps each tag to its `parent`. A parent that isn't a declared tag, or a cycle,
+ * leaves the tag at the top level.
+ */
+function getParents(tags: TagObject[]): Map<string, string> {
+  const names = new Set(tags.map((tag) => tag.name))
+  const parents = new Map<string, string>()
+  for (const tag of tags) {
+    if (tag.parent && tag.parent !== tag.name && names.has(tag.parent)) {
+      parents.set(tag.name, tag.parent)
+    }
+  }
+  const cyclic = [...parents.keys()].filter((name) => {
+    const seen = new Set<string>()
+    for (
+      let current = parents.get(name);
+      current;
+      current = parents.get(current)
+    ) {
+      if (current === name) {
+        return true
+      }
+      if (seen.has(current)) {
+        return false
+      }
+      seen.add(current)
+    }
+    return false
+  })
+  for (const name of cyclic) {
+    parents.delete(name)
+  }
+  return parents
+}
+
+/**
  * Builds the sidebar of an API: the intro page, untagged operations, then one
- * collapsible section per tag. Declared tags come first, in spec order. An
+ * collapsible section per tag. Declared tags come first, in spec order. A tag
+ * with a `parent` is nested in its parent's section, after the parent's own
+ * operations. Tags of the `badge` and `audience` kinds get no section. An
  * operation with several tags is listed under each one.
  */
 export function getOpenApiNavItems(
@@ -54,14 +91,60 @@ export function getOpenApiNavItems(
   tags: TagObject[] = [],
   {expanded = false}: OpenApiNavOptions = {},
 ): NavItem[] {
+  const navTags = tags.filter(
+    (tag) => tag.kind !== "badge" && tag.kind !== "audience",
+  )
+  const hidden = new Set(
+    tags.filter((tag) => !navTags.includes(tag)).map((tag) => tag.name),
+  )
   const tagNames = [
     ...new Set([
-      ...tags.map((tag) => tag.name),
+      ...navTags.map((tag) => tag.name),
       ...operations.flatMap((operation) => operation.tags),
     ]),
-  ]
+  ].filter((name) => !hidden.has(name))
 
-  const items: NavItem[] = [
+  const parents = getParents(navTags)
+  const children = new Map<string | undefined, string[]>()
+  for (const name of tagNames) {
+    const parent = parents.get(name)
+    children.set(parent, [...(children.get(parent) ?? []), name])
+  }
+
+  function toSection(
+    name: string,
+    depth: number,
+    parentTitle?: string,
+  ): NavItem | undefined {
+    const title = getTagTitle(name, tags)
+    const items = [
+      ...operations
+        .filter((operation) => operation.tags.includes(name))
+        .map((operation) => ({
+          ...toNavItem(intro, operation, `${name}/`, depth + 1),
+          group: title,
+        })),
+      ...(children.get(name) ?? []).flatMap(
+        (child) => toSection(child, depth + 1, title) ?? [],
+      ),
+    ]
+    if (!items.length) {
+      return undefined
+    }
+    // Tag-prefixed ids keep multi-tag operations unique. The sidebar filter
+    // matches an operation by its own or an ancestor's `group`.
+    return {
+      depth,
+      expanded,
+      group: parentTitle,
+      id: `tag:${name}`,
+      items,
+      pathSegments: [],
+      title,
+    }
+  }
+
+  return [
     {
       depth: 1,
       id: intro.pathname,
@@ -70,32 +153,12 @@ export function getOpenApiNavItems(
       title: intro.title,
     },
     ...operations
-      .filter((operation) => !operation.tags.length)
+      .filter(
+        (operation) => !operation.tags.some((name) => tagNames.includes(name)),
+      )
       .map((operation) => toNavItem(intro, operation, "", 1)),
+    ...(children.get(undefined) ?? []).flatMap(
+      (name) => toSection(name, 1) ?? [],
+    ),
   ]
-
-  for (const name of tagNames) {
-    const tagged = operations.filter((operation) =>
-      operation.tags.includes(name),
-    )
-    if (!tagged.length) {
-      continue
-    }
-    const title = getTagTitle(name, tags)
-    items.push({
-      depth: 1,
-      expanded,
-      id: `tag:${name}`,
-      // Tag-prefixed ids keep multi-tag operations unique in the tree. `group`
-      // lets the sidebar filter match an operation by its tag's title.
-      items: tagged.map((operation) => ({
-        ...toNavItem(intro, operation, `${name}/`, 2),
-        group: title,
-      })),
-      pathSegments: [],
-      title,
-    })
-  }
-
-  return items
 }

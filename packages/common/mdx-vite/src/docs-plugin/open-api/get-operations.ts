@@ -24,7 +24,9 @@ interface OperationObject {
 }
 
 export interface TagObject {
+  kind?: string
   name: string
+  parent?: string
   summary?: string
   "x-displayName"?: string
 }

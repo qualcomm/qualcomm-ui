@@ -101,6 +101,25 @@ describe("OpenAPI page indexing", () => {
     })
   })
 
+  test.each(["3.1.0", "3.2.0"])(
+    "nests the tags of x-tagGroups under their group in an OpenAPI %s spec",
+    async (openapi) => {
+      const grouped = JSON.stringify({
+        ...spec,
+        openapi,
+        paths: {"/pets": {get: {operationId: "listPets", tags: ["pets"]}}},
+        tags: [{name: "pets"}],
+        "x-tagGroups": [{name: "Animals", tags: ["pets"]}],
+      })
+      const [, section] =
+        (await indexApiPage("", grouped)).openApiNav?.["/api"] ?? []
+      expect(section).toMatchObject({
+        items: [{items: [{pathname: "/api/listPets"}], title: "pets"}],
+        title: "Animals",
+      })
+    },
+  )
+
   test("adds a knowledge section per operation", async () => {
     const {sections} = await indexApiPage()
     const operations = sections.filter((section) =>

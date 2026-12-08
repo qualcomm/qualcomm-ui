@@ -124,8 +124,14 @@ On an API page, the sidebar lists:
 1. The intro page.
 2. Operations without tags.
 3. One collapsible section per tag. Tags declared in the spec's `tags` array come first, in spec order. An operation with several tags appears under each one.
+   - A tag with a `parent` (OpenAPI 3.2) is nested in its parent's section, after the parent's own operations. Nesting can go several levels deep.
+   - A `parent` that names no declared tag, or that forms a cycle, is ignored. The tag stays at the top level.
+   - With `x-tagGroups`, each group becomes a section containing its tags. Tags in no group stay at the top level.
+   - Ambiguous `x-tagGroups`, such as a tag listed in two groups or a group named like an existing tag, are ignored. All tags stay at the top level.
+   - Tags whose `kind` is `badge` or `audience` get no section. An operation with only such tags is listed with the operations without tags.
+   - A section with no operations, nested sections included, is not shown.
 
-Each entry shows the operation's HTTP method and its `summary`, or its path when the operation has no `summary`. A tag section's title is the tag's `x-displayName`, then its `summary`, then its name.
+Each entry shows the operation's HTTP method and its `summary`, or its path when the operation has no `summary`. A tag section's title is the tag's `x-displayName`, then its `summary`, then its name. The sidebar filter also matches an operation by the title of any tag section that contains it.
 
 ## Operation Pages
 

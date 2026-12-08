@@ -2,13 +2,14 @@
 // SPDX-License-Identifier: BSD-3-Clause-Clear
 
 import {upgrade} from "@scalar/openapi-upgrader"
+import {upgradeFromThreeOneToThreeTwo} from "@scalar/openapi-upgrader/3.1-to-3.2"
 import chalk from "chalk"
 import {readFileSync} from "node:fs"
 import {dirname, resolve} from "node:path"
 
 import {fixPath} from "../path-utils.js"
 
-import type {OpenApiDocument} from "./get-operations.js"
+import {getOperations, type OpenApiDocument} from "./get-operations.js"
 import {parseSpec} from "./parse-spec.js"
 import {getRemoteSpec, isRemoteSpec} from "./remote-specs.js"
 
@@ -32,6 +33,28 @@ function readLocalSpec(source: string): unknown {
     throw error
   }
   return parseSpec(source, contents)
+}
+
+/**
+ * The upgrader converts `x-tagGroups` into `parent` tags only from 3.1.
+ * Upgrading a stub of the tags does it for 3.2 specs too, without migrating the
+ * rest of the spec. A no-op once converted.
+ */
+function applyTagGroups(spec: OpenApiDocument): OpenApiDocument {
+  const tagGroups = (spec as Record<string, unknown>)["x-tagGroups"]
+  if (!Array.isArray(tagGroups)) {
+    return spec
+  }
+  const operationTags = getOperations(spec).flatMap(
+    (operation) => operation.tags,
+  )
+  const {tags} = upgradeFromThreeOneToThreeTwo({
+    openapi: "3.1.0",
+    paths: {"/": {get: {tags: [...new Set(operationTags)]}}},
+    tags: spec.tags,
+    "x-tagGroups": tagGroups,
+  }) as OpenApiDocument
+  return {...spec, tags}
 }
 
 /**
@@ -59,7 +82,7 @@ export function loadOpenApiSpec(source: string): OpenApiDocument {
     onIncompatible: "collect",
   })
   if (!diagnostics.length) {
-    return document as OpenApiDocument
+    return applyTagGroups(document as OpenApiDocument)
   }
 
   console.warn(
@@ -69,5 +92,7 @@ export function loadOpenApiSpec(source: string): OpenApiDocument {
     console.warn(`- ${diagnostic.message}`)
   }
   // With diagnostics, "collect" falls back to 3.1; "ignore" still yields 3.2.
-  return upgrade(raw, "3.2", {onIncompatible: "ignore"}) as OpenApiDocument
+  return applyTagGroups(
+    upgrade(raw, "3.2", {onIncompatible: "ignore"}) as OpenApiDocument,
+  )
 }
