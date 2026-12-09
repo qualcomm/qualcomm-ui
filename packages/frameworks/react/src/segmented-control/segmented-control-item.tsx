@@ -11,7 +11,7 @@ import {
 import {SegmentedControlItemText} from "./segmented-control-item-text.js"
 
 /**
- * @deprecated in next-release, migrate to `SegmentGroupItemProps` from
+ * @deprecated in 2.6.0, migrate to `SegmentGroupItemProps` from
  * `@qualcomm-ui/react/segment-group`
  */
 export interface SegmentedControlItemProps extends SegmentedControlItemRootProps {

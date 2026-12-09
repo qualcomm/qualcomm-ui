@@ -1,5 +1,21 @@
 # @qualcomm-ui/codemod Changelog
 
+## 1.7.0
+
+Dec 9th, 2026
+
+### Features
+
+* add SegmentedControl codemod ([1b53273](https://github.com/qualcomm/qualcomm-ui/commit/1b53273))
+
+### Code Refactoring
+
+* share angular template and decorator helpers between codemods ([be9b0bd](https://github.com/qualcomm/qualcomm-ui/commit/be9b0bd))
+
+### Tests
+
+* cover the SegmentedControl codemods ([de69228](https://github.com/qualcomm/qualcomm-ui/commit/de69228))
+
 ## 1.6.0
 
 Dec 1st, 2026

@@ -36,7 +36,7 @@ import type {Explicit} from "@qualcomm-ui/utils/guard"
 import {SegmentedControlContextService} from "./segmented-control-context.service"
 
 /**
- * @deprecated in next-release, migrate to `CoreRadioGroupDirective` from
+ * @deprecated in 3.8.1, migrate to `CoreRadioGroupDirective` from
  * `@qualcomm-ui/angular-core/radio`
  */
 @Directive()

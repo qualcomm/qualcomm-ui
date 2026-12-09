@@ -1,5 +1,31 @@
 # @qualcomm-ui/react Changelog
 
+## 2.6.0
+
+Dec 9th, 2026
+
+### Features
+
+* [segment-group]: add segment group component ([ac9bc19](https://github.com/qualcomm/qualcomm-ui/commit/ac9bc19))
+* [skeleton]: add skeleton component ([9407ea0](https://github.com/qualcomm/qualcomm-ui/commit/9407ea0))
+
+### Tests
+
+* [skeleton]: cover the angular and react components ([65e04a8](https://github.com/qualcomm/qualcomm-ui/commit/65e04a8))
+* [segment-group]: cover the angular and react components ([470e215](https://github.com/qualcomm/qualcomm-ui/commit/470e215))
+* [radio]: cover form integration and controlled value ([7cac3f1](https://github.com/qualcomm/qualcomm-ui/commit/7cac3f1))
+
+### Miscellaneous Chores
+
+* [segmented-control]: deprecate in favor of segment group ([c6ad561](https://github.com/qualcomm/qualcomm-ui/commit/c6ad561))
+* keep namespace exports tree-shakable in library builds ([663cfb7](https://github.com/qualcomm/qualcomm-ui/commit/663cfb7))
+
+### Dependency Updates
+
+* [@qualcomm-ui/core 1.16.3](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1163)
+* [@qualcomm-ui/qds-core 2.4.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#240)
+* [@qualcomm-ui/react-core 1.13.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#1131)
+
 ## 2.5.0
 
 Dec 2nd, 2026

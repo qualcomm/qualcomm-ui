@@ -22,7 +22,7 @@ interface Part<P extends PartName> extends AnatomyPart<"segmentedControl", P> {}
 export type SegmentedControlOrientation = "horizontal" | "vertical"
 
 /**
- * @deprecated in next-release, migrate to `RadioApiProps` from `@qualcomm-ui/core/radio`
+ * @deprecated in 1.16.3, migrate to `RadioApiProps` from `@qualcomm-ui/core/radio`
  */
 export interface SegmentedControlApiProps extends DirectionProperty {
   /**
@@ -130,7 +130,7 @@ export interface SegmentedControlItemBindings {
 }
 
 /**
- * @deprecated in next-release, migrate to `RadioApi` from `@qualcomm-ui/core/radio`
+ * @deprecated in 1.16.3, migrate to `RadioApi` from `@qualcomm-ui/core/radio`
  */
 export interface SegmentedControlApi {
   defaultValue: string[] | null | undefined

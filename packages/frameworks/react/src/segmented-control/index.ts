@@ -38,7 +38,7 @@ interface SegmentedControlComponent {
 }
 
 /**
- * @deprecated in next-release, migrate to `SegmentGroup` from
+ * @deprecated in 2.6.0, migrate to `SegmentGroup` from
  * `@qualcomm-ui/react/segment-group`
  */
 export const SegmentedControl: SegmentedControlComponent = {

@@ -1,5 +1,17 @@
 # @qualcomm-ui/dom Changelog
 
+## 1.4.0
+
+Dec 9th, 2026
+
+### Features
+
+* [form]: add syncElementValue for state-driven input writes ([15f23ae](https://github.com/qualcomm/qualcomm-ui/commit/15f23aeb2))
+
+### Bug Fixes
+
+* [radio]: restore defaultValue on reset for groups linked by `form` ([3406e08](https://github.com/qualcomm/qualcomm-ui/commit/3406e08))
+
 ## 1.3.6
 
 Dec 1st, 2026
