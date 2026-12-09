@@ -82,6 +82,7 @@ export class Home {
     {name: "Select", path: "/select"},
     {name: "Segmented Control", path: "/segmented-control"},
     {name: "Side Nav", path: "/side-nav"},
+    {name: "Skeleton", path: "/skeleton"},
     {name: "Slider", path: "/slider"},
     {name: "Stepper", path: "/stepper"},
     {name: "Switch", path: "/switch"},
