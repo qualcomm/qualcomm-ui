@@ -82,11 +82,6 @@ Never write:
 There are several things to consider. First, you'll want to think about server query time and cost. You should also consider the fetch payload size. Finally, don't forget about client memory consumption.
 ```
 
-## Code Examples
-
-- Minimal explanation. Let code demonstrate behavior.
-- Before a demo, put the context it depends on in a short paragraph, then list what each key piece of the demo does. Don't walk the reader through wiring that the demo code already shows.
-
 ## Notes and Callouts
 
 Use sparingly. State facts only.
@@ -111,23 +106,22 @@ Write:
 
 ## Technical Accuracy
 
-- State actual capabilities
 - Mark uncertain information as "Uncertain"
 - Separate facts from recommendations
-- Use precise technical terms
-- No approximations unless marked as such
 
 ## Structure
 
-Organize by function, not narrative:
-1. What it does (1-2 sentences if needed)
+Organize by function, not narrative. Always focus on the use case:
+1. What it does (1-2 sentences only if needed)
 2. When to use it
-3. What the demo contains, followed by the demo or code
-4. Configuration options
-5. Advanced usage
-6. API reference
+3. Do not restate implementation details
 
 Skip sections that add no information.
+
+### Code Examples
+
+- Minimal explanation. Let code demonstrate behavior.
+- Before a demo, put the context it depends on in a short paragraph, then list what each key piece of the demo does. Don't walk the reader through wiring that the demo code already shows.
 
 ## What Not to Do
 
