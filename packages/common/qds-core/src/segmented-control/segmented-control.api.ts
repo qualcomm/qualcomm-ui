@@ -15,7 +15,7 @@ import type {
 } from "./segmented-control.types.js"
 
 /**
- * @deprecated in next-release, migrate to `createQdsSegmentGroupApi` from
+ * @deprecated in 2.4.0, migrate to `createQdsSegmentGroupApi` from
  * `@qualcomm-ui/qds-core/segment-group`
  */
 export function createQdsSegmentedControlApi(

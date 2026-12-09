@@ -1,5 +1,22 @@
 # @qualcomm-ui/qds-core Changelog
 
+## 2.4.0
+
+Dec 9th, 2026
+
+### Features
+
+* [segment-group]: add segment group component ([ac9bc19](https://github.com/qualcomm/qualcomm-ui/commit/ac9bc19))
+* [skeleton]: add skeleton component ([9407ea0](https://github.com/qualcomm/qualcomm-ui/commit/9407ea0))
+
+### Miscellaneous Chores
+
+* [segmented-control]: deprecate in favor of segment group ([c6ad561](https://github.com/qualcomm/qualcomm-ui/commit/c6ad561))
+
+### Dependency Updates
+
+* [@qualcomm-ui/core 1.16.3](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1163)
+
 ## 2.3.1
 
 Dec 2nd, 2026

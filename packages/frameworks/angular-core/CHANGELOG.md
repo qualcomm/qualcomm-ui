@@ -1,5 +1,28 @@
 # @qualcomm-ui/angular-core Changelog
 
+## 3.8.1
+
+Dec 9th, 2026
+
+### Bug Fixes
+
+* [radio]: let valueChanges subscribers override the selected value ([1ba7019](https://github.com/qualcomm/qualcomm-ui/commit/1ba7019))
+* [machine]: keep the selected radio checked during hydration ([d218e31](https://github.com/qualcomm/qualcomm-ui/commit/d218e31))
+
+### Code Refactoring
+
+* [radio]: let subclasses override the default orientation ([a370b53](https://github.com/qualcomm/qualcomm-ui/commit/a370b53))
+
+### Miscellaneous Chores
+
+* [segmented-control]: deprecate in favor of segment group ([c6ad561](https://github.com/qualcomm/qualcomm-ui/commit/c6ad561))
+* replace the analog vitest tsconfig with the spec tsconfig ([83c1b1d](https://github.com/qualcomm/qualcomm-ui/commit/83c1b1d))
+
+### Dependency Updates
+
+* [@qualcomm-ui/core 1.16.3](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1163)
+* [@qualcomm-ui/dom 1.4.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#140)
+
 ## 3.8.0
 
 Dec 2nd, 2026

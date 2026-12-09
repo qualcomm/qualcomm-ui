@@ -24,7 +24,7 @@ import {
 } from "./qds-segmented-control-context.service"
 
 /**
- * @deprecated in next-release, migrate to `<fieldset q-segment-group>`
+ * @deprecated in 4.5.0, migrate to `<fieldset q-segment-group>`
  */
 @Directive({
   providers: [

@@ -30,7 +30,7 @@ import type {Booleanish} from "@qualcomm-ui/utils/coercion"
 import {useSegmentedControlContext} from "./segmented-control-context.service"
 
 /**
- * @deprecated in next-release, migrate to `CoreRadioRootDirective` from
+ * @deprecated in 3.8.1, migrate to `CoreRadioRootDirective` from
  * `@qualcomm-ui/angular-core/radio`
  */
 @Directive()

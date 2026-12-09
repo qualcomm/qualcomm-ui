@@ -12,7 +12,7 @@ import {SegmentedControlItemComponent} from "./segmented-control-item.component"
 import {SegmentedControlDirective} from "./segmented-control.directive"
 
 /**
- * @deprecated in next-release, migrate to `SegmentGroupModule` from
+ * @deprecated in 4.5.0, migrate to `SegmentGroupModule` from
  * `@qualcomm-ui/angular/segment-group`
  */
 @NgModule({
