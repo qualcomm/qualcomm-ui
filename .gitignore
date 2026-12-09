@@ -114,6 +114,8 @@ packages/**/.vitest-attachments
 .idea/*
 !.idea/externalDependencies.xml
 !.idea/bookmarks.json
+!.idea/inspectionProfiles
+!.idea/scopes
 .webstorm/backup
 .ai
 

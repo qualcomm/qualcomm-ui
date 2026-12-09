@@ -37,6 +37,7 @@
 | [Segment Group](/components/segment-group)             | Presents a linear set of mutually exclusive options. | |
 | [Select](/components/select)                           | Lets users choose one option from a list. | |
 | [Side Nav](/components/side-nav)                       | Provides persistent navigation through major application sections. | |
+| [Skeleton](/components/skeleton)                       | Shows a placeholder for content that is still loading. | |
 | [Slider](/components/slider)                           | Lets users select values by dragging along a track. | |
 | [Stepper](/components/stepper)                         | Visualizes a group of connected actions or the order of a workflow. | |
 | [Switch](/components/switch)                           | Toggles between two states, like on and off. | |

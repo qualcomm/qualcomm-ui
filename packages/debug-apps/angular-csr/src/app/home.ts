@@ -68,6 +68,7 @@ export class Home {
     {name: "Segment Group", path: "/segment-group"},
     {name: "Select", path: "/select"},
     {name: "Segmented Control", path: "/segmented-control"},
+    {name: "Skeleton", path: "/skeleton"},
     {name: "Slider", path: "/slider"},
     {name: "Switch", path: "/switch"},
     {name: "Tabs", path: "/tabs"},

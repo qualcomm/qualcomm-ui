@@ -228,6 +228,13 @@ export const componentList: UiComponent[] = [
     url: "/components/side-nav",
   },
   {
+    description:
+      "A skeleton shows a placeholder for content that is still loading.",
+    fileName: "skeleton.svg",
+    name: "Skeleton",
+    url: "/components/skeleton",
+  },
+  {
     description: "A slider lets users select values by dragging along a track.",
     fileName: "slider.svg",
     name: "Slider",

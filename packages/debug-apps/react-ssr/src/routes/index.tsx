@@ -35,6 +35,7 @@ const components = [
   "segmented-control",
   "select",
   "side-nav",
+  "skeleton",
   "slider",
   "stepper",
   "switch",
