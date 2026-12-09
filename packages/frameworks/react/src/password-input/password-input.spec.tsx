@@ -603,6 +603,56 @@ const controlledStateTests: MultiComponentTestCase[] = [
   {
     composite() {
       const TestComponent = () => {
+        const [value, setValue] = useState("")
+        return (
+          <div>
+            <PasswordInput.Root onValueChange={setValue} value={value}>
+              <PasswordInput.Label>{demoLabel}</PasswordInput.Label>
+              <PasswordInput.InputGroup>
+                <PasswordInput.Input placeholder={demoPlaceholder} />
+                <PasswordInput.VisibilityTrigger />
+              </PasswordInput.InputGroup>
+            </PasswordInput.Root>
+            <button onClick={() => setValue("preset")}>Set value</button>
+            <output>{value}</output>
+          </div>
+        )
+      }
+      return <TestComponent />
+    },
+    simple() {
+      const TestComponent = () => {
+        const [value, setValue] = useState("")
+        return (
+          <div>
+            <PasswordInput
+              label={demoLabel}
+              onValueChange={setValue}
+              placeholder={demoPlaceholder}
+              value={value}
+            />
+            <button onClick={() => setValue("preset")}>Set value</button>
+            <output>{value}</output>
+          </div>
+        )
+      }
+      return <TestComponent />
+    },
+    testCase: (getComponent) => {
+      test("Clearing a value set by the parent reports the empty value", async () => {
+        await render(getComponent())
+        const input = page.getByLabelText(demoLabel)
+        await userEvent.click(page.getByRole("button", {name: "Set value"}))
+        await expect.element(input).toHaveValue("preset")
+        await userEvent.clear(input)
+        await expect.element(input).toHaveValue("")
+        await expect.element(page.getByRole("status")).toHaveTextContent("")
+      })
+    },
+  },
+  {
+    composite() {
+      const TestComponent = () => {
         const [focused, setFocused] = useState(false)
         return (
           <div>
