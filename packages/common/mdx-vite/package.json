@@ -23,6 +23,11 @@
     "./angular-demo-plugin": {
       "types": "./dist/angular-demo-plugin/virtual.d.ts"
     },
+    "./open-api-proxy": {
+      "types": "./dist/open-api-proxy/index.d.ts",
+      "import": "./dist/open-api-proxy.js",
+      "default": "./dist/open-api-proxy.js"
+    },
     "./docs-plugin": {
       "types": "./dist/docs-plugin/virtual.d.ts"
     },

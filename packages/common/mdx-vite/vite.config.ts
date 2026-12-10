@@ -25,6 +25,7 @@ export default defineConfig({
       entry: {
         cli: "./src/cli.ts",
         index: "./src/index.ts",
+        "open-api-proxy": "./src/open-api-proxy/index.ts",
       },
       formats: ["es"],
     },
