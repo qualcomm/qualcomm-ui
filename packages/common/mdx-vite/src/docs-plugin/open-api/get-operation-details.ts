@@ -10,13 +10,50 @@ interface ParameterObject {
 }
 
 /**
+ * A security scheme an operation requires, with its Security Scheme Object.
+ * `scheme` is `null` when the spec doesn't define a scheme by that name.
+ */
+export interface OpenApiSecuritySchemeUse {
+  name: string
+  scheme: Record<string, unknown> | null
+  scopes: string[]
+}
+
+/**
  * The full operation for its page: spec fields with refs inlined, path-level
  * parameters merged in, and the spec's servers attached.
  */
 export interface OpenApiOperationDetails extends OpenApiOperation {
   [key: string]: unknown
   parameters: ParameterObject[]
+  /**
+   * The alternative ways to authenticate. A request must satisfy every scheme
+   * of one of them; an empty alternative means no authentication.
+   */
+  security: OpenApiSecuritySchemeUse[][]
   servers: unknown[]
+}
+
+function resolveSecurity(
+  document: OpenApiDocument,
+  requirements: unknown,
+): OpenApiSecuritySchemeUse[][] {
+  if (!Array.isArray(requirements)) {
+    return []
+  }
+  const schemes = ((document as {components?: {securitySchemes?: unknown}})
+    .components?.securitySchemes ?? {}) as Record<string, unknown>
+  return requirements.map((requirement) =>
+    Object.entries((requirement ?? {}) as Record<string, unknown>).map(
+      ([name, scopes]) => ({
+        name,
+        scheme: Object.hasOwn(schemes, name)
+          ? (dereference(schemes[name], document) as Record<string, unknown>)
+          : null,
+        scopes: Array.isArray(scopes) ? scopes : [],
+      }),
+    ),
+  )
 }
 
 /**
@@ -46,6 +83,10 @@ export function resolveOperation(
     ...spec,
     ...operation,
     parameters: [...inherited, ...own],
+    security: resolveSecurity(
+      document,
+      spec.security ?? (document as {security?: unknown}).security,
+    ),
     servers: (spec.servers ??
       pathItem.servers ??
       (document as {servers?: unknown[]}).servers ??

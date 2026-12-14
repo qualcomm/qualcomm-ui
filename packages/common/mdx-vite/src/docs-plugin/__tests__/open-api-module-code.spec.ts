@@ -11,21 +11,27 @@ import {
 interface LoaderArgs {
   params: Record<string, string | undefined>
   pattern: string
+  request: Request
 }
 
 function toDataUrl(code: string): string {
   return `data:text/javascript,${encodeURIComponent(code)}`
 }
 
-async function getLoader(operations: Record<string, unknown>) {
-  const code = getOpenApiModuleCode(Object.keys(operations), (pathname) =>
-    toDataUrl(getOperationModuleCode(operations[pathname])),
-  )
+async function getLoader(
+  operations: Record<string, unknown>,
+  allowedServers: string[] | null = null,
+) {
+  const code = getOpenApiModuleCode(Object.keys(operations), {
+    allowedServers,
+    getModuleId: (pathname) =>
+      toDataUrl(getOperationModuleCode(operations[pathname])),
+  })
   const module = (await import(/* @vite-ignore */ toDataUrl(code))) as {
     loader: (args: LoaderArgs) => Promise<unknown>
   }
-  return (pattern: string, splat: string) =>
-    module.loader({params: {"*": splat}, pattern})
+  return (pattern: string, splat: string, url = "http://docs.test/") =>
+    module.loader({params: {"*": splat}, pattern, request: new Request(url)})
 }
 
 describe("getOpenApiModuleCode", () => {
@@ -34,16 +40,42 @@ describe("getOpenApiModuleCode", () => {
       "/api/getMetadata": {slug: "getMetadata"},
       "/api/users-{id}:activate-post": {slug: "users-{id}:activate-post"},
     })
-    expect(await loader("/api/*", "getMetadata")).toEqual({
+    expect(await loader("/api/*", "getMetadata")).toMatchObject({
       slug: "getMetadata",
     })
-    expect(await loader("/api/*", "getMetadata/")).toEqual({
+    expect(await loader("/api/*", "getMetadata/")).toMatchObject({
       slug: "getMetadata",
     })
-    expect(await loader("api/*", "getMetadata")).toEqual({slug: "getMetadata"})
-    expect(await loader("/api/*", "users-{id}:activate-post")).toEqual({
+    expect(await loader("api/*", "getMetadata")).toMatchObject({
+      slug: "getMetadata",
+    })
+    expect(await loader("/api/*", "users-{id}:activate-post")).toMatchObject({
       slug: "users-{id}:activate-post",
     })
+  })
+
+  test("adds the API pathname and no proxy by default", async () => {
+    const loader = await getLoader({"/guide/api/getMetadata": {slug: "a"}})
+    expect(await loader("/guide/api/*", "getMetadata")).toEqual({
+      api: "/guide/api",
+      proxy: null,
+      slug: "a",
+    })
+  })
+
+  test("adds the proxy URL, keeping the basename", async () => {
+    const loader = await getLoader({"/api/getMetadata": {}}, [
+      "https://api.example.com",
+    ])
+    for (const [url, proxyUrl] of [
+      ["http://docs.test/api/getMetadata", "/openapi-proxy"],
+      ["http://docs.test/docs/v2/api/getMetadata/", "/docs/v2/openapi-proxy"],
+      ["http://docs.test/docs/api/getMetadata.data", "/docs/openapi-proxy"],
+    ]) {
+      expect(await loader("/api/*", "getMetadata", url)).toMatchObject({
+        proxy: {allowedServers: ["https://api.example.com"], url: proxyUrl},
+      })
+    }
   })
 
   test("responds with a 404 for unknown operations", async () => {

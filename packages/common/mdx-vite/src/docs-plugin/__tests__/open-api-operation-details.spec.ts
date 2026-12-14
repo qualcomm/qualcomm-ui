@@ -63,4 +63,49 @@ describe("resolveOperation", () => {
       {url: "https://write.example.com"},
     ])
   })
+
+  test("resolves the security requirements against the schemes", () => {
+    const secured = {
+      components: {
+        securitySchemes: {
+          ApiKey: {$ref: "#/components/securitySchemes/Key"},
+          Key: {in: "header", name: "X-Key", type: "apiKey"},
+          OAuth: {type: "oauth2"},
+        },
+      },
+      paths: {
+        "/a": {get: {operationId: "inherits"}},
+        "/b": {get: {operationId: "public", security: []}},
+        "/c": {
+          get: {
+            operationId: "own",
+            security: [{ApiKey: [], OAuth: ["read"]}, {}, {Missing: []}],
+          },
+        },
+      },
+      security: [{OAuth: ["write"]}],
+    }
+    const resolve = (slug: string) =>
+      resolveOperation(
+        secured,
+        getOperations(secured).find((op) => op.slug === slug)!,
+      ).security
+
+    expect(resolve("inherits")).toEqual([
+      [{name: "OAuth", scheme: {type: "oauth2"}, scopes: ["write"]}],
+    ])
+    expect(resolve("public")).toEqual([])
+    expect(resolve("own")).toEqual([
+      [
+        {
+          name: "ApiKey",
+          scheme: {in: "header", name: "X-Key", type: "apiKey"},
+          scopes: [],
+        },
+        {name: "OAuth", scheme: {type: "oauth2"}, scopes: ["read"]},
+      ],
+      [],
+      [{name: "Missing", scheme: null, scopes: []}],
+    ])
+  })
 })

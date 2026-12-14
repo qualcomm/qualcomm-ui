@@ -283,6 +283,7 @@ export function quiDocsPlugin(opts?: QuiDocsPluginOptions): PluginOption {
       if (id === OPENAPI_VIRTUAL_MODULE_ID) {
         return getOpenApiModuleCode(
           Object.keys(state.indexer.openApiOperations),
+          {allowedServers: getOpenApiConfig()?.proxy?.allowedServers ?? null},
         )
       }
       if (id.startsWith(`\0${OPENAPI_OPERATION_MODULE_PREFIX}`)) {
