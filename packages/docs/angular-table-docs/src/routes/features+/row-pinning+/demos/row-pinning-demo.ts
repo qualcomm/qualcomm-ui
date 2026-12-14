@@ -12,6 +12,7 @@ import {
   createTablePagination,
   TableModule,
 } from "@qualcomm-ui/angular/table"
+import {TableToolbarModule} from "@qualcomm-ui/angular/table-toolbar"
 import {
   getCoreRowModel,
   getExpandedRowModel,
@@ -24,6 +25,7 @@ import {RowPinningService} from "./row-pinning.service"
 @Component({
   imports: [
     TableModule,
+    TableToolbarModule,
     PaginationModule,
     ButtonModule,
     ProgressRingModule,
@@ -62,19 +64,20 @@ import {RowPinningService} from "./row-pinning.service"
       </div>
 
       <div q-table-root>
-        <div q-table-action-bar>
-          <button
-            q-button
-            size="sm"
-            variant="outline"
-            [disabled]="query.isFetching()"
-            (click)="query.refetch()"
-          >
-            Refresh Data
-          </button>
-          @if (query.isFetching()) {
-            <div q-progress-ring size="xs"></div>
-          }
+        <div q-table-toolbar-root>
+          <div q-table-toolbar-end>
+            @if (query.isFetching()) {
+              <div q-progress-ring size="xs"></div>
+            }
+            <button
+              q-button
+              variant="outline"
+              [disabled]="query.isFetching()"
+              (click)="query.refetch()"
+            >
+              Refresh Data
+            </button>
+          </div>
         </div>
         <div q-table-scroll-container>
           <table q-table-table>

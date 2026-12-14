@@ -9,6 +9,7 @@ import {
   createAngularTable,
   TableModule,
 } from "@qualcomm-ui/angular/table"
+import {TableToolbarModule} from "@qualcomm-ui/angular/table-toolbar"
 import {
   type ColumnResizeDirection,
   type ColumnResizeMode,
@@ -20,6 +21,7 @@ import {columns, createUserQuery, type User} from "./data"
 @Component({
   imports: [
     TableModule,
+    TableToolbarModule,
     ButtonModule,
     ProgressRingModule,
     RadioModule,
@@ -29,36 +31,41 @@ import {columns, createUserQuery, type User} from "./data"
   template: `
     <div class="flex w-full flex-col gap-4 p-2">
       <div q-table-root showColumnDivider>
-        <div class="gap-8" q-table-action-bar>
-          <button q-button variant="outline" (click)="query.refetch()">
-            Regenerate
-          </button>
+        <div q-table-toolbar-root>
+          <div class="gap-8" q-table-toolbar-start>
+            <fieldset
+              name="resizeMode"
+              orientation="horizontal"
+              q-radio-group
+              size="sm"
+              [(ngModel)]="columnResizeMode"
+            >
+              <div q-radio-group-label>Resize</div>
+              <div q-radio-group-items>
+                <label label="onChange" q-radio value="onChange"></label>
+                <label label="onEnd" q-radio value="onEnd"></label>
+              </div>
+            </fieldset>
 
-          <fieldset
-            name="resizeMode"
-            orientation="horizontal"
-            q-radio-group
-            [(ngModel)]="columnResizeMode"
-          >
-            <div q-radio-group-label>Resize</div>
-            <div q-radio-group-items>
-              <label label="onChange" q-radio value="onChange"></label>
-              <label label="onEnd" q-radio value="onEnd"></label>
-            </div>
-          </fieldset>
-
-          <fieldset
-            name="direction"
-            orientation="horizontal"
-            q-radio-group
-            [(ngModel)]="columnResizeDirection"
-          >
-            <div q-radio-group-label>Direction</div>
-            <div q-radio-group-items>
-              <label label="ltr" q-radio value="ltr"></label>
-              <label label="rtl" q-radio value="rtl"></label>
-            </div>
-          </fieldset>
+            <fieldset
+              name="direction"
+              orientation="horizontal"
+              q-radio-group
+              size="sm"
+              [(ngModel)]="columnResizeDirection"
+            >
+              <div q-radio-group-label>Direction</div>
+              <div q-radio-group-items>
+                <label label="ltr" q-radio value="ltr"></label>
+                <label label="rtl" q-radio value="rtl"></label>
+              </div>
+            </fieldset>
+          </div>
+          <div q-table-toolbar-end>
+            <button q-button variant="outline" (click)="query.refetch()">
+              Regenerate
+            </button>
+          </div>
         </div>
 
         <div q-table-scroll-container>

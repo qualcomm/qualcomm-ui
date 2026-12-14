@@ -6,7 +6,7 @@ title: Loading and Empty States
 
 Loading state is part of the table experience, but not every loading state belongs inside a cell. Treat initial loading, background refetching, empty results, and row-specific pending work as different states with different surfaces.
 
-## Put Refetch Loading UI in the Action Bar
+## Put Refetch Loading UI in the Toolbar
 
 ### Concern
 
@@ -48,7 +48,7 @@ It also makes the column array change whenever fetch state changes. Every refetc
 
 ### Preferred Pattern
 
-Keep loaded rows visible during refetch and place a predictable loading indicator in `q-table-action-bar`, usually next to a refresh button. Reserve body-level placeholders for the initial load, when there are no real rows to preserve.
+Keep loaded rows visible during refetch and place a predictable loading indicator in `q-table-toolbar-end`, usually next to a refresh button. Reserve body-level placeholders for the initial load, when there are no real rows to preserve.
 
 Separate those states before rendering:
 
@@ -65,24 +65,29 @@ const columns: ColumnDef<User>[] = [
 ]
 
 @Component({
-  imports: [ButtonModule, ProgressRingModule, TableModule],
+  imports: [
+    ButtonModule,
+    ProgressRingModule,
+    TableModule,
+    TableToolbarModule,
+  ],
   selector: "users-table",
   template: `
     <div q-table-root>
-      <div q-table-action-bar>
-        <button
-          q-button
-          size="sm"
-          variant="outline"
-          [disabled]="query.isFetching()"
-          (click)="query.refetch()"
-        >
-          Refresh
-        </button>
-
-        @if (isRefetching()) {
-          <div q-progress-ring size="xs"></div>
-        }
+      <div q-table-toolbar-root>
+        <div q-table-toolbar-end>
+          @if (isRefetching()) {
+            <div q-progress-ring size="xs"></div>
+          }
+          <button
+            q-button
+            variant="outline"
+            [disabled]="query.isFetching()"
+            (click)="query.refetch()"
+          >
+            Refresh
+          </button>
+        </div>
       </div>
 
       <div q-table-scroll-container>
@@ -140,7 +145,7 @@ export class UsersTable {
 }
 ```
 
-In this version, the columns stay stable because cell renderers do not depend on query flags. Refetch state appears once in the action bar, and the body only switches to a loading indicator when there is no loaded data to show.
+In this version, the columns stay stable because cell renderers do not depend on query flags. Refetch state appears once in the toolbar, and the body only switches to a loading indicator when there is no loaded data to show.
 
 Empty state is also distinct from loading state. Show the empty row after the initial load completes and the row model has no rows. Do not show an empty result while the first request is still pending.
 

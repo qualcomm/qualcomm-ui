@@ -10,6 +10,7 @@ import {
   createTablePagination,
   TableModule,
 } from "@qualcomm-ui/angular/table"
+import {TableToolbarModule} from "@qualcomm-ui/angular/table-toolbar"
 import {TextInputModule} from "@qualcomm-ui/angular/text-input"
 import {
   getCoreRowModel,
@@ -30,20 +31,23 @@ import {RowPinningService} from "./row-pinning.service"
     FormsModule,
     PaginationModule,
     TableModule,
+    TableToolbarModule,
     TextInputModule,
   ],
   providers: [provideIcons({LucideSearch}), RowPinningService],
   selector: "kitchen-sink-demo",
   template: `
     <div class="mt-4" q-table-root>
-      <div q-table-action-bar>
-        <q-text-input
-          aria-label="Filter rows"
-          class="w-56"
-          placeholder="Global Filter"
-          startIcon="Search"
-          [(ngModel)]="globalFilter"
-        />
+      <div q-table-toolbar-root>
+        <div q-table-toolbar-start>
+          <q-text-input
+            aria-label="Filter rows"
+            class="w-56"
+            placeholder="Global Filter"
+            startIcon="Search"
+            [(ngModel)]="globalFilter"
+          />
+        </div>
       </div>
       <div q-table-scroll-container>
         <table q-table-table>
