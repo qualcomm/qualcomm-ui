@@ -753,6 +753,9 @@ importers:
 
   packages/common/mdx-vite:
     dependencies:
+      '@scalar/openapi-upgrader':
+        specifier: 0.4.6
+        version: 0.4.6
       '@shikijs/rehype':
         specifier: ^4.4.3
         version: 4.4.3
@@ -855,6 +858,9 @@ importers:
       uuid:
         specifier: ^14.0.0
         version: 14.0.1
+      yaml:
+        specifier: ^2.9.0
+        version: 2.9.0
     devDependencies:
       '@qualcomm-ui/cli':
         specifier: 'catalog:'
@@ -4340,6 +4346,9 @@ importers:
       '@floating-ui/react':
         specifier: '>=0.26.9 <1'
         version: 0.27.20(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+      hast-util-to-jsx-runtime:
+        specifier: ^2.3.6
+        version: 2.3.6(supports-color@10.2.2)
       markdown-to-jsx:
         specifier: ^7.4.7
         version: 7.7.17(react@19.2.4)
@@ -4401,6 +4410,9 @@ importers:
       '@shikijs/themes':
         specifier: ^3.13.0
         version: 3.23.0
+      '@types/hast':
+        specifier: ^3.0.4
+        version: 3.0.5
       '@types/lodash-es':
         specifier: 'catalog:'
         version: 4.17.12
@@ -9609,6 +9621,18 @@ packages:
 
   '@rtsao/scc@1.1.0':
     resolution: {integrity: sha512-zt6OdqaDoOnJ1ZYsCYGt9YmWzDXl4vQdKTyJev62gFhRGKdx7mcT54V9KIjg+d2wi9EXsPvAPKe7i7WjfVWB8g==}
+
+  '@scalar/helpers@0.16.4':
+    resolution: {integrity: sha512-9eILWzUcAkHEuYMMvijpSIy69t+Vkq+NudLB/7lgARFTWqXfQpIxW1L3VH7ogKyRie5+E4CNZ3PSvlw6IIfLGw==}
+    engines: {node: '>=22'}
+
+  '@scalar/openapi-types@0.9.8':
+    resolution: {integrity: sha512-pGcpkZObsGBC7nRKYte+6gstoe0C4hp7B2UWQYjg5To1wE68s3OHVvin+muL3tn3ZAoahXeJAkn1+aEcMi802w==}
+    engines: {node: '>=22'}
+
+  '@scalar/openapi-upgrader@0.4.6':
+    resolution: {integrity: sha512-wkTbowGZAlDA5AhCAnBVft6y3veoE17P+okH/zrwM/BZWBSzPghGpa4BPTCg3+IzRmRP/8ZeaYO7LfxCDAEmcA==}
+    engines: {node: '>=22'}
 
   '@scarf/scarf@1.4.0':
     resolution: {integrity: sha512-xxeapPiUXdZAE3che6f3xogoJPeZgig6omHEy1rIY5WVsB3H2BHNnZH+gHG6x91SCWyQCzWGsuL2Hh3ClO5/qQ==}
@@ -22651,6 +22675,15 @@ snapshots:
       '@swc/helpers': 0.5.23
 
   '@rtsao/scc@1.1.0': {}
+
+  '@scalar/helpers@0.16.4': {}
+
+  '@scalar/openapi-types@0.9.8': {}
+
+  '@scalar/openapi-upgrader@0.4.6':
+    dependencies:
+      '@scalar/helpers': 0.16.4
+      '@scalar/openapi-types': 0.9.8
 
   '@scarf/scarf@1.4.0': {}
 
