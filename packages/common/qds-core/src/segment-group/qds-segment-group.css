@@ -121,7 +121,7 @@
     color: var(--color-interactive-text-neutral-hover);
   }
 
-  &:active {
+  &:active:not([data-disabled], [data-state="checked"]) {
     background-color: var(--color-interactive-background-ghost-pressed);
     color: var(--color-interactive-text-neutral-pressed);
   }
@@ -129,10 +129,6 @@
   &[data-state="checked"] {
     background-color: var(--item-bg-checked);
     color: var(--item-text-checked);
-
-    &:active {
-      background-color: var(--item-bg-checked);
-    }
   }
 
   &[data-disabled] {
