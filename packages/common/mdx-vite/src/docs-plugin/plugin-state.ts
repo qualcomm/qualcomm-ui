@@ -264,9 +264,15 @@ export class PluginState {
       })
       .on("change", () => {
         console.debug(`qui-docs config changed, reloading plugin`)
+        const previousOpenApi = JSON.stringify(this.config?.openApi)
         this.configLoader = new ConfigLoader({configFile})
         const resolvedConfig = this.configLoader.loadConfig()
         this.configFilePath = resolvedConfig.filePath
+        // The proxy route and its allowlist are loaded once by the server.
+        if (JSON.stringify(resolvedConfig.openApi) !== previousOpenApi) {
+          this.servers.forEach((server) => void server.restart())
+          return
+        }
         this.createIndexer(resolvedConfig)
         this.handleChange({
           onComplete: () => {

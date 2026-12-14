@@ -2,9 +2,16 @@
 // SPDX-License-Identifier: BSD-3-Clause-Clear
 
 import {basename, join} from "node:path"
-import type {PluginOption, ResolvedConfig, ViteDevServer} from "vite"
+import {
+  loadEnv,
+  type PluginOption,
+  type ResolvedConfig,
+  type ViteDevServer,
+} from "vite"
 
 import {dedent} from "@qualcomm-ui/utils/dedent"
+
+import {toOrigin} from "../open-api-proxy/origin.js"
 
 import {ConfigLoader, type QuiDocsPluginOptions} from "./config/index.js"
 import {NAV_FILE_NAME} from "./nav-builder/load-folder-nav.js"
@@ -36,6 +43,19 @@ export function quiDocsPlugin(opts?: QuiDocsPluginOptions): PluginOption {
   state.createIndexer(config)
 
   let viteConfig: ResolvedConfig
+  let envProxyServers: string[] = []
+
+  function getOpenApiConfig() {
+    const openApi = state.config?.openApi
+    if (!openApi?.proxy) {
+      return openApi
+    }
+    const allowedServers = [
+      ...(openApi.proxy.allowedServers ?? []).map((server) => toOrigin(server)),
+      ...envProxyServers,
+    ]
+    return {...openApi, proxy: {...openApi.proxy, allowedServers}}
+  }
 
   function getPublicDir() {
     return viteConfig.publicDir || join(state.getCwd(), "public")
@@ -135,6 +155,15 @@ export function quiDocsPlugin(opts?: QuiDocsPluginOptions): PluginOption {
     },
     configResolved(resolved) {
       viteConfig = resolved
+      const env =
+        resolved.envDir === false
+          ? process.env
+          : loadEnv(resolved.mode, resolved.envDir, "QUI_DOCS_")
+      envProxyServers = (env.QUI_DOCS_OPENAPI_PROXY_SERVERS ?? "")
+        .split(",")
+        .map((server) => server.trim())
+        .filter(Boolean)
+        .map((server) => toOrigin(server, "QUI_DOCS_OPENAPI_PROXY_SERVERS"))
       state.setPublicDir(resolved.publicDir)
     },
     configureServer: async (server) => {
@@ -266,7 +295,7 @@ export function quiDocsPlugin(opts?: QuiDocsPluginOptions): PluginOption {
       }
       if (id === CONFIG_VIRTUAL_MODULE_ID) {
         return {
-          code: `export const quiDocsConfig = ${JSON.stringify({...state.config, cwd: state.cwd, publicDir: viteConfig.publicDir})}`,
+          code: `export const quiDocsConfig = ${JSON.stringify({...state.config, cwd: state.cwd, openApi: getOpenApiConfig(), publicDir: viteConfig.publicDir})}`,
           map: {mappings: ""},
         }
       }

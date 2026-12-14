@@ -58,6 +58,29 @@ describe("withOpenApiRoutes", () => {
     })
   })
 
+  test("mounts the proxy route when the config enables it", async () => {
+    const routes = await withOpenApiRoutes(
+      [{file: "guide.mdx", id: "guide", path: "guide"}],
+      {appDirectory, config: {openApi: {proxy: {}}}, operationPage},
+    )
+    expect(routes).toEqual([
+      {file: "guide.mdx", id: "guide", path: "guide"},
+      {
+        file: expect.stringMatching(/\/open-api-proxy-route\.js$/),
+        id: "openapi-proxy",
+        path: "openapi-proxy",
+      },
+    ])
+  })
+
+  test("doesn't mount the proxy route without openApi.proxy", async () => {
+    const routes = await withOpenApiRoutes(
+      [{file: "guide.mdx", id: "guide", path: "guide"}],
+      {appDirectory, config: {openApi: {}}, operationPage},
+    )
+    expect(routes).toEqual([{file: "guide.mdx", id: "guide", path: "guide"}])
+  })
+
   test("rejects an API page at the site root", async () => {
     await expect(
       withOpenApiRoutes(

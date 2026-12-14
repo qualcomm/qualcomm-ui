@@ -20,6 +20,7 @@ export const routes: Promise<RouteConfigEntry[]> = remixRoutesOptionAdapter(
 ).then((routes) =>
   withOpenApiRoutes(routes, {
     appDirectory: resolve(appDirectory),
+    config: quiDocsConfig,
     operationPage: resolve(appDirectory, "openapi-route.tsx"),
   }),
 )

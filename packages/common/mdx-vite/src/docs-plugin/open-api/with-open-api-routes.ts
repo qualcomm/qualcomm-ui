@@ -3,7 +3,9 @@
 
 import {readFile} from "node:fs/promises"
 import {resolve} from "node:path"
+import {fileURLToPath} from "node:url"
 
+import type {QuiDocsConfig} from "../config/types.js"
 import {parseFrontmatterYaml} from "../markdown/markdown-file-reader.js"
 
 /**
@@ -25,6 +27,12 @@ export interface WithOpenApiRoutesOptions {
   appDirectory: string
 
   /**
+   * The qui-docs config. When it sets `openApi.proxy`, the proxy route behind
+   * the "Try it" dialog is mounted at `/openapi-proxy`.
+   */
+  config?: Pick<QuiDocsConfig, "openApi">
+
+  /**
    * Absolute path to the component that renders operation pages.
    */
   operationPage: string
@@ -32,13 +40,14 @@ export interface WithOpenApiRoutesOptions {
 
 /**
  * Adds a `<path>/*` route next to every MDX route whose frontmatter declares
- * `openApi`. The added route renders the generated operation pages.
+ * `openApi`. The added route renders the generated operation pages. Also
+ * mounts the OpenAPI proxy route when the config enables it.
  *
  * @since next-release
  */
 export async function withOpenApiRoutes<T extends OpenApiRouteEntry>(
   routes: T[],
-  {appDirectory, operationPage}: WithOpenApiRoutesOptions,
+  {appDirectory, config, operationPage}: WithOpenApiRoutesOptions,
 ): Promise<T[]> {
   async function isApiPage(route: T): Promise<boolean> {
     if (!route.file.endsWith(".mdx")) {
@@ -81,5 +90,18 @@ export async function withOpenApiRoutes<T extends OpenApiRouteEntry>(
     return visited.flat()
   }
 
-  return visit(routes, "")
+  const visited = await visit(routes, "")
+  if (!config?.openApi?.proxy) {
+    return visited
+  }
+  return [
+    ...visited,
+    {
+      file: fileURLToPath(
+        new URL("./open-api-proxy-route.js", import.meta.url),
+      ),
+      id: "openapi-proxy",
+      path: "openapi-proxy",
+    } as T,
+  ]
 }
