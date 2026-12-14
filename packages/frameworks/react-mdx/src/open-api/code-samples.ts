@@ -9,7 +9,15 @@ import {
   isJsonMediaType,
   type MediaType,
 } from "./get-example.js"
+import {
+  appendQuery,
+  getServerUrl,
+  type OpenApiServer,
+  serializeSimple,
+} from "./request-url.js"
 import type {JsonSchema} from "./schema-type.js"
+
+export type {OpenApiServer}
 
 export interface CodeSampleInput {
   method: string
@@ -26,20 +34,6 @@ export interface CodeSampleInput {
   requestBody?: {content?: Record<string, MediaType>}
   responses?: Record<string, {content?: Record<string, MediaType>}>
   servers: OpenApiServer[]
-}
-
-export interface OpenApiServer {
-  url?: string
-  variables?: Record<string, {default?: string}>
-}
-
-function getServerUrl(server: OpenApiServer | undefined): string {
-  const url = (server?.url ?? "https://api.example.com").replace(
-    /\{([^}]+)\}/g,
-    (placeholder, name: string) =>
-      server?.variables?.[name]?.default ?? placeholder,
-  )
-  return url.replace(/\/$/, "")
 }
 
 export interface CodeSample {
@@ -109,45 +103,6 @@ function getStatusCondition(
     : `${status} in (${statuses.join(", ")})`
 }
 
-function toParameterValue(value: unknown): string {
-  if (value === undefined || value === null) {
-    return ""
-  }
-  return typeof value === "string" ? value : JSON.stringify(value)
-}
-
-/**
- * OpenAPI's default `form` style: arrays and objects repeat their keys when
- * exploded, and are comma-separated otherwise.
- */
-function appendQuery(
-  query: URLSearchParams,
-  name: string,
-  value: unknown,
-  explode: boolean,
-): void {
-  if (Array.isArray(value)) {
-    if (explode) {
-      for (const item of value) {
-        query.append(name, toParameterValue(item))
-      }
-    } else {
-      query.append(name, value.map(toParameterValue).join(","))
-    }
-  } else if (value !== null && typeof value === "object") {
-    const entries = Object.entries(value)
-    if (explode) {
-      for (const [key, item] of entries) {
-        query.append(key, toParameterValue(item))
-      }
-    } else {
-      query.append(name, entries.flat().map(toParameterValue).join(","))
-    }
-  } else {
-    query.append(name, toParameterValue(value))
-  }
-}
-
 /**
  * Path parameters keep their `{name}` placeholder unless the spec gives an
  * example. Only required query and header parameters are included.
@@ -171,12 +126,15 @@ function getRequest({
     if (parameter.in === "path" && declared !== undefined) {
       url = url.replaceAll(
         `{${parameter.name}}`,
-        encodeURIComponent(toParameterValue(declared)),
+        serializeSimple(declared, parameter.explode ?? false, true),
       )
     } else if (parameter.required && parameter.in === "query") {
       appendQuery(query, parameter.name, example, parameter.explode ?? true)
     } else if (parameter.required && parameter.in === "header") {
-      headers[parameter.name] = toParameterValue(example)
+      headers[parameter.name] = serializeSimple(
+        example,
+        parameter.explode ?? false,
+      )
     }
   }
   if (query.size) {

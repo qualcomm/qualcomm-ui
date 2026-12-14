@@ -9,12 +9,17 @@ import {SchemaProperty} from "./schema-property.js"
 import type {JsonSchema} from "./schema-type.js"
 
 export interface OpenApiParameter {
+  content?: unknown
   deprecated?: boolean
   description?: Root
+  example?: unknown
+  examples?: Record<string, {value?: unknown}>
+  explode?: boolean
   in: string
   name: string
   required?: boolean
   schema?: JsonSchema
+  style?: string
 }
 
 const locations = [

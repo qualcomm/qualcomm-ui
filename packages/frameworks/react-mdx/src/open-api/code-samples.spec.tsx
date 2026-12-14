@@ -268,4 +268,21 @@ describe("getCodeSamples", () => {
     )
     expect(code).toContain('requests.request(\n    "TRACE",')
   })
+
+  test("serializes array path and header examples with the simple style", () => {
+    const code = sample(
+      {
+        method: "get",
+        parameters: [
+          {example: ["a", "b"], in: "path", name: "ids", required: true},
+          {example: [1, 2], in: "header", name: "X-Ids", required: true},
+        ],
+        path: "/pets/{ids}",
+        servers: [{url: "https://api.example.com"}],
+      },
+      "cURL",
+    )
+    expect(code).toContain("'X-Ids: 1,2'")
+    expect(code).toContain("'https://api.example.com/pets/a,b'")
+  })
 })
