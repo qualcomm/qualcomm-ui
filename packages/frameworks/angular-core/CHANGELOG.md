@@ -1,5 +1,13 @@
 # @qualcomm-ui/angular-core Changelog
 
+## 3.9.0
+
+Dec 15th, 2026
+
+### Features
+
+* [overflow-list]: add useOverflowList and its context ([bbf5d5d](https://github.com/qualcomm/qualcomm-ui/commit/bbf5d5d))
+
 ## 3.8.1
 
 Dec 9th, 2026

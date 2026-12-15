@@ -1,5 +1,13 @@
 # @qualcomm-ui/react-mdx Changelog
 
+## 3.6.3
+
+Dec 15th, 2026
+
+### Dependency Updates
+
+* [@qualcomm-ui/react 2.6.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#261)
+
 ## 3.6.2
 
 Dec 9th, 2026

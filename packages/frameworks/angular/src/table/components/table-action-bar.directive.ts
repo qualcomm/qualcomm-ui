@@ -8,7 +8,7 @@ import {useTrackBindings} from "@qualcomm-ui/angular-core/machine"
 import {qdsTableApi} from "./qds-table-api"
 
 /**
- * @deprecated in next-release, replaced by `q-table-toolbar-root` from
+ * @deprecated in 4.6.0, replaced by `q-table-toolbar-root` from
  * `@qualcomm-ui/angular/table-toolbar`. Will be removed in the next major
  * version.
  */
