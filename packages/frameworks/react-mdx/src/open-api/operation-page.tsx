@@ -5,6 +5,7 @@ import {type ReactNode, useMemo} from "react"
 
 import type {Root} from "hast"
 
+import {OPEN_API_PROXY_METHODS} from "@qualcomm-ui/mdx-common"
 import {HttpMethod, PageHeader} from "@qualcomm-ui/react-mdx/docs-layout"
 import {NotFound} from "@qualcomm-ui/react-mdx/not-found"
 import {Badge} from "@qualcomm-ui/react/badge"
@@ -16,13 +17,22 @@ import {normalizeOperation} from "./normalize-schema.js"
 import {type OpenApiParameter, Parameters} from "./parameters.js"
 import {type OpenApiRequestBody, RequestBody} from "./request-body.js"
 import {type OpenApiResponse, Responses} from "./responses.js"
+import {type OpenApiProxyData, TryItDialog} from "./try-it-dialog.js"
 
 export interface OpenApiOperationData {
+  /**
+   * Pathname of the API's intro page.
+   */
+  api?: string
   deprecated?: boolean
   description?: Root
   method: string
   parameters: OpenApiParameter[]
   path: string
+  /**
+   * Set when the qui-docs config enables the OpenAPI proxy.
+   */
+  proxy?: OpenApiProxyData | null
   requestBody?: OpenApiRequestBody
   responses?: Record<string, OpenApiResponse>
   servers: {url?: string}[]
@@ -84,10 +94,24 @@ export function OperationPage({loaderData}: OperationPageProps): ReactNode {
     method,
     parameters,
     path,
+    proxy,
     requestBody,
     responses,
+    servers,
     summary,
   } = operation
+  const tryIt =
+    proxy && OPEN_API_PROXY_METHODS.includes(method.toUpperCase()) ? (
+      <TryItDialog
+        key={`${operation.api}${path}${method}`}
+        method={method}
+        parameters={parameters}
+        path={path}
+        proxy={proxy}
+        requestBody={requestBody}
+        servers={servers}
+      />
+    ) : null
 
   return (
     <div className="qui-docs-openapi__operation">
@@ -101,17 +125,21 @@ export function OperationPage({loaderData}: OperationPageProps): ReactNode {
               method={method}
               path={path}
             />
+            {tryIt}
           </div>
         </>
       ) : (
-        <PageHeader className="qui-docs-openapi__endpoint-title">
-          <Endpoint
-            badgeSize="lg"
-            deprecated={deprecated}
-            method={method}
-            path={path}
-          />
-        </PageHeader>
+        <div className="qui-docs-openapi__title-row">
+          <PageHeader className="qui-docs-openapi__endpoint-title">
+            <Endpoint
+              badgeSize="lg"
+              deprecated={deprecated}
+              method={method}
+              path={path}
+            />
+          </PageHeader>
+          {tryIt}
+        </div>
       )}
 
       {description ? (

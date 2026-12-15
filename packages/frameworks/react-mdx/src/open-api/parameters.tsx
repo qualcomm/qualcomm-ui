@@ -22,7 +22,7 @@ export interface OpenApiParameter {
   style?: string
 }
 
-const locations = [
+export const parameterLocations: {in: string; title: string}[] = [
   {in: "path", title: "Path parameters"},
   {in: "query", title: "Query parameters"},
   {in: "header", title: "Header parameters"},
@@ -34,7 +34,7 @@ export function Parameters({
 }: {
   parameters: OpenApiParameter[]
 }): ReactNode {
-  return locations.map(({in: location, title}) => {
+  return parameterLocations.map(({in: location, title}) => {
     const group = parameters.filter((parameter) => parameter.in === location)
     if (!group.length) {
       return null

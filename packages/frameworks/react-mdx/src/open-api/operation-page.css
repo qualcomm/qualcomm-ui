@@ -328,3 +328,58 @@ button.qui-docs-openapi__field-header {
     padding: var(--spacing-400);
   }
 }
+
+.qui-docs-openapi__title-row {
+  align-items: center;
+  display: flex;
+  gap: var(--spacing-400);
+  justify-content: space-between;
+}
+
+.qui-docs-openapi__endpoint > .qui-docs-openapi__try-it-trigger {
+  margin-inline-start: auto;
+}
+
+.qui-docs-openapi__try-it-endpoint {
+  align-items: center;
+  display: flex;
+  gap: var(--spacing-200);
+}
+
+.qui-docs-openapi__try-it-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-600);
+}
+
+.qui-docs-openapi__try-it-server {
+  color: var(--color-text-neutral-secondary);
+  font: var(--font-static-code-sm-default);
+  overflow-wrap: anywhere;
+}
+
+.qui-docs-openapi__try-it-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-300);
+}
+
+.qui-docs-openapi__try-it-group-title,
+.qui-docs-openapi__try-it-status {
+  font: var(--font-static-body-sm-bold);
+}
+
+.qui-docs-openapi__try-it-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-200);
+}
+
+.qui-docs-openapi__try-it-error {
+  color: var(--color-text-support-danger);
+  font: var(--font-static-body-sm-default);
+}
+
+.qui-text-area__input.qui-docs-openapi__try-it-body[data-size] {
+  font: var(--font-static-code-sm-default);
+}
