@@ -18,6 +18,7 @@ import {
   provideQdsInputContext,
   type QdsAngularInputApiProps,
   QdsInputContextService,
+  useQdsInputPropsContext,
 } from "@qualcomm-ui/angular/input"
 import {createQdsInputApi, type QdsInputSize} from "@qualcomm-ui/qds-core/input"
 import {mergeProps} from "@qualcomm-ui/utils/merge-props"
@@ -74,6 +75,18 @@ export class TextInputRootDirective
 
   protected readonly qdsInputService = inject(QdsInputContextService)
 
+  protected readonly inputPropsContext = useQdsInputPropsContext({
+    optional: true,
+  })
+
+  /**
+   * The input's own size, falling back to the size set by a surrounding
+   * component, such as a table toolbar.
+   */
+  protected readonly resolvedSize = computed(
+    () => this.size() ?? this.inputPropsContext?.()?.size,
+  )
+
   protected override readonly trackBindings = useTrackBindings(() =>
     mergeProps(
       this.textInputService.context().getRootBindings(),
@@ -88,7 +101,7 @@ export class TextInputRootDirective
       createQdsInputApi(
         {
           endIcon: this.endIcon(),
-          size: this.size(),
+          size: this.resolvedSize(),
           startIcon: this.startIcon(),
         },
         normalizeProps,

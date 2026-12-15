@@ -25,7 +25,9 @@ import {mergeProps} from "@qualcomm-ui/utils/merge-props"
 import {qdsTableApi} from "./qds-table-api"
 
 /**
- * An action button for opening a column filter menu or interface.
+ * An action button for opening a column filter menu or interface, such as a
+ * popover trigger in a column header. Shows a filled icon while the column is
+ * filtered. Hidden when the column can't be filtered.
  */
 @Component({
   providers: [provideIcons({LucideFunnel})],
@@ -105,6 +107,7 @@ export class TableColumnFilterActionDirective
         header: this.header(),
         isFiltered: this.isFiltered(),
       }),
+      {hidden: !this.filterable()},
     ),
   )
 

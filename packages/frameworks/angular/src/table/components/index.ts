@@ -1,5 +1,6 @@
 export * from "./custom"
 export * from "./qds-table-api"
+export * from "./qds-table-root-context.service"
 export * from "./renderers"
 export * from "./table-action-bar.directive"
 export * from "./table-body.directive"
