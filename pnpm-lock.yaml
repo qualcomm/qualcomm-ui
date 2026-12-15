@@ -1077,7 +1077,7 @@ importers:
         specifier: 'catalog:'
         version: 1.1.3(@commander-js/extra-typings@14.0.0(commander@14.0.3))(cosmiconfig@9.0.2(typescript@6.0.3))
       '@qualcomm-ui/qds-core':
-        specifier: workspace:^2.4.0
+        specifier: workspace:^2.4.1
         version: link:../qds-core
       '@qualcomm-ui/tsconfig':
         specifier: 'catalog:'
@@ -3777,7 +3777,7 @@ importers:
         specifier: 0.21.2
         version: 0.21.2(@rspack/core@2.1.10(@swc/helpers@0.5.23))(debug@4.4.3(supports-color@10.2.2))(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(supports-color@10.2.2)(typescript@6.0.3)(webpack@5.112.0(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.6(@types/node@24.9.2))(uglify-js@3.19.3))
       '@qualcomm-ui/angular-core':
-        specifier: workspace:^3.8.1
+        specifier: workspace:^3.9.0
         version: link:../angular-core
       '@qualcomm-ui/cli':
         specifier: 'catalog:'
@@ -3789,7 +3789,7 @@ importers:
         specifier: workspace:^1.4.0
         version: link:../../common/dom
       '@qualcomm-ui/qds-core':
-        specifier: workspace:^2.4.0
+        specifier: workspace:^2.4.1
         version: link:../../common/qds-core
       '@qualcomm-ui/tailwind-plugin':
         specifier: workspace:^2.0.1
@@ -4047,7 +4047,7 @@ importers:
         specifier: workspace:^1.4.0
         version: link:../../common/dom
       '@qualcomm-ui/qds-core':
-        specifier: workspace:^2.4.0
+        specifier: workspace:^2.4.1
         version: link:../../common/qds-core
       '@qualcomm-ui/react-core':
         specifier: workspace:^1.13.1
@@ -4372,10 +4372,10 @@ importers:
         specifier: workspace:^2.8.1
         version: link:../../common/mdx-common
       '@qualcomm-ui/qds-core':
-        specifier: workspace:^2.4.0
+        specifier: workspace:^2.4.1
         version: link:../../common/qds-core
       '@qualcomm-ui/react':
-        specifier: workspace:^2.6.0
+        specifier: workspace:^2.6.1
         version: link:../react
       '@qualcomm-ui/react-core':
         specifier: workspace:^1.13.1
@@ -4563,16 +4563,16 @@ importers:
         specifier: 'catalog:'
         version: 1.1.3(@commander-js/extra-typings@14.0.0(commander@14.0.3))(cosmiconfig@9.0.2(typescript@6.0.3))
       '@qualcomm-ui/qds-core':
-        specifier: workspace:^2.4.0
+        specifier: workspace:^2.4.1
         version: link:../../common/qds-core
       '@qualcomm-ui/react':
-        specifier: workspace:^2.6.0
+        specifier: workspace:^2.6.1
         version: link:../react
       '@qualcomm-ui/react-core':
         specifier: workspace:^1.13.1
         version: link:../react-core
       '@qualcomm-ui/react-mdx':
-        specifier: workspace:^3.6.2
+        specifier: workspace:^3.6.3
         version: link:../react-mdx
       '@qualcomm-ui/react-test-utils':
         specifier: workspace:^1.0.8
@@ -14277,6 +14277,7 @@ packages:
   ng-packagr@21.2.0:
     resolution: {integrity: sha512-ASlXEboqt+ZgKzNPx3YCr924xqQRFA5qgm77GHf0Fm13hx7gVFYVm6WCdYZyeX/p9NJjFWAL+mIMfhsx2SHKoA==}
     engines: {node: ^20.19.0 || ^22.12.0 || >=24.0.0}
+    deprecated: This package is deprecated. Use the Angular CLI library builder (@angular/build:library) instead.
     hasBin: true
     peerDependencies:
       '@angular/compiler-cli': ^21.0.0 || ^21.2.0-next

@@ -1,5 +1,13 @@
 # @qualcomm-ui/qds-core Changelog
 
+## 2.4.1
+
+Dec 15th, 2026
+
+### Bug Fixes
+
+* [segment-group]: keep the disabled style on a checked item while it is pressed ([8ea2a6b](https://github.com/qualcomm/qualcomm-ui/commit/8ea2a6b8238a581b64ed722776a3c87547b6c4c1))
+
 ## 2.4.0
 
 Dec 9th, 2026

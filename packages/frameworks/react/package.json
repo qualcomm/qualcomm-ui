@@ -1,6 +1,6 @@
 {
   "name": "@qualcomm-ui/react",
-  "version": "2.6.0",
+  "version": "2.6.1",
   "description": "QUI React components",
   "license": "BSD-3-Clause-Clear",
   "author": "Ryan Bower",
@@ -47,7 +47,7 @@
     "@qualcomm-ui/cli": "catalog:",
     "@qualcomm-ui/core": "workspace:^1.16.3",
     "@qualcomm-ui/dom": "workspace:^1.4.0",
-    "@qualcomm-ui/qds-core": "workspace:^2.4.0",
+    "@qualcomm-ui/qds-core": "workspace:^2.4.1",
     "@qualcomm-ui/react-core": "workspace:^1.13.1",
     "@qualcomm-ui/react-test-utils": "workspace:^1.0.8",
     "@qualcomm-ui/tsconfig": "catalog:",
@@ -83,7 +83,7 @@
   },
   "peerDependencies": {
     "@qualcomm-ui/core": "workspace:^1.16.3",
-    "@qualcomm-ui/qds-core": "workspace:^2.4.0",
+    "@qualcomm-ui/qds-core": "workspace:^2.4.1",
     "@qualcomm-ui/react-core": "workspace:^1.13.1",
     "@qualcomm-ui/utils": "workspace:^1.8.0",
     "@tanstack/react-virtual": ">=3.13.9",

@@ -1,5 +1,39 @@
 # @qualcomm-ui/angular Changelog
 
+## 4.6.0
+
+Dec 15th, 2026
+
+### Features
+
+* [table-toolbar]: add table toolbar ([b8e11be](https://github.com/qualcomm/qualcomm-ui/commit/b8e11be))
+* [input]: inherit the input size from a surrounding component ([ea90adf](https://github.com/qualcomm/qualcomm-ui/commit/ea90adf))
+* [table]: derive the pagination size from the table size ([a7595a1](https://github.com/qualcomm/qualcomm-ui/commit/a7595a1))
+* [table-filters]: add table filter bar ([2fb39c6](https://github.com/qualcomm/qualcomm-ui/commit/2fb39c6))
+* [table-title-bar]: add table title bar ([283ff9e](https://github.com/qualcomm/qualcomm-ui/commit/283ff9e))
+
+### Bug Fixes
+
+* [table]: report the full row count when paginating manually ([45428b2](https://github.com/qualcomm/qualcomm-ui/commit/45428b2))
+* [table]: hide the column filter action on unfilterable columns ([cd3296e](https://github.com/qualcomm/qualcomm-ui/commit/cd3296e))
+
+### Tests
+
+* [table-title-bar]: cover title bar sizing ([b2d8754](https://github.com/qualcomm/qualcomm-ui/commit/b2d8754))
+* [table]: cover the pagination count and size ([0e9869c](https://github.com/qualcomm/qualcomm-ui/commit/0e9869c))
+* [table-filters]: cover the filter bar and column filter action ([83d3cfd](https://github.com/qualcomm/qualcomm-ui/commit/83d3cfd))
+* [input]: cover the contextual input size ([032c8b6](https://github.com/qualcomm/qualcomm-ui/commit/032c8b6))
+* [table-toolbar]: cover control sizing ([77a5f57](https://github.com/qualcomm/qualcomm-ui/commit/77a5f57))
+
+### Miscellaneous Chores
+
+* [table]: deprecate the action bar and title bar directives ([64856d1](https://github.com/qualcomm/qualcomm-ui/commit/64856d1))
+
+### Dependency Updates
+
+* [@qualcomm-ui/angular-core 3.9.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/angular-core/CHANGELOG.md#390)
+* [@qualcomm-ui/qds-core 2.4.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/qds-core/CHANGELOG.md#241)
+
 ## 4.5.0
 
 Dec 9th, 2026
