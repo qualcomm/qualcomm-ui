@@ -4,7 +4,6 @@
 import {type ReactNode, useEffect, useMemo, useRef, useState} from "react"
 
 import {selectCollection} from "@qualcomm-ui/core/select"
-import {CodeHighlight} from "@qualcomm-ui/react-mdx/code-highlight"
 import {HttpMethod} from "@qualcomm-ui/react-mdx/docs-layout"
 import {Button} from "@qualcomm-ui/react/button"
 import {Dialog} from "@qualcomm-ui/react/dialog"
@@ -16,6 +15,7 @@ import {
   buildRequest,
   getParameterKey,
   isIgnoredParameter,
+  type TryItRequest,
 } from "./build-request.js"
 import {
   findJsonMediaType,
@@ -32,6 +32,7 @@ import {
   toParameterValue,
 } from "./request-url.js"
 import {sendRequest, type TryItResult} from "./send-request.js"
+import {TryItResultView} from "./try-it-response.js"
 
 export interface OpenApiProxyData {
   allowedServers: string[]
@@ -97,17 +98,6 @@ function getServer(
     )
 }
 
-function formatBody(body: string, contentType: string | null): string {
-  if (isJsonMediaType(contentType ?? undefined)) {
-    try {
-      return JSON.stringify(JSON.parse(body), null, 2)
-    } catch {
-      return body
-    }
-  }
-  return body
-}
-
 function ParameterField({
   error,
   onChange,
@@ -168,31 +158,6 @@ function ParameterField({
   )
 }
 
-function Result({result}: {result: TryItResult}): ReactNode {
-  if (result.kind === "error") {
-    return <p className="qui-docs-openapi__try-it-error">{result.message}</p>
-  }
-  const headers = new Map(result.headers)
-  const contentType = headers.get("content-type") ?? null
-  const location = headers.get("x-openapi-proxy-location")
-  return (
-    <div className="qui-docs-openapi__try-it-result">
-      <div className="qui-docs-openapi__try-it-status">
-        {result.status} {result.statusText}
-        {location ? ` → ${location}` : null}
-      </div>
-      {result.body ? (
-        <CodeHighlight
-          code={formatBody(result.body, contentType)}
-          disableCopy
-          language={isJsonMediaType(contentType ?? undefined) ? "json" : "text"}
-          preProps={{className: "qui-docs__mdx-scrollbar"}}
-        />
-      ) : null}
-    </div>
-  )
-}
-
 /**
  * The "Try it" button and dialog of an operation page. Requests go through
  * the OpenAPI proxy.
@@ -218,7 +183,10 @@ export function TryItDialog({
     getBodyText(contentType, contentType ? content[contentType] : undefined),
   )
   const [errors, setErrors] = useState<Record<string, string>>({})
-  const [result, setResult] = useState<TryItResult | null>(null)
+  const [outcome, setOutcome] = useState<{
+    request: TryItRequest
+    result: TryItResult
+  } | null>(null)
   const [pending, setPending] = useState(false)
   const controller = useRef<AbortController | null>(null)
 
@@ -263,11 +231,14 @@ export function TryItDialog({
     controller.current = current
     setPending(true)
     try {
-      const next = await sendRequest(proxy.url, built.request, current.signal)
-      setResult(next)
+      const result = await sendRequest(proxy.url, built.request, current.signal)
+      setOutcome({request: built.request, result})
     } catch (error) {
       if (!current.signal.aborted) {
-        setResult({kind: "error", message: String(error)})
+        setOutcome({
+          request: built.request,
+          result: {kind: "error", message: String(error)},
+        })
       }
     } finally {
       if (controller.current === current) {
@@ -369,7 +340,7 @@ export function TryItDialog({
                 />
               </div>
             ) : null}
-            {result ? <Result result={result} /> : null}
+            {outcome ? <TryItResultView {...outcome} /> : null}
           </div>
         </Dialog.Body>
         <Dialog.Footer>
