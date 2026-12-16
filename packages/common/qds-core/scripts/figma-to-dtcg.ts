@@ -201,8 +201,9 @@ export function tokenFilesFromLocalVariables(
 
   for (const variable of sortBy(Object.values(localVariables), "name")) {
     // Skip remote variables because we only want to generate tokens for local
-    // variables (only the variables present in the Figma file we're processing)
-    if (variable.remote) {
+    // variables (only the variables present in the Figma file we're processing).
+    // Deleted variables are still returned while something references them.
+    if (variable.remote || variable.deletedButReferenced) {
       continue
     }
 
