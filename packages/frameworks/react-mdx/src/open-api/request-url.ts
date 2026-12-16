@@ -11,16 +11,21 @@ export interface OpenApiServer {
 
 /**
  * @param values server variable values; missing ones fall back to the default.
+ * @param base the URL a relative server URL is relative to.
  */
 export function getServerUrl(
   server: OpenApiServer | undefined,
   values: Record<string, string> = {},
+  base?: string,
 ): string {
-  const url = (server?.url ?? "https://api.example.com").replace(
+  let url = (server?.url ?? "https://api.example.com").replace(
     /\{([^}]+)\}/g,
     (placeholder, name: string) =>
       values[name] ?? server?.variables?.[name]?.default ?? placeholder,
   )
+  if (base && !/^[a-z][\w+.-]*:/i.test(url) && URL.canParse(url, base)) {
+    url = new URL(url, base).href
+  }
   return url.replace(/\/$/, "")
 }
 

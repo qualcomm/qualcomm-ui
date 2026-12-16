@@ -307,4 +307,27 @@ describe("getServerUrl", () => {
     )
     expect(getServerUrl(server, {version: ""})).toBe("https://us.example.com/")
   })
+
+  test("resolves relative URLs against the base", () => {
+    const base = "https://docs.example.com/specs/pets.json"
+    expect(getServerUrl({url: "/api/v3"}, {}, base)).toBe(
+      "https://docs.example.com/api/v3",
+    )
+    expect(getServerUrl({url: "v2"}, {}, base)).toBe(
+      "https://docs.example.com/specs/v2",
+    )
+    expect(getServerUrl({url: "//cdn.example.com/v1"}, {}, base)).toBe(
+      "https://cdn.example.com/v1",
+    )
+    expect(
+      getServerUrl(
+        {url: "{version}/api", variables: {version: {default: "v1"}}},
+        {},
+        base,
+      ),
+    ).toBe("https://docs.example.com/specs/v1/api")
+    expect(getServerUrl({url: "https://api.example.com"}, {}, base)).toBe(
+      "https://api.example.com",
+    )
+  })
 })

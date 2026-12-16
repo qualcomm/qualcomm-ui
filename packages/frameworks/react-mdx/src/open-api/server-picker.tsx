@@ -41,8 +41,13 @@ function getServerLabels(servers: OpenApiServer[]): string[] {
 /**
  * The server the code samples and the "Try it" dialog use. The pick is kept
  * across operations that offer the same server.
+ *
+ * @param base the URL relative server URLs are relative to.
  */
-export function useServerChoice(servers: OpenApiServer[]): ServerChoice {
+export function useServerChoice(
+  servers: OpenApiServer[],
+  base?: string,
+): ServerChoice {
   const labels = useMemo(() => getServerLabels(servers), [servers])
   const picked = usePickedOption(labels, {remember: true})
   const [variables, setVariables] = useState<{
@@ -65,7 +70,7 @@ export function useServerChoice(servers: OpenApiServer[]): ServerChoice {
     server,
     setVariable: (name, value) =>
       setVariables({label: picked.label, values: {...values, [name]: value}}),
-    url: server?.url ? getServerUrl(server, values) : "",
+    url: server?.url ? getServerUrl(server, values, base) : "",
     values,
   }
 }

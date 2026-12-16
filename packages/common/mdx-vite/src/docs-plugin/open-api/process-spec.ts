@@ -12,7 +12,7 @@ import {
 import {getOperations, type TagObject} from "./get-operations.js"
 import {loadOpenApiSpec} from "./load-spec.js"
 import {parseDescriptions} from "./parse-descriptions.js"
-import {getRemoteSpec, isRemoteSpec} from "./remote-specs.js"
+import {getRemoteSpec, getRemoteSpecUrl, isRemoteSpec} from "./remote-specs.js"
 
 export interface ProcessedOperation {
   /**
@@ -69,7 +69,11 @@ export function processOpenApiSpec(source: string): ProcessedSpec {
   const spec = loadOpenApiSpec(source)
   const result: ProcessedSpec = {
     operations: getOperations(spec).map((operation) => {
-      const resolved = resolveOperation(spec, operation)
+      const resolved = resolveOperation(
+        spec,
+        operation,
+        isRemoteSpec(source) ? getRemoteSpecUrl(source) : undefined,
+      )
       const details = parseDescriptions(resolved)
       const description = details.description as Root | undefined
       return {

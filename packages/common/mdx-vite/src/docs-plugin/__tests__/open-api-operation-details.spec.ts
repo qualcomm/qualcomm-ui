@@ -108,4 +108,20 @@ describe("resolveOperation", () => {
       [{name: "Missing", scheme: null, scopes: []}],
     ])
   })
+
+  test("keeps the servers as declared, with a remote spec's URL as their base", () => {
+    const operation = getOperations(document).find(
+      (op) => op.slug === "getPetById",
+    )!
+    const resolved = resolveOperation(
+      document,
+      operation,
+      "https://pets.example.com/api/openapi.json",
+    )
+    expect(resolved.servers).toEqual([{url: "https://api.example.com"}])
+    expect(resolved.serverBase).toBe(
+      "https://pets.example.com/api/openapi.json",
+    )
+    expect(resolveOperation(document, operation).serverBase).toBeUndefined()
+  })
 })

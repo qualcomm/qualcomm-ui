@@ -8,6 +8,7 @@ import {parseFrontmatterYaml} from "../markdown/markdown-file-reader.js"
 import {parseSpec} from "./parse-spec.js"
 
 const remoteSpecs = new Map<string, unknown>()
+const finalUrls = new Map<string, string>()
 const fetchErrors = new Map<string, {error: Error; failedAt: number}>()
 
 /**
@@ -29,6 +30,14 @@ export function getRemoteSpec(url: string): unknown {
     throw new Error(`OpenAPI spec was not prefetched: ${url}`)
   }
   return remoteSpecs.get(url)
+}
+
+/**
+ * The URL a prefetched spec was served from after redirects, which its
+ * relative server URLs are relative to.
+ */
+export function getRemoteSpecUrl(url: string): string {
+  return finalUrls.get(url) ?? url
 }
 
 /**
@@ -69,12 +78,14 @@ export async function prefetchRemoteSpecs(files: string[]): Promise<void> {
  */
 async function fetchSpec(url: string): Promise<void> {
   let contents: string
+  let finalUrl: string
   try {
     const response = await fetch(url, {signal: AbortSignal.timeout(30_000)})
     if (!response.ok) {
       throw new Error(`${response.status} ${response.statusText}`)
     }
     contents = await response.text()
+    finalUrl = response.url || url
   } catch (error) {
     const cause = (error as Error).cause as Error | undefined
     fetchErrors.set(url, {
@@ -87,6 +98,7 @@ async function fetchSpec(url: string): Promise<void> {
   }
   try {
     remoteSpecs.set(url, parseSpec(url, contents))
+    finalUrls.set(url, finalUrl)
     fetchErrors.delete(url)
   } catch (error) {
     fetchErrors.set(url, {error: error as Error, failedAt: Date.now()})

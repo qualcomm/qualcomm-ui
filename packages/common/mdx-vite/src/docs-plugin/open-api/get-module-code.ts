@@ -18,7 +18,9 @@ export const OPENAPI_OPERATION_MODULE_PREFIX =
  * Each operation is its own lazily imported module, so a page only loads its
  * own data: a large spec embedded in a single module can exhaust Vite's memory.
  *
- * Adds `api`, the API intro pathname, and `proxy`, `null` when disabled.
+ * Adds `api`, the API intro pathname, `proxy`, `null` when disabled, and
+ * `siteOrigin`, the request's origin. Behind a reverse proxy it can be an
+ * internal address, so the page replaces it with the browser's once it loads.
  * Loaders don't receive the React Router `basename`, so the proxy URL takes
  * it from the request URL minus the page pathname.
  */
@@ -59,7 +61,8 @@ export function getOpenApiModuleCode(
     `    return new Response("null", {headers: {"Content-Type": "application/json"}, status: 404})`,
     "  }",
     "  const proxy = allowedServers && {allowedServers, url: getProxyUrl(request, pathname)}",
-    "  return {...(await load()).default, api, proxy}",
+    "  const operation = (await load()).default",
+    "  return {...operation, api, proxy, siteOrigin: new URL(request.url).origin}",
     "}",
   ].join("\n")
 }

@@ -31,6 +31,11 @@ export interface OpenApiOperationDetails extends OpenApiOperation {
    * of one of them; an empty alternative means no authentication.
    */
   security: OpenApiSecuritySchemeUse[][]
+  /**
+   * The URL relative server URLs are relative to. Set for remote specs; the
+   * loader uses the docs site's origin for local ones.
+   */
+  serverBase?: string
   servers: unknown[]
 }
 
@@ -59,10 +64,14 @@ function resolveSecurity(
 /**
  * The operation with its descriptions still in CommonMark, as
  * `parseDescriptions` expects them.
+ *
+ * @param specUrl the URL of a remote spec, which relative server URLs are
+ * relative to.
  */
 export function resolveOperation(
   document: OpenApiDocument,
   operation: OpenApiOperation,
+  specUrl?: string,
 ): OpenApiOperationDetails {
   const pathItem = dereference(
     document.paths?.[operation.path] ?? {},
@@ -87,6 +96,7 @@ export function resolveOperation(
       document,
       spec.security ?? (document as {security?: unknown}).security,
     ),
+    serverBase: specUrl,
     servers: (spec.servers ??
       pathItem.servers ??
       (document as {servers?: unknown[]}).servers ??

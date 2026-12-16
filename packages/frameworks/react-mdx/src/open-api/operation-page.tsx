@@ -1,7 +1,7 @@
 // Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 // SPDX-License-Identifier: BSD-3-Clause-Clear
 
-import {type ReactNode, useMemo} from "react"
+import {type ReactNode, useMemo, useSyncExternalStore} from "react"
 
 import type {Root} from "hast"
 
@@ -42,7 +42,16 @@ export interface OpenApiOperationData {
    * The alternative ways to authenticate, each a set of schemes to satisfy.
    */
   security?: OpenApiSecuritySchemeUse[][]
+  /**
+   * The URL of a remote spec, which its relative server URLs are relative to.
+   */
+  serverBase?: string
   servers: OpenApiServer[]
+  /**
+   * The origin of the docs site as the server saw it, which relative server
+   * URLs of local specs are relative to until the page hydrates.
+   */
+  siteOrigin?: string
   summary?: string
 }
 
@@ -94,7 +103,16 @@ export function OperationPage({loaderData}: OperationPageProps): ReactNode {
       loaderData && omitDirectionalOperation(normalizeOperation(loaderData)),
     [loaderData],
   )
-  const serverChoice = useServerChoice(operation?.servers ?? noServers)
+  const siteOrigin = useSyncExternalStore(
+    () => () => {},
+    () => window.location.origin,
+    () => operation?.siteOrigin,
+  )
+  const serverBase = operation?.serverBase ?? siteOrigin
+  const serverChoice = useServerChoice(
+    operation?.servers ?? noServers,
+    serverBase,
+  )
   const samples = useMemo(
     () => operation && {...operation, serverUrl: serverChoice.url || undefined},
     [operation, serverChoice.url],

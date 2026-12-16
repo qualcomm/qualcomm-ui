@@ -9,7 +9,10 @@ import {join} from "node:path"
 import {afterAll, beforeAll, describe, expect, test, vi} from "vitest"
 
 import {loadOpenApiSpec} from "../open-api/load-spec.js"
-import {prefetchRemoteSpecs} from "../open-api/remote-specs.js"
+import {
+  getRemoteSpecUrl,
+  prefetchRemoteSpecs,
+} from "../open-api/remote-specs.js"
 
 const spec = {
   info: {title: "Remote", version: "1.0.0"},
@@ -27,6 +30,10 @@ describe("remote OpenAPI specs", () => {
     directory = await mkdtemp(join(tmpdir(), "qui-openapi-"))
     server = createServer((req, res) => {
       requests.push(req.url ?? "")
+      if (req.url === "/moved.json") {
+        res.writeHead(302, {location: "/v2/moved.json"}).end()
+        return
+      }
       if (req.url === "/missing.json") {
         res.writeHead(404).end()
         return
@@ -63,6 +70,13 @@ describe("remote OpenAPI specs", () => {
     )
     return file
   }
+
+  test("keeps the URL a redirected spec was served from", async () => {
+    const url = `${origin}/moved.json`
+    await prefetchRemoteSpecs([await writeMdx("moved.mdx", url)])
+
+    expect(getRemoteSpecUrl(url)).toBe(`${origin}/v2/moved.json`)
+  })
 
   test("loads a prefetched spec and fetches it only once", async () => {
     const url = `${origin}/cached.json`

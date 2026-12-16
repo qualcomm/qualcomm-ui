@@ -54,11 +54,12 @@ describe("getOpenApiModuleCode", () => {
     })
   })
 
-  test("adds the API pathname and no proxy by default", async () => {
+  test("adds the API pathname, the request origin, and no proxy", async () => {
     const loader = await getLoader({"/guide/api/getMetadata": {slug: "a"}})
     expect(await loader("/guide/api/*", "getMetadata")).toEqual({
       api: "/guide/api",
       proxy: null,
+      siteOrigin: "http://docs.test",
       slug: "a",
     })
   })
@@ -76,6 +77,15 @@ describe("getOpenApiModuleCode", () => {
         proxy: {allowedServers: ["https://api.example.com"], url: proxyUrl},
       })
     }
+  })
+
+  test("keeps a remote spec's server base", async () => {
+    const loader = await getLoader({
+      "/api/getMetadata": {serverBase: "https://pets.example.com/openapi.json"},
+    })
+    expect(await loader("/api/*", "getMetadata")).toMatchObject({
+      serverBase: "https://pets.example.com/openapi.json",
+    })
   })
 
   test("responds with a 404 for unknown operations", async () => {
