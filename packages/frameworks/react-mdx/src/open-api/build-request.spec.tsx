@@ -107,6 +107,30 @@ describe("buildRequest", () => {
     expect(request?.headers.Cookie).toBe("region=eu%20west; session=a%3Bb")
   })
 
+  test("adds the extra headers last, overriding the others", () => {
+    const {request} = buildRequest({
+      ...input,
+      credentials: [{in: "header", name: "Authorization", value: "Bearer a"}],
+      extraHeaders: "\nauthorization: Bearer b\nX-Api-Version:  2 \n",
+      values: {"header:X-Trace": "abc", "path:storeId": "1"},
+    })
+    expect(request?.headers).toEqual({
+      authorization: "Bearer b",
+      "X-Api-Version": "2",
+      "X-Trace": "abc",
+    })
+  })
+
+  test("reports the first malformed extra header line", () => {
+    expect(
+      buildRequest({
+        ...input,
+        extraHeaders: "X-Ok: 1\nnot a header",
+        values: {"path:storeId": "1"},
+      }).errors,
+    ).toEqual([{key: "headers", message: 'Line 2: expected "Name: value".'}])
+  })
+
   test("ignores reserved header parameters, even required ones", () => {
     const {request} = buildRequest({
       ...input,

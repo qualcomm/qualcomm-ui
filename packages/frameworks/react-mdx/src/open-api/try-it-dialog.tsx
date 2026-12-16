@@ -12,9 +12,22 @@ import {TextArea} from "@qualcomm-ui/react/text-area"
 import {TextInput} from "@qualcomm-ui/react/text-input"
 
 import {
+  type AuthValue,
+  getCredentials,
+  loadAuthValues,
+  loadExtraHeaders,
+  maskCredential,
+  maskHeaderLines,
+  omitEmptyAuthValues,
+  type OpenApiSecuritySchemeUse,
+  saveAuthValues,
+  saveExtraHeaders,
+} from "./auth.js"
+import {
   buildRequest,
   getParameterKey,
   isIgnoredParameter,
+  type TryItInput,
   type TryItRequest,
 } from "./build-request.js"
 import {
@@ -32,6 +45,7 @@ import {
   toParameterValue,
 } from "./request-url.js"
 import {sendRequest, type TryItResult} from "./send-request.js"
+import {TryItAuth} from "./try-it-auth.js"
 import {TryItResultView} from "./try-it-response.js"
 
 export interface OpenApiProxyData {
@@ -40,11 +54,16 @@ export interface OpenApiProxyData {
 }
 
 export interface TryItDialogProps {
+  /**
+   * Pathname of the API's intro page, which keys the stored credentials.
+   */
+  api: string
   method: string
   parameters: OpenApiParameter[]
   path: string
   proxy: OpenApiProxyData
   requestBody?: {content?: Record<string, MediaType>; required?: boolean}
+  security: OpenApiSecuritySchemeUse[][]
   servers: OpenApiServer[]
 }
 
@@ -163,11 +182,13 @@ function ParameterField({
  * the OpenAPI proxy.
  */
 export function TryItDialog({
+  api,
   method,
   parameters,
   path,
   proxy,
   requestBody,
+  security,
   servers,
 }: TryItDialogProps): ReactNode {
   const content = useMemo(() => requestBody?.content ?? {}, [requestBody])
@@ -183,6 +204,11 @@ export function TryItDialog({
     getBodyText(contentType, contentType ? content[contentType] : undefined),
   )
   const [errors, setErrors] = useState<Record<string, string>>({})
+  const [alternative, setAlternative] = useState(0)
+  const [authValues, setAuthValues] = useState<Record<string, AuthValue>>(() =>
+    loadAuthValues(api),
+  )
+  const [extraHeaders, setExtraHeaders] = useState(() => loadExtraHeaders(api))
   const [outcome, setOutcome] = useState<{
     request: TryItRequest
     result: TryItResult
@@ -200,23 +226,32 @@ export function TryItDialog({
     [contentTypes],
   )
 
+  function updateAuthValues(next: Record<string, AuthValue>) {
+    const entered = omitEmptyAuthValues(next)
+    setAuthValues(entered)
+    saveAuthValues(api, entered)
+  }
+
   function setValue(key: string, value: string) {
     setValues((previous) => ({...previous, [key]: value}))
     setErrors(({[key]: _, ...rest}) => rest)
   }
 
   async function send() {
-    const built = buildRequest({
+    const input: TryItInput = {
       body:
         sendsBody && contentType
           ? {contentType, required: requestBody?.required, text: bodyText}
           : undefined,
+      credentials: getCredentials(security[alternative] ?? [], authValues),
+      extraHeaders,
       method,
       parameters,
       path,
       serverUrl: server ?? "",
       values,
-    })
+    }
+    const built = buildRequest(input)
     if (built.errors) {
       setErrors(
         Object.fromEntries(
@@ -226,17 +261,23 @@ export function TryItDialog({
       return
     }
     setErrors({})
+    const shown =
+      buildRequest({
+        ...input,
+        credentials: input.credentials?.map(maskCredential),
+        extraHeaders: maskHeaderLines(extraHeaders),
+      }).request ?? built.request
     controller.current?.abort()
     const current = new AbortController()
     controller.current = current
     setPending(true)
     try {
       const result = await sendRequest(proxy.url, built.request, current.signal)
-      setOutcome({request: built.request, result})
+      setOutcome({request: shown, result})
     } catch (error) {
       if (!current.signal.aborted) {
         setOutcome({
-          request: built.request,
+          request: shown,
           result: {kind: "error", message: String(error)},
         })
       }
@@ -274,6 +315,18 @@ export function TryItDialog({
                 None of the servers of this API is allowed by the proxy.
               </p>
             )}
+            {security.some((uses) => uses.length) ? (
+              <TryItAuth
+                alternative={alternative}
+                onAlternativeChange={setAlternative}
+                onChange={(name, value) =>
+                  updateAuthValues({...authValues, [name]: value})
+                }
+                onClear={() => updateAuthValues({})}
+                security={security}
+                values={authValues}
+              />
+            ) : null}
             {parameterLocations.map(({in: location, title}) => {
               const group = parameters.filter(
                 (parameter) =>
@@ -340,6 +393,29 @@ export function TryItDialog({
                 />
               </div>
             ) : null}
+            <div className="qui-docs-openapi__try-it-group">
+              <div className="qui-docs-openapi__try-it-group-title">
+                Additional headers
+              </div>
+              <TextArea
+                aria-label="Additional headers"
+                errorText={errors.headers}
+                hint="One Name: value per line. Sent last, so they override other headers."
+                inputProps={{
+                  className: "qui-docs-openapi__try-it-body",
+                  rows: 3,
+                }}
+                invalid={!!errors.headers}
+                onValueChange={(value) => {
+                  setExtraHeaders(value)
+                  saveExtraHeaders(api, value)
+                  setErrors(({headers: _, ...rest}) => rest)
+                }}
+                placeholder={"Authorization: Bearer <token>\nX-Api-Version: 2"}
+                size="sm"
+                value={extraHeaders}
+              />
+            </div>
             {outcome ? <TryItResultView {...outcome} /> : null}
           </div>
         </Dialog.Body>

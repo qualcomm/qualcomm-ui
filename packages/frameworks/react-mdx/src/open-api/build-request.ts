@@ -18,6 +18,11 @@ export interface TryItCredential {
 export interface TryItInput {
   body?: {contentType: string; required?: boolean; text: string}
   credentials?: TryItCredential[]
+  /**
+   * Headers the user added, one `Name: value` per line. Sent last, so they
+   * override the others.
+   */
+  extraHeaders?: string
   method: string
   parameters: OpenApiParameter[]
   path: string
@@ -37,7 +42,8 @@ export interface TryItRequest {
 
 export interface TryItError {
   /**
-   * The {@link getParameterKey} of the field, or `body` or `server`.
+   * The {@link getParameterKey} of the field, or `body`, `headers` or
+   * `server`.
    */
   key: string
   message: string
@@ -70,6 +76,31 @@ export function isIgnoredParameter(parameter: {
     parameter.in === "header" &&
     reservedHeaders.has(parameter.name.toLowerCase())
   )
+}
+
+const headerName = /^[!#$%&'*+.^_`|~\w-]+$/
+
+/**
+ * Parses `Name: value` lines. Blank lines are skipped.
+ */
+export function parseHeaderLines(
+  text: string,
+):
+  | {error: string; headers?: never}
+  | {error?: never; headers: [string, string][]} {
+  const headers: [string, string][] = []
+  for (const [index, line] of text.split("\n").entries()) {
+    if (!line.trim()) {
+      continue
+    }
+    const colon = line.indexOf(":")
+    const name = line.slice(0, colon).trim()
+    if (colon < 0 || !headerName.test(name)) {
+      return {error: `Line ${index + 1}: expected "Name: value".`}
+    }
+    headers.push([name, line.slice(colon + 1).trim()])
+  }
+  return {headers}
 }
 
 export function getParameterKey(parameter: {in: string; name: string}): string {
@@ -107,6 +138,7 @@ function encodeCookieValue(value: string): string {
 export function buildRequest({
   body,
   credentials = [],
+  extraHeaders = "",
   method,
   parameters,
   path,
@@ -206,6 +238,14 @@ export function buildRequest({
         .map(([name, value]) => `${name}=${encodeCookieValue(value)}`)
         .join("; "),
     ])
+  }
+
+  const extra = parseHeaderLines(extraHeaders)
+  if (extra.error) {
+    errors.push({key: "headers", message: extra.error})
+  }
+  for (const [name, value] of extra.headers ?? []) {
+    headers.set(name.toLowerCase(), [name, value])
   }
 
   if (errors.length) {

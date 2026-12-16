@@ -103,6 +103,7 @@ function ResponseBody({response}: {response: TryItResponse}): ReactNode {
           className="qui-docs-openapi__try-it-json"
           data={json}
           defaultExpandedDepth={2}
+          showNonenumerable={false}
         />
       )}
     </div>

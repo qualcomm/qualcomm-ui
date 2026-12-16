@@ -10,6 +10,7 @@ import {HttpMethod, PageHeader} from "@qualcomm-ui/react-mdx/docs-layout"
 import {NotFound} from "@qualcomm-ui/react-mdx/not-found"
 import {Badge} from "@qualcomm-ui/react/badge"
 
+import type {OpenApiSecuritySchemeUse} from "./auth.js"
 import {CodeSamplesPanel} from "./code-samples-panel.js"
 import {Description} from "./description.js"
 import {omitDirectionalOperation} from "./directional-schema.js"
@@ -35,6 +36,10 @@ export interface OpenApiOperationData {
   proxy?: OpenApiProxyData | null
   requestBody?: OpenApiRequestBody
   responses?: Record<string, OpenApiResponse>
+  /**
+   * The alternative ways to authenticate, each a set of schemes to satisfy.
+   */
+  security?: OpenApiSecuritySchemeUse[][]
   servers: {url?: string}[]
   summary?: string
 }
@@ -97,6 +102,7 @@ export function OperationPage({loaderData}: OperationPageProps): ReactNode {
     proxy,
     requestBody,
     responses,
+    security = [],
     servers,
     summary,
   } = operation
@@ -104,11 +110,13 @@ export function OperationPage({loaderData}: OperationPageProps): ReactNode {
     proxy && OPEN_API_PROXY_METHODS.includes(method.toUpperCase()) ? (
       <TryItDialog
         key={`${operation.api}${path}${method}`}
+        api={operation.api ?? ""}
         method={method}
         parameters={parameters}
         path={path}
         proxy={proxy}
         requestBody={requestBody}
+        security={security}
         servers={servers}
       />
     ) : null
