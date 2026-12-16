@@ -57,6 +57,30 @@ describe("JSON array grouping options", () => {
       expectedKeys,
     )
   })
+
+  test.each([
+    [true, ["0", "1", "2", "length"]],
+    [false, ["0", "1", "2"]],
+  ])(
+    "shows the array length only when showNonenumerable is %s",
+    (showNonenumerable, expectedKeys) => {
+      const node = jsonToTree([0, 1, 2], {
+        options: {...DEFAULT_PREVIEW_OPTIONS, showNonenumerable},
+      })
+
+      expect(node.children?.map((child) => child.keyPath.at(-1))).toEqual(
+        expectedKeys,
+      )
+    },
+  )
+
+  test("marks the array length as non-enumerable", () => {
+    const node = jsonToTree([0, 1, 2], {
+      options: {...DEFAULT_PREVIEW_OPTIONS, showNonenumerable: true},
+    })
+
+    expect(node.children?.at(-1)?.isNonEnumerable).toBe(true)
+  })
 })
 
 describe("JSON node paths", () => {

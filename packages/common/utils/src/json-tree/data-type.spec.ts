@@ -96,6 +96,43 @@ describe("JSON data type detection", () => {
   })
 })
 
+describe("JSON sparse array previews", () => {
+  function sparse(length: number, entries: Record<number, unknown>): unknown[] {
+    const value = new Array<unknown>(length)
+    for (const [index, item] of Object.entries(entries)) {
+      value[Number(index)] = item
+    }
+    return value
+  }
+
+  test.each([
+    ["leading holes", sparse(6, {5: "x"}), '(6) [ empty × 5, "x" ]'],
+    ["single holes", sparse(3, {1: "x"}), '(3) [ empty, "x", empty ]'],
+    ["only holes", sparse(3, {}), "(3) [ empty × 3 ]"],
+    ["no holes", ["a", "b"], '(2) [ "a", "b" ]'],
+  ])("previews %s as %s", (_label, value, expected) => {
+    expect(getText(jsonNodeToElement(jsonToTree(value)))).toBe(expected)
+  })
+
+  test("previews array groups without holes", () => {
+    const node = jsonToTree(Array.from({length: 101}, (_, index) => index))
+    const groups = node.children?.filter((child) => !child.isNonEnumerable)
+
+    expect(groups?.map((group) => getText(jsonNodeToElement(group)))).toEqual([
+      "(100) [ 0, 1, 2, … ]",
+      "(1) [ 100 ]",
+    ])
+  })
+
+  test("counts holes toward the preview item limit", () => {
+    const node = jsonToTree(sparse(10, {9: "x"}))
+
+    expect(getText(jsonNodeToElement(node, {maxPreviewItems: 1}))).toBe(
+      "(10) [ empty × 9, … ]",
+    )
+  })
+})
+
 describe("JSON date formatting", () => {
   test.each([
     [new Date("2025-01-01T00:00:00.000Z"), "2025-01-01T00:00:00.000Z"],
