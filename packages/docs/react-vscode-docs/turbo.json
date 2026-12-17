@@ -6,18 +6,23 @@
     "build": {
       "outputs": [
         "build/**",
-        ".typedoc/**"
+        ".typescoop/**"
       ]
     },
-    "build:typedoc": {
+    "typescoop-extract": {
       "inputs": [
-        "qui-typedoc.config.ts",
-        "tsconfig.typedoc.json",
+        "typescoop.config.ts",
+        "tsconfig.typescoop.json",
+        "../../common/typescoop/src/**/*.ts",
+        "../../common/vscode-core/src/**",
         "../../frameworks/react-vscode/src/**",
-        "../../frameworks/react-core/dist/**/*.d.ts",
-        "../../common/core/dist/**/*.d.ts",
-        "../../common/dom/dist/**/*.d.ts",
-        "../../common/utils/dist/**/*.d.ts"
+        "../../frameworks/react-core/src/**",
+        "../../common/core/src/**",
+        "../../common/dom/src/**",
+        "../../common/utils/src/**"
+      ],
+      "outputs": [
+        ".typescoop/*.json"
       ]
     }
   }

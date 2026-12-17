@@ -28,7 +28,7 @@ Use a top-level `src/<component>/` folder with an `index.ts` entrypoint, React i
 
 Shared behavior belongs in `@qualcomm-ui/core` or `@qualcomm-ui/react-core`. VS Code tokens, shared styles, and opacity bindings belong in `@qualcomm-ui/vscode-core`. Component-specific styles and appearance types belong beside their React implementations. Do not import QDS components or styling APIs.
 
-Component documentation belongs in `packages/docs/react-vscode-docs`. Follow the priority order and acceptance requirements in [REACT-VSCODE-PLAN.md](../../../../REACT-VSCODE-PLAN.md).
+Component documentation belongs in `packages/docs/react-vscode-docs`.
 
 ## Use the shared VS Code foundation
 
