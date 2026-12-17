@@ -9,6 +9,9 @@ import {QuiPreloadDirective} from "@qualcomm-ui/angular/transitions"
 
 import {useQdsSegmentedControlContext} from "./qds-segmented-control-context.service"
 
+/**
+ * @deprecated in 4.5.0, migrate to `<label q-segment-group-item-root>`
+ */
 @Directive({
   hostDirectives: [QuiPreloadDirective],
   providers: [provideCheckboxContext()],

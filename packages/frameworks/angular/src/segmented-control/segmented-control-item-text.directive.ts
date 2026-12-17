@@ -9,6 +9,8 @@ import {useQdsSegmentedControlContext} from "./qds-segmented-control-context.ser
 
 /**
  * The text of the segmented control item.
+ *
+ * @deprecated in 4.5.0, migrate to `<span q-segment-group-item-text>`
  */
 @Directive({
   selector: "[q-segmented-control-item-text]",

@@ -5,6 +5,7 @@ import {Directive, type OnInit} from "@angular/core"
 
 import {useFilter} from "@qualcomm-ui/angular-core/filter-set"
 import {useTrackBindings} from "@qualcomm-ui/angular-core/machine"
+import type {FilterState} from "@qualcomm-ui/core/filter-set"
 
 import {useFilterPanelContext} from "./filter-panel-context.service"
 
@@ -12,7 +13,9 @@ import {useFilterPanelContext} from "./filter-panel-context.service"
 export class CoreFilterPanelFilterLabelDirective implements OnInit {
   protected readonly filterPanelContext = useFilterPanelContext()
 
-  protected readonly filterContext = useFilter()
+  protected readonly filterContext: {
+    (): FilterState | undefined
+  } = useFilter()
 
   protected readonly trackBindings = useTrackBindings(() => {
     const filter = this.filterContext()

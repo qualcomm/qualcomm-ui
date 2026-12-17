@@ -14,6 +14,7 @@ import type {SignalifyInput} from "@qualcomm-ui/angular-core/signals"
 import {
   provideQdsInputContext,
   QdsInputContextService,
+  useQdsInputPropsContext,
 } from "@qualcomm-ui/angular/input"
 import {createQdsInputApi} from "@qualcomm-ui/qds-core/input"
 import {
@@ -64,10 +65,22 @@ export class ComboboxRootDirective
    *
    * @default 'md'
    */
-  readonly size = input<QdsSelectSize>("md")
+  readonly size = input<QdsSelectSize>()
 
   protected readonly qdsComboboxService = inject(QdsComboboxContextService)
   protected readonly qdsInputService = inject(QdsInputContextService)
+
+  protected readonly inputPropsContext = useQdsInputPropsContext({
+    optional: true,
+  })
+
+  /**
+   * The input's own size, falling back to the size set by a surrounding
+   * component, such as a table toolbar.
+   */
+  protected readonly resolvedSize = computed(
+    () => this.size() ?? this.inputPropsContext?.()?.size,
+  )
 
   override ngOnInit() {
     this.trackBindings.extendWith(
@@ -79,7 +92,7 @@ export class ComboboxRootDirective
         createQdsSelectApi(
           {
             selectionIndicator: this.selectionIndicator(),
-            size: this.size(),
+            size: this.resolvedSize(),
           } satisfies Explicit<QdsSelectApiProps>,
           normalizeProps,
         ),
@@ -90,7 +103,7 @@ export class ComboboxRootDirective
       computed(() =>
         createQdsInputApi(
           {
-            size: this.size(),
+            size: this.resolvedSize(),
             startIcon: this.icon(),
           },
           normalizeProps,

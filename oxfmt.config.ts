@@ -14,6 +14,7 @@ const conf: OxfmtConfig = {
     "**/*.{md,mdx,yml,yaml,json}",
     "**/*.{webmanifest}",
     "packages/common/tailwind-plugin/src/qui*.css",
+    "packages/common/codemod/src/migrations/**/__tests__/mocks/**",
   ],
 }
 

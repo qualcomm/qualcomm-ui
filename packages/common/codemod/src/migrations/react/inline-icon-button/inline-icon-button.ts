@@ -8,7 +8,6 @@ import {Node, type SourceFile, SyntaxKind} from "ts-morph"
 import {
   COMPACT_DENSITY,
   describeInlineIconButtonResult,
-  getAttributeSeparator,
   getInlineIconButtonStatus,
   GHOST_VARIANT,
   type InlineIconButtonResult,
@@ -16,6 +15,7 @@ import {
 import {
   applyEdits,
   type Edit,
+  getAttributeSeparator,
   getImportedLocals,
   getTopLevelBindings,
   moveNamedImports,

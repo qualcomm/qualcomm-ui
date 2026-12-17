@@ -1,13 +1,13 @@
-import {useState} from "react"
+import {type FormEvent, type ReactNode, useState} from "react"
 
-import {describe, expect, test} from "vitest"
+import {describe, expect, test, vi} from "vitest"
 import {render} from "vitest-browser-react"
 import {page} from "vitest/browser"
 
 import {type MultiComponentTestCase, runTests} from "~test-utils/runner"
 
 import {Radio} from "./index"
-import {RadioGroup} from "./radio-group"
+import {RadioGroup, type RadioGroupRootProps} from "./radio-group"
 
 const demoGroupLabel = "Radio Group Label"
 const demoGroupError = "Demo Group Error"
@@ -662,6 +662,211 @@ const tests: MultiComponentTestCase[] = [
   },
 ]
 
+interface GroupProps extends RadioGroupRootProps {}
+
+type FormValues = Record<string, FormDataEntryValue>
+
+function handleSubmit(
+  event: FormEvent<HTMLFormElement>,
+  onSubmit: (data: FormValues) => void,
+) {
+  event.preventDefault()
+  onSubmit(Object.fromEntries(new FormData(event.currentTarget)))
+}
+
+function ControlledHarness({
+  renderGroup: RenderGroup,
+}: {
+  renderGroup: (props: GroupProps) => ReactNode
+}) {
+  const [value, setValue] = useState<string | null>("option1")
+  return (
+    <>
+      <RenderGroup name="choice" onValueChange={setValue} value={value} />
+      <button onClick={() => setValue("option3")} type="button">
+        Set option3
+      </button>
+    </>
+  )
+}
+
+async function expectOnlyChecked(label: string) {
+  for (const option of radioOptions) {
+    const radio = page.getByLabelText(option.label)
+    if (option.label === label) {
+      await expect.element(radio).toBeChecked()
+    } else {
+      await expect.element(radio).not.toBeChecked()
+    }
+  }
+}
+
+const formAndControlTests: MultiComponentTestCase<GroupProps>[] = [
+  {
+    composite({children, ...props}: GroupProps = {}) {
+      return (
+        <RadioGroup.Root {...props}>
+          <RadioGroup.Label>{demoGroupLabel}</RadioGroup.Label>
+          {children}
+          <RadioGroup.Items>
+            {radioOptions.map((option) => (
+              <Radio
+                key={option.value}
+                label={option.label}
+                value={option.value}
+              />
+            ))}
+          </RadioGroup.Items>
+        </RadioGroup.Root>
+      )
+    },
+    simple({children, ...props}: GroupProps = {}) {
+      return (
+        <RadioGroup label={demoGroupLabel} {...props}>
+          {children}
+          {radioOptions.map((option) => (
+            <Radio
+              key={option.value}
+              label={option.label}
+              value={option.value}
+            />
+          ))}
+        </RadioGroup>
+      )
+    },
+    testCase(Component) {
+      test(`controlled value updates check the matching radio - ${Component.name}`, async () => {
+        await render(<ControlledHarness renderGroup={Component} />)
+
+        await page.getByRole("button", {name: "Set option3"}).click()
+
+        await expectOnlyChecked("Option 3")
+      })
+
+      test(`controlled value updates are submitted with the form - ${Component.name}`, async () => {
+        const onSubmit = vi.fn()
+        await render(
+          <form onSubmit={(event) => handleSubmit(event, onSubmit)}>
+            <ControlledHarness renderGroup={Component} />
+            <button type="submit">Submit</button>
+          </form>,
+        )
+
+        await page.getByRole("button", {name: "Set option3"}).click()
+        await page.getByRole("button", {name: "Submit"}).click()
+
+        expect(onSubmit).toHaveBeenCalledWith({choice: "option3"})
+      })
+
+      test(`controlled value stays on the controlled radio when the parent ignores changes - ${Component.name}`, async () => {
+        const onValueChange = vi.fn()
+        await render(
+          <Component onValueChange={onValueChange} value="option1" />,
+        )
+
+        await page.getByText("Option 2").click()
+
+        await expect.poll(() => onValueChange).toHaveBeenCalledWith("option2")
+        await expectOnlyChecked("Option 1")
+      })
+
+      test(`item state reports disabled inside a disabled ancestor fieldset - ${Component.name}`, async () => {
+        await render(
+          <fieldset disabled>
+            <Component defaultValue="option1">
+              <RadioGroup.RadioContext>
+                {(api) => (
+                  <span>
+                    Option 1 disabled:{" "}
+                    {`${api.getItemState({value: "option1"}).disabled}`}
+                  </span>
+                )}
+              </RadioGroup.RadioContext>
+            </Component>
+          </fieldset>,
+        )
+
+        await expect
+          .element(page.getByText("Option 1 disabled: true"))
+          .toBeVisible()
+      })
+
+      test(`form reset restores the defaultValue - ${Component.name}`, async () => {
+        await render(
+          <form>
+            <Component defaultValue="option1" name="choice" />
+            <button type="reset">Reset</button>
+          </form>,
+        )
+
+        await page.getByText("Option 3").click()
+        await expectOnlyChecked("Option 3")
+
+        await page.getByRole("button", {name: "Reset"}).click()
+        await expectOnlyChecked("Option 1")
+      })
+
+      test(`form reset restores the defaultValue when the group joins a form through the form prop - ${Component.name}`, async () => {
+        await render(
+          <>
+            <form id="external-form">
+              <button type="reset">Reset</button>
+            </form>
+            <Component
+              defaultValue="option1"
+              form="external-form"
+              name="choice"
+            />
+          </>,
+        )
+
+        await page.getByText("Option 3").click()
+        await expectOnlyChecked("Option 3")
+
+        await page.getByRole("button", {name: "Reset"}).click()
+        await expectOnlyChecked("Option 1")
+      })
+
+      test(`read-only group is marked aria-readonly - ${Component.name}`, async () => {
+        await render(<Component readOnly />)
+
+        await expect
+          .element(page.getByRole("radiogroup", {name: demoGroupLabel}))
+          .toHaveAttribute("aria-readonly", "true")
+      })
+
+      test(`required group marks every radio as required - ${Component.name}`, async () => {
+        await render(<Component required />)
+
+        for (const option of radioOptions) {
+          await expect.element(page.getByLabelText(option.label)).toBeRequired()
+        }
+      })
+
+      test(`required group blocks native form submission until a radio is checked - ${Component.name}`, async () => {
+        const onSubmit = vi.fn()
+        await render(
+          <form onSubmit={(event) => handleSubmit(event, onSubmit)}>
+            <Component name="choice" required />
+            <button type="submit">Submit</button>
+          </form>,
+        )
+
+        await page.getByRole("button", {name: "Submit"}).click()
+        expect(onSubmit).not.toHaveBeenCalled()
+
+        await page.getByText("Option 2").click()
+        await page.getByRole("button", {name: "Submit"}).click()
+        expect(onSubmit).toHaveBeenCalledWith({choice: "option2"})
+      })
+    },
+  },
+]
+
 describe("Radio", () => {
   runTests(tests)
+})
+
+describe("RadioGroup form and controlled state", () => {
+  runTests(formAndControlTests)
 })

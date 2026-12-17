@@ -1,0 +1,23 @@
+---
+title: Filter Panel
+hideToc: true
+---
+
+import {QdsDemo} from "~components/demo"
+
+# {frontmatter.title}
+
+In client-side filtering, the entire dataset is loaded up front. The option counts come from the table's faceted row models, and so do the slider bounds.
+
+::: terms
+filter panel, sidebar, faceted search, facet counts, option counts, getTableFilterSetProps, useFilterSet, q-filter-panel-root-provider, q-filter-set-provider, q-table-filter-bar, getFacetedRowModel, getFacetedUniqueValues, getFacetedMinMaxValues, createDateFilterFn, client-side filtering, local filtering
+:::
+
+## Overview
+
+- In this demo, the filters render in a [Filter Panel](https://angular.qui.qualcomm.com/components/filters/filter-panel) beside the table.
+- The `q-table-filter-bar` above the table shows the applied filters. The panel and the filter bar share one filter set from `useFilterSet`.
+- The `getTableFilterSetProps(table)` utility connects the filters to the table's column filters, and resolves each filter's label, options, counts, and range bounds from its column.
+- The filter controls are documented in the [Filter Controls](https://angular.qui.qualcomm.com/components/filters/filter-controls) docs.
+
+<QdsDemo expanded name="FiltersPanelDemo" />

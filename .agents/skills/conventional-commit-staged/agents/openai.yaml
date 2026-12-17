@@ -1,0 +1,7 @@
+interface:
+  display_name: "Conventional Commit Staged"
+  short_description: "Split staged changes into clean conventional commits without touching unstaged work"
+  default_prompt: "Use $conventional-commit-staged to commit the staged changes as conventional commits."
+
+policy:
+  allow_implicit_invocation: false

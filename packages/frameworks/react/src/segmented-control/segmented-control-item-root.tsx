@@ -17,6 +17,10 @@ import {mergeProps} from "@qualcomm-ui/utils/merge-props"
 
 import {useQdsSegmentedControlContext} from "./qds-segmented-control-context.js"
 
+/**
+ * @deprecated in 2.6.0, migrate to `SegmentGroupItemRootProps` from
+ * `@qualcomm-ui/react/segment-group`
+ */
 export interface SegmentedControlItemRootProps
   extends SegmentedControlItemApiProps, ElementRenderProp<"label"> {
   /**

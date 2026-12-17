@@ -59,15 +59,18 @@ Enforces that certain QUI components have an `aria-label` or `aria-labelledby` a
 - `q-icon-button`
 - `q-inline-icon-button`
 - `q-header-bar-action-icon-button`
+- `q-segment-group`
 
 ```html
 <!-- Invalid -->
 <button q-icon-button icon="close"></button>
+<fieldset q-segment-group></fieldset>
 
 <!-- Valid -->
 <button q-icon-button icon="close" aria-label="Close dialog"></button>
 <button q-icon-button icon="close" aria-labelledby="close-label"></button>
 <button q-icon-button icon="close" [attr.aria-label]="closeLabel"></button>
+<fieldset q-segment-group aria-label="View"></fieldset>
 ```
 
 #### avatar-image-alt

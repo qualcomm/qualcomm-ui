@@ -24,7 +24,14 @@ export function Demo({
   const [theme] = useTheme()
   const {brand, setBrand} = useQdsThemeContext()
   const {hideDemoBrandSwitcher} = useGlobalConfigContext()
-  const [demo, setDemo] = useState<ReactDemoData>(getDemo(props.name))
+  /**
+   * Fast Refresh preserves state by position, so when demos are reordered in an
+   * MDX file this component keeps its state while `name` changes. The HMR
+   * payload is only used while it matches the current name, otherwise the
+   * source code from the previous demo would stick to this slot.
+   */
+  const [hmrDemo, setHmrDemo] = useState<ReactDemoData | null>(null)
+  const demo = hmrDemo?.demoName === props.name ? hmrDemo : getDemo(props.name)
 
   useEffect(() => {
     if (!import.meta.hot) {
@@ -32,7 +39,7 @@ export function Demo({
     }
     const handler = (data: ReactDemoData) => {
       if (data.demoName === props.name) {
-        setDemo(data)
+        setHmrDemo(data)
       }
     }
     import.meta.hot.on("qui-demo:update", handler)

@@ -1,0 +1,298 @@
+---
+title: Segment Group
+description: A segment group presents a linear set of mutually exclusive options. Checking one segment unchecks the others.
+component: SegmentGroup
+aliases: [segment picker, view switcher, single select toggle, radio segments]
+badges:
+  - id: beta
+    label: Beta
+    url: /versioning#beta
+  - id: since
+    label: 2.6.0
+    url: https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#260
+---
+
+import {TypeDocAttributes, TypeDocProps} from "@qualcomm-ui/react-mdx/typedoc"
+import {Demo} from "~components/demo"
+import * as demos from "./demos"
+
+# {frontmatter.title}
+
+{frontmatter.description}
+
+```tsx
+import {SegmentGroup} from "@qualcomm-ui/react/segment-group"
+```
+
+## Usage
+
+Use a segment group to pick one value from a small set of related options. Common uses include switching between views of the same data and filtering content.
+
+- The component behaves similarly to a [Radio](../radio+/_radio.mdx)
+- At most one item is checked at a time. The value is a `string`, or `null` when no item is checked.
+
+## Examples
+
+### Simple
+
+::: terms
+basic example, getting started
+:::
+
+Use the simple API to create segment group items using minimal markup. Each `SegmentGroup.Item` renders its text and hidden input.
+
+<Demo
+  name="SegmentGroupSimpleDemo"
+  component={demos.SegmentGroupSimpleDemo}
+/>
+
+### Composite
+
+::: terms
+subcomponents, custom structure, nested components
+:::
+
+Build with the composite API for granular control. This API requires you to provide each subcomponent, but gives you full control over the structure and layout.
+
+<Demo
+  name="SegmentGroupCompositeDemo"
+  component={demos.SegmentGroupCompositeDemo}
+/>
+
+### Orientation
+
+Use the [orientation](#orientation-1) prop to control the layout direction of the segment group. Options include:
+
+- `horizontal`: Items are laid out in a row (default).
+- `vertical`: Items are laid out in a column.
+
+<Demo
+  name="SegmentGroupOrientationDemo"
+  component={demos.SegmentGroupOrientationDemo}
+/>
+
+### Emphasis
+
+::: terms
+appearance, styling, color scheme
+:::
+
+Use the [emphasis](#emphasis-1) prop to set the color of the checked item. The available values are `brand` (default), `neutral`, `inverse`, and `high-contrast`.
+
+<Demo
+  name="SegmentGroupEmphasisDemo"
+  component={demos.SegmentGroupEmphasisDemo}
+/>
+
+### Icon
+
+Use the [icon](#icon-1) prop on `SegmentGroup.Item` or `SegmentGroup.ItemRoot` to render an icon before the item content.
+
+<Demo name="SegmentGroupIconDemo" component={demos.SegmentGroupIconDemo} />
+
+### Icon only
+
+Items without text require an `aria-label` that describes their purpose.
+
+- On `SegmentGroup.Item`, the [aria-label](#aria-label) prop is forwarded to the hidden input.
+- With the composite API, set `aria-label` on `SegmentGroup.HiddenInput`.
+
+Pick icons whose meaning is clear without text.
+
+<Demo
+  name="SegmentGroupIconOnlyDemo"
+  component={demos.SegmentGroupIconOnlyDemo}
+/>
+
+### Layout
+
+Use the [layout](#layout-1) prop to control how the segment group is sized within its container. Options include:
+
+- `hug`: Content-sized. The width matches the items only (default).
+- `fill`: Full width. Items share the available space evenly.
+
+<Demo
+  name="SegmentGroupLayoutDemo"
+  component={demos.SegmentGroupLayoutDemo}
+/>
+
+### Size
+
+::: terms
+small, medium, large
+:::
+
+Use the [size](#size-1) prop to set the size of the items, text, and icons. The available sizes are `sm`, `md` (default), and `lg`.
+
+<Demo name="SegmentGroupSizeDemo" component={demos.SegmentGroupSizeDemo} />
+
+### Shape
+
+::: terms
+rounded corners, pill
+:::
+
+Use the [shape](#shape-1) prop to set the corner shape of the track and the checked item. The available values are `square` (default) and `rounded`.
+
+<Demo
+  name="SegmentGroupShapeDemo"
+  component={demos.SegmentGroupShapeDemo}
+/>
+
+### Density
+
+::: terms
+compact, condensed, dense
+:::
+
+Use the [density](#density-1) prop to reduce the padding and height of the items. The available values are `default` (default) and `compact`.
+
+<Demo
+  name="SegmentGroupDensityDemo"
+  component={demos.SegmentGroupDensityDemo}
+/>
+
+### Disabled
+
+- Set the root's [disabled](#disabled-1) prop to disable the entire group.
+- Set an item's [disabled](#disabled-2) prop to disable that item only. Arrow key navigation skips disabled items.
+- A disabled parent `<fieldset>` disables the group.
+
+<Demo
+  name="SegmentGroupDisabledDemo"
+  component={demos.SegmentGroupDisabledDemo}
+/>
+
+### Read-only
+
+Set the [readOnly](#readOnly) prop to prevent the user from changing the checked item. The items stay focusable.
+
+<Demo
+  name="SegmentGroupReadOnlyDemo"
+  component={demos.SegmentGroupReadOnlyDemo}
+/>
+
+### Controlled state
+
+::: terms
+programmatic control
+:::
+
+Use the [value](#value) and [onValueChange](#onValueChange) props to control the checked item. Set `value` to `null` to clear the selection. The demo's Clear button does this.
+
+<Demo
+  name="SegmentGroupControlledDemo"
+  component={demos.SegmentGroupControlledDemo}
+/>
+
+## Accessibility
+
+::: terms
+screen reader, a11y
+:::
+
+- The root has `role="radiogroup"`. Screen readers announce each item as a radio button.
+- All items share one `name`, so the browser treats them as a single radio group.
+- Use [Tabs](../tabs+/_tabs.mdx) instead when each segment shows its own content panel. Tabs link each trigger to its panel with the `tab` and `tabpanel` roles.
+
+### Accessible name
+
+`SegmentGroup.Root` requires an accessible name. Set `aria-label`, or set `aria-labelledby` to the id of a visible label.
+
+```tsx
+<SegmentGroup.Root aria-label="View" defaultValue="chart">
+  <SegmentGroup.Item value="chart">Chart</SegmentGroup.Item>
+  <SegmentGroup.Item value="table">Table</SegmentGroup.Item>
+</SegmentGroup.Root>
+```
+
+### Keyboard navigation
+
+::: terms
+keyboard shortcuts, keyboard support, focus management
+:::
+
+The group is a single `Tab` stop. The following keys are supported:
+
+- `Tab`/`Shift + Tab`: Move focus into and out of the group. Focus enters on the checked item. When no item is checked, `Tab` moves focus to the first enabled item.
+- `ArrowRight`/`ArrowDown`: Move focus to the next enabled item and check it. Focus wraps from the last item to the first.
+- `ArrowLeft`/`ArrowUp`: Move focus to the previous enabled item and check it. Focus wraps from the first item to the last.
+- `Space`: Check the focused item.
+
+Both arrow key pairs work in either orientation.
+
+## API
+
+### \<SegmentGroup.Root>
+
+<TypeDocProps name="SegmentGroupRootProps" />
+
+<TypeDocAttributes
+  name={["QdsSegmentGroupRootBindings", "RadioGroupBindings"]}
+/>
+
+### \<SegmentGroup.Item>
+
+The `SegmentGroup.Item` extends the [SegmentGroup.ItemRoot](#segment-group-item-root) with the following props:
+
+<TypeDocProps
+  name="SegmentGroupItemProps"
+  omitFrom="SegmentGroupItemRootProps"
+/>
+
+### \<SegmentGroup.Context>
+
+<TypeDocProps name="SegmentGroupContextProps" />
+
+### RadioApi
+
+The segment group runs on the radio group's API. `SegmentGroup.Context` provides it.
+
+<TypeDocProps
+  name="RadioApi"
+  omit={[
+    "getGroupBindings",
+    "getGroupErrorTextBindings",
+    "getGroupHintBindings",
+    "getGroupItemsBindings",
+    "getLabelBindings",
+    "getRadioBindings",
+    "getRadioControlBindings",
+    "getRadioHiddenInputBindings",
+    "getRadioHintBindings",
+    "getRadioLabelBindings",
+  ]}
+  partial
+/>
+
+## Composite API
+
+### \<SegmentGroup.ItemRoot>
+
+<TypeDocProps name="SegmentGroupItemRootProps" />
+
+<TypeDocAttributes
+  name={["QdsSegmentGroupItemBindings", "RadioItemBindings"]}
+  omit={["data-invalid"]}
+/>
+
+### \<SegmentGroup.ItemText>
+
+<TypeDocProps name="SegmentGroupItemTextProps" />
+
+<TypeDocAttributes
+  name={["QdsSegmentGroupItemTextBindings", "RadioItemLabelBindings"]}
+  omit={["data-invalid"]}
+/>
+
+### \<SegmentGroup.HiddenInput>
+
+<TypeDocProps name="SegmentGroupHiddenInputProps" />
+
+<TypeDocAttributes
+  name={[
+    "QdsSegmentGroupItemHiddenInputBindings",
+    "RadioItemHiddenInputBindings",
+  ]}
+  omit={["data-invalid"]}
+/>

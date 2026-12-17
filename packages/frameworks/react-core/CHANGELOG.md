@@ -1,5 +1,35 @@
 # @qualcomm-ui/react-core Changelog
 
+## 1.13.1
+
+Dec 9th, 2026
+
+### Miscellaneous Chores
+
+* [segmented-control]: deprecate in favor of segment group ([c6ad561](https://github.com/qualcomm/qualcomm-ui/commit/c6ad561))
+* keep namespace exports tree-shakable in library builds ([663cfb7](https://github.com/qualcomm/qualcomm-ui/commit/663cfb7))
+
+### Dependency Updates
+
+* [@qualcomm-ui/core 1.16.3](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1163)
+* [@qualcomm-ui/dom 1.4.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#140)
+
+## 1.13.0
+
+Dec 2nd, 2026
+
+### Features
+
+* [stepper]: add `lazyMount` and `unmountOnExit` to control when step content is rendered ([f3b46b8](https://github.com/qualcomm/qualcomm-ui/commit/f3b46b844ebfb8d070476ff61566a799d35e307a))
+
+### Miscellaneous Chores
+
+* [deps]: use catalog for vitest-browser-react, update vitest ([73381b9](https://github.com/qualcomm/qualcomm-ui/commit/73381b9))
+
+### Dependency Updates
+
+* [@qualcomm-ui/core 1.16.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1162)
+
 ## 1.12.1
 
 Dec 1st, 2026
@@ -8,9 +38,11 @@ Dec 1st, 2026
 
 * [use-filter]: keep the same filter across renders when the options are passed inline ([57327eb](https://github.com/qualcomm/qualcomm-ui/commit/57327ebf6d17c000bf9e300d120d3e3fb3fc74ca))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/core@1.16.1, @qualcomm-ui/utils@1.8.0, @qualcomm-ui/dom@1.3.6]
+* [@qualcomm-ui/core 1.16.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1161)
+* [@qualcomm-ui/utils 1.8.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#180)
+* [@qualcomm-ui/dom 1.3.6](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#136)
 
 ## 1.12.0
 
@@ -23,9 +55,11 @@ Nov 24th, 2026
 * [tree]: toggle checkable leaves on activation and skip disabled descendants ([5fd93bc](https://github.com/qualcomm/qualcomm-ui/commit/5fd93bc))
 * [filter-panel]: add the filter panel ([3c67889](https://github.com/qualcomm/qualcomm-ui/commit/3c67889))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/utils@1.7.0, @qualcomm-ui/core@1.16.0, @qualcomm-ui/dom@1.3.5]
+* [@qualcomm-ui/utils 1.7.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#170)
+* [@qualcomm-ui/core 1.16.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1160)
+* [@qualcomm-ui/dom 1.3.5](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#135)
 
 ## 1.11.1
 
@@ -35,9 +69,11 @@ Nov 23rd, 2026
 
 * [presence]: allow dismissing lazily mounted content on first open ([a1d752d](https://github.com/qualcomm/qualcomm-ui/commit/a1d752d))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/utils@1.6.1, @qualcomm-ui/core@1.15.1, @qualcomm-ui/dom@1.3.4]
+* [@qualcomm-ui/utils 1.6.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#161)
+* [@qualcomm-ui/core 1.15.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1151)
+* [@qualcomm-ui/dom 1.3.4](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#134)
 
 ## 1.11.0
 
@@ -48,9 +84,11 @@ Nov 12th, 2026
 * [collapsible]: add lazyMount and unmountOnExit support ([82004ca](https://github.com/qualcomm/qualcomm-ui/commit/82004ca))
 * implement JSON Viewer component ([82004ca](https://github.com/qualcomm/qualcomm-ui/commit/82004ca))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/core@1.15.0, @qualcomm-ui/utils@1.6.0, @qualcomm-ui/dom@1.3.3]
+* [@qualcomm-ui/core 1.15.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1150)
+* [@qualcomm-ui/utils 1.6.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#160)
+* [@qualcomm-ui/dom 1.3.3](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#133)
 
 ## 1.10.1
 
@@ -59,7 +97,12 @@ Nov 9th, 2026
 ### Miscellaneous Chores
 
 * update documentation link in readme ([eecc3d8](https://github.com/qualcomm/qualcomm-ui/commit/eecc3d8))
-* **deps:** update dependencies [@qualcomm-ui/core@1.14.1, @qualcomm-ui/dom@1.3.2, @qualcomm-ui/utils@1.5.1]
+
+### Dependency Updates
+
+* [@qualcomm-ui/core 1.14.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1141)
+* [@qualcomm-ui/dom 1.3.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#132)
+* [@qualcomm-ui/utils 1.5.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#151)
 
 ## 1.10.0
 
@@ -70,25 +113,26 @@ Oct 20th, 2026
 * add image-viewer component ([0cf432e](https://github.com/qualcomm/qualcomm-ui/commit/0cf432e))
 * [menu]: add header and footer sections ([82f7153](https://github.com/qualcomm/qualcomm-ui/commit/82f7153e530462217f73152f38cc31fb58fc867a))
 
-### Code Refactoring
-
-* [image-viewer]: use popup approach for interactive image ([49b09e3](https://github.com/qualcomm/qualcomm-ui/commit/49b09e3))
-
 ### Bug Fixes
 
 * [menu]: emit `selected`/`onSelect` on checkbox and radio items ([2817557](https://github.com/qualcomm/qualcomm-ui/commit/2817557bb3fbfb120171d71ef28b87df498b6ab6))
 
-### Miscellaneous Chores
+### Code Refactoring
 
-* **deps:** update dependencies [@qualcomm-ui/core@1.14.0, @qualcomm-ui/dom@1.3.1]
+* [image-viewer]: use popup approach for interactive image ([49b09e3](https://github.com/qualcomm/qualcomm-ui/commit/49b09e3))
+
+### Dependency Updates
+
+* [@qualcomm-ui/core 1.14.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1140)
+* [@qualcomm-ui/dom 1.3.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#131)
 
 ## 1.9.1
 
 Sep 29th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/core@1.13.1]
+* [@qualcomm-ui/core 1.13.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1131)
 
 ## 1.9.0
 
@@ -118,9 +162,11 @@ Aug 30th, 2026
 
 * [machine]: only clear an element id when it is still the registered one ([19d0b82](https://github.com/qualcomm/qualcomm-ui/commit/19d0b82))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/core@1.13.0, @qualcomm-ui/utils@1.5.0, @qualcomm-ui/dom@1.3.0]
+* [@qualcomm-ui/core 1.13.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1130)
+* [@qualcomm-ui/utils 1.5.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#150)
+* [@qualcomm-ui/dom 1.3.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#130)
 
 ## 1.6.1
 
@@ -142,9 +188,11 @@ Aug 18th, 2026
 
 * [listbox]: document component usage ([200dad7](https://github.com/qualcomm/qualcomm-ui/commit/200dad7))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/core@1.12.0, @qualcomm-ui/dom@1.2.0, @qualcomm-ui/utils@1.4.0]
+* [@qualcomm-ui/core 1.12.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1120)
+* [@qualcomm-ui/dom 1.2.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#120)
+* [@qualcomm-ui/utils 1.4.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#140)
 
 ## 1.5.10
 
@@ -157,32 +205,33 @@ Aug 16th, 2026
 ### Miscellaneous Chores
 
 - [types]: support TS 6.0 ([cb71a86](https://github.com/qualcomm/qualcomm-ui/commit/cb71a86))
-- **deps:** update dependencies [@qualcomm-ui/utils@1.3.3, @qualcomm-ui/core@1.11.8, @qualcomm-ui/dom@1.1.6]
+
+### Dependency Updates
+
+- [@qualcomm-ui/utils 1.3.3](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#133)
+- [@qualcomm-ui/core 1.11.8](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1118)
+- [@qualcomm-ui/dom 1.1.6](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#116)
 
 ## 1.5.9
 
 Jul 28th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/core@1.11.7]
+- [@qualcomm-ui/core 1.11.7](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1117)
 
 ## 1.5.8
 
 Jul 1st, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/dom@1.1.5, @qualcomm-ui/core@1.11.6]
+- [@qualcomm-ui/dom 1.1.5](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#115)
+- [@qualcomm-ui/core 1.11.6](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1116)
 
 ## 1.5.7
 
 Jun 10th, 2026
-
-### Miscellaneous Chores
-
-- lint ([996b90a](https://github.com/qualcomm/qualcomm-ui/commit/996b90a))
-- **deps:** update dependencies [@qualcomm-ui/utils@1.3.2, @qualcomm-ui/dom@1.1.4, @qualcomm-ui/core@1.11.5]
 
 ### Code Refactoring
 
@@ -191,6 +240,16 @@ Jun 10th, 2026
 ### Styles
 
 - apply lint updates ([9fec50d](https://github.com/qualcomm/qualcomm-ui/commit/9fec50d))
+
+### Miscellaneous Chores
+
+- lint ([996b90a](https://github.com/qualcomm/qualcomm-ui/commit/996b90a))
+
+### Dependency Updates
+
+- [@qualcomm-ui/utils 1.3.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#132)
+- [@qualcomm-ui/dom 1.1.4](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#114)
+- [@qualcomm-ui/core 1.11.5](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1115)
 
 ## 1.5.6
 
@@ -204,9 +263,9 @@ Jun 5th, 2026
 
 Jun 5th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/core@1.11.4]
+- [@qualcomm-ui/core 1.11.4](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1114)
 
 ## 1.5.4
 

@@ -1,10 +1,15 @@
 {
-  "extends": "./tsconfig.analog-vitest.json",
+  "extends": "@qualcomm-ui/tsconfig/tsconfig.vitest.json",
   "compilerOptions": {
     "composite": true,
+    "emitDeclarationOnly": false,
     "outDir": "node_modules/.cache/tsc/out-spec",
-    "tsBuildInfoFile": "node_modules/.cache/tsc/.tsbuildinfo-spec"
+    "tsBuildInfoFile": "node_modules/.cache/tsc/.tsbuildinfo-spec",
+    "paths": {
+      "@qualcomm-ui/angular-core/*": ["./src/*/index.ts"]
+    }
   },
+  "include": ["src/**/*.spec.ts", "./test"],
   "references": [
     {
       "path": "./tsconfig.lib.json"

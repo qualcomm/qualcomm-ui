@@ -1,8 +1,12 @@
 ---
 title: Segmented Control
-description: A segmented control presents a linear set of selectable segments, supporting both single- and multi-select interactions. It offers immediate visual feedback and maintains coherence across related options.
 component: SegmentedControl
 aliases: [toggle group, segment picker, pill selector]
+deprecated: true
+badges:
+  - id: deprecated
+    label: Deprecated
+    url: https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#260
 ---
 
 import {TypeDocAttributes, TypeDocProps} from "@qualcomm-ui/react-mdx/typedoc"
@@ -11,7 +15,9 @@ import * as demos from "./demos"
 
 # {frontmatter.title}
 
-{frontmatter.description}
+This component was deprecated in v2.6.0. Migrate to the [Segment Group](../segment-group+/_segment-group.mdx) component.
+
+A segmented control presents a linear set of selectable segments, supporting both single- and multi-select interactions. It offers immediate visual feedback and maintains coherence across related options.
 
 ```tsx
 import {SegmentedControl} from "@qualcomm-ui/react/segmented-control"
@@ -19,8 +25,7 @@ import {SegmentedControl} from "@qualcomm-ui/react/segmented-control"
 
 ## Usage
 
-The `SegmentedControl` component allows users to make a selection from multiple options, exclusive (similar to radio buttons) or not (similar to checkboxes).
-It is typically used for filtering content, sorting elements or switching between views within the same context.
+The `SegmentedControl` component allows users to make a selection from multiple options, exclusive (similar to radio buttons) or not (similar to checkboxes). It is typically used for filtering content, sorting elements or switching between views within the same context.
 
 ## Examples
 
@@ -82,7 +87,7 @@ Use the [orientation](./#orientation-1) prop to control the layout direction of 
 
 ### Icon
 
-Use the [icon](./#icon-1) prop on the `SegmentedControl.Item` or `SegmentedControl.ItemRoot` components to add icons to the segmented control items.
+Use the [icon](./#icon-1) prop on the `SegmentedControl.Item` or `SegmentedControl.ItemRoot` components to render an icon before the item content.
 
 <Demo
   name="SegmentedControlIconDemo"

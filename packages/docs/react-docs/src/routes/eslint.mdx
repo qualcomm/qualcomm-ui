@@ -50,14 +50,17 @@ Enforces that certain QUI components have an `aria-label` or `aria-labelledby` a
 - `IconButton`
 - `InlineIconButton`
 - `HeaderBarActionIconButton`
+- `SegmentGroup.Root`
 
 ```tsx
 // Invalid
 <IconButton icon={/*...*/} />
+<SegmentGroup.Root>{/*...*/}</SegmentGroup.Root>
 
 // Valid
 <IconButton icon={/*...*/} aria-label="Close dialog" />
 <IconButton icon={/*...*/} aria-labelledby="close-label" />
+<SegmentGroup.Root aria-label="View">{/*...*/}</SegmentGroup.Root>
 ```
 
 #### avatar-image-alt

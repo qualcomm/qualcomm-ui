@@ -1,19 +1,30 @@
 ---
 title: Pagination (Server-side)
+hideToc: true
 ---
 
 import {QdsDemo} from "~components/demo"
 
 # {frontmatter.title}
 
+This page demonstrates server-side pagination with a simulated backend API.
+
 ::: terms
-remote paging, paging, PaginationState, manualPagination, onPaginationChange, pageCount, totalCount
+remote paging, paging, PaginationState, manualPagination, onPaginationChange, pageCount, totalCount, createTablePagination, TanStack Query, injectQuery
 :::
 
-Server-side pagination demo with a simulated backend API. Pagination state is managed explicitly in the component and sent to the backend on each change. This is the standard approach for backend integrations where the server handles the pagination logic. See the [Pagination Guide](/feature-guides/pagination) for implementation details.
+## Overview
 
-Note that the table pagination uses the `q-table-pagination` directive. Its API is identical to the [q-pagination-root](https://angular.qui.qualcomm.com/components/pagination#q-pagination-root) directive.
+Pagination state is managed explicitly in the component and sent to the backend on each change. This is the standard approach for backend integrations where the server handles the pagination logic. See the [Pagination Guide](/feature-guides/pagination) for implementation details.
 
----
+When paginating manually, the table has no way to know how many rows there are. Pass the total row count to `createTablePagination` as a signal:
+
+```ts
+protected pagination = createTablePagination(this.table, {
+  totalCount: computed(() => this.query.data()?.totalUsers),
+})
+```
+
+The `q-table-pagination` directive extends [q-pagination-root](https://angular.qui.qualcomm.com/components/pagination#q-pagination-root), so it accepts the same inputs and outputs. See [Table Pagination](/components/table-pagination) for its API.
 
 <QdsDemo expanded name="PaginationServerSideDemo" />

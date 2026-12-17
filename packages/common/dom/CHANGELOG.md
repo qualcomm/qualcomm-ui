@@ -1,36 +1,48 @@
 # @qualcomm-ui/dom Changelog
 
+## 1.4.0
+
+Dec 9th, 2026
+
+### Features
+
+* [form]: add syncElementValue for state-driven input writes ([15f23ae](https://github.com/qualcomm/qualcomm-ui/commit/15f23aeb2))
+
+### Bug Fixes
+
+* [radio]: restore defaultValue on reset for groups linked by `form` ([3406e08](https://github.com/qualcomm/qualcomm-ui/commit/3406e08))
+
 ## 1.3.6
 
 Dec 1st, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/utils@1.8.0]
+* [@qualcomm-ui/utils 1.8.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#180)
 
 ## 1.3.5
 
 Nov 24th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/utils@1.7.0]
+* [@qualcomm-ui/utils 1.7.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#170)
 
 ## 1.3.4
 
 Nov 23rd, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/utils@1.6.1]
+* [@qualcomm-ui/utils 1.6.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#161)
 
 ## 1.3.3
 
 Nov 12th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/utils@1.6.0]
+* [@qualcomm-ui/utils 1.6.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#160)
 
 ## 1.3.2
 
@@ -39,7 +51,10 @@ Nov 9th, 2026
 ### Miscellaneous Chores
 
 * update documentation link in readme ([eecc3d8](https://github.com/qualcomm/qualcomm-ui/commit/eecc3d8))
-* **deps:** update dependencies [@qualcomm-ui/utils@1.5.1]
+
+### Dependency Updates
+
+* [@qualcomm-ui/utils 1.5.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#151)
 
 ## 1.3.1
 
@@ -62,9 +77,9 @@ Aug 30th, 2026
 
 * proper positioning defaults in components and JSDoc ([cb9973e](https://github.com/qualcomm/qualcomm-ui/commit/cb9973e))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/utils@1.5.0]
+* [@qualcomm-ui/utils 1.5.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#150)
 
 ## 1.2.0
 
@@ -74,9 +89,9 @@ Aug 18th, 2026
 
 * [listbox]: add listbox core api and utilities ([e7502d6](https://github.com/qualcomm/qualcomm-ui/commit/e7502d6))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/utils@1.4.0]
+* [@qualcomm-ui/utils 1.4.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#140)
 
 ## 1.1.6
 
@@ -86,9 +101,9 @@ Aug 16th, 2026
 
 - [types]: support TS 6.0 ([4ed7651](https://github.com/qualcomm/qualcomm-ui/commit/4ed7651))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/utils@1.3.3]
+- [@qualcomm-ui/utils 1.3.3](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#133)
 
 ## 1.1.5
 
@@ -102,17 +117,17 @@ Jul 1st, 2026
 
 Jun 10th, 2026
 
-### Styles
-
-- apply lint updates ([277ab8d](https://github.com/qualcomm/qualcomm-ui/commit/277ab8d))
-
 ### Code Refactoring
 
 - support nodenext resolution ([8cf0690](https://github.com/qualcomm/qualcomm-ui/commit/8cf0690))
 
-### Miscellaneous Chores
+### Styles
 
-- **deps:** update dependencies [@qualcomm-ui/utils@1.3.2]
+- apply lint updates ([277ab8d](https://github.com/qualcomm/qualcomm-ui/commit/277ab8d))
+
+### Dependency Updates
+
+- [@qualcomm-ui/utils 1.3.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#132)
 
 ## 1.1.3
 

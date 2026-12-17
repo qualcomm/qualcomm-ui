@@ -1,0 +1,309 @@
+---
+title: Segment Group
+description: A segment group presents a linear set of mutually exclusive options. Checking one segment unchecks the others.
+component: SegmentGroup
+aliases: [segment picker, view switcher, single select toggle, radio segments]
+badges:
+  - id: beta
+    label: Beta
+    url: /versioning#beta
+  - id: since
+    label: 4.5.0
+    url: https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/angular/CHANGELOG.md#450
+---
+
+import {
+  TypeDocAngularAttributes,
+  TypeDocProps,
+} from "@qualcomm-ui/react-mdx/typedoc"
+import {QdsDemo} from "~components/demo"
+
+# {frontmatter.title}
+
+{frontmatter.description}
+
+```tsx
+import {SegmentGroupModule} from "@qualcomm-ui/angular/segment-group"
+```
+
+## Usage
+
+Use a segment group to pick one value from a small set of related options. Common uses include switching between views of the same data and filtering content.
+
+- The component behaves similarly to a [Radio](../radio+/_radio.mdx).
+- At most one item is checked at a time. The value is a `string`, or `null` when no item is checked.
+
+## Examples
+
+### Simple
+
+::: terms
+basic example, getting started
+:::
+
+Use the simple API to create segment group items using minimal markup. Each `q-segment-group-item` renders its text and hidden input.
+
+<QdsDemo name="SegmentGroupSimpleDemo" />
+
+### Composite
+
+::: terms
+subcomponents, custom structure, nested components
+:::
+
+Build with the composite API for granular control. This API requires you to provide each subcomponent, but gives you full control over the structure and layout.
+
+<QdsDemo name="SegmentGroupCompositeDemo" />
+
+### Orientation
+
+Use the [orientation](#orientation-1) input to control the layout direction of the segment group. Options include:
+
+- `horizontal`: Items are laid out in a row (default).
+- `vertical`: Items are laid out in a column.
+
+<QdsDemo name="SegmentGroupOrientationDemo" />
+
+### Emphasis
+
+::: terms
+appearance, styling, color scheme
+:::
+
+Use the [emphasis](#emphasis-1) input to set the color of the checked item. The available values are `brand` (default), `neutral`, `inverse`, and `high-contrast`.
+
+<QdsDemo name="SegmentGroupEmphasisDemo" />
+
+### Icon
+
+Use the [icon](#icon-1) input on `q-segment-group-item` to render an icon before the item content.
+
+<QdsDemo name="SegmentGroupIconDemo" />
+
+### Icon only
+
+Items without text require an `aria-label` that describes their purpose.
+
+- On `q-segment-group-item`, the [aria-label](#aria-label) input is forwarded to the hidden input.
+- With the composite API, set `aria-label` on the `q-segment-group-hidden-input` element.
+- Bind dynamic values with `[aria-label]` or `[aria-labelledby]`. The `[attr.aria-label]` and `[attr.aria-labelledby]` bindings do not reach the hidden input.
+
+Pick icons whose meaning is clear without text.
+
+<QdsDemo name="SegmentGroupIconOnlyDemo" />
+
+### Layout
+
+Use the [layout](#layout-1) input to control how the segment group is sized within its container. Options include:
+
+- `hug`: Content-sized. The width matches the items only (default).
+- `fill`: Full width. Items share the available space evenly.
+
+<QdsDemo name="SegmentGroupLayoutDemo" />
+
+### Size
+
+::: terms
+small, medium, large
+:::
+
+Use the [size](#size-1) input to set the size of the items, text, and icons. The available sizes are `sm`, `md` (default), and `lg`.
+
+<QdsDemo name="SegmentGroupSizeDemo" />
+
+### Shape
+
+::: terms
+rounded corners, pill
+:::
+
+Use the [shape](#shape-1) input to set the corner shape of the track and the checked item. The available values are `square` (default) and `rounded`.
+
+<QdsDemo name="SegmentGroupShapeDemo" />
+
+### Density
+
+::: terms
+compact, condensed, dense
+:::
+
+Use the [density](#density-1) input to reduce the padding and height of the items. The available values are `default` (default) and `compact`.
+
+<QdsDemo name="SegmentGroupDensityDemo" />
+
+### Disabled
+
+- Set the root's [disabled](#disabled-1) input to disable the entire group.
+- Set an item's [disabled](#disabled-2) input to disable that item only. Arrow key navigation skips disabled items.
+- A disabled parent `<fieldset>` disables the group.
+
+<QdsDemo name="SegmentGroupDisabledDemo" />
+
+### Read-only
+
+Set the [readOnly](#readOnly) input to prevent the user from changing the checked item. The items stay focusable.
+
+<QdsDemo name="SegmentGroupReadOnlyDemo" />
+
+### Controlled state
+
+::: terms
+programmatic control, signal, two-way binding, ngModel
+:::
+
+Bind a signal with `[(ngModel)]` to control the checked item. Set the signal to `null` to clear the selection. The demo's Clear button does this.
+
+- `q-segment-group` has no `value` input. Controlled state uses Angular Forms (see [Forms](#forms)).
+- [valueChanged](#valueChanged) emits when the user checks an item. It does not emit for programmatic changes.
+
+<QdsDemo name="SegmentGroupControlledDemo" />
+
+## Forms
+
+`q-segment-group` supports `ngModel`, `formControl`, and `formControlName`. The control value is a `string`, or `null` when no item is checked.
+
+- [defaultValue](#defaultValue) is ignored when a form control is bound. Set the initial value on the control.
+
+### Template Forms
+
+::: terms
+ngModel, template-driven, FormsModule
+:::
+
+- Bind the value with `[(ngModel)]`. The [Controlled state](#controlled-state) demo uses this binding.
+- Add the [required](#required) attribute to add `Validators.required` to the control.
+
+### Reactive Forms
+
+::: terms
+FormControl, FormGroup, ReactiveFormsModule
+:::
+
+- Bind the value with `formControl` or `formControlName`.
+- Add `Validators.required` to the control to require a checked item. The `required` attribute is not supported with reactive forms, and logs a warning in development mode.
+- Disabling the control disables the group.
+- Calling `reset()` on a non-nullable control restores its initial value. The demo's Reset button does this.
+
+<QdsDemo name="SegmentGroupReactiveFormsDemo" />
+
+## Accessibility
+
+::: terms
+screen reader, a11y
+:::
+
+- The root has `role="radiogroup"`. Screen readers announce each item as a radio button.
+- All items share one `name`, so the browser treats them as a single radio group.
+- Use [Tabs](../tabs+/_tabs.mdx) instead when each segment shows its own content panel. Tabs link each trigger to its panel with the `tab` and `tabpanel` roles.
+
+### Accessible name
+
+`q-segment-group` requires an accessible name. Set `aria-label`, or set `aria-labelledby` to the id of a visible label.
+
+```angular-html
+<fieldset aria-label="View" defaultValue="chart" q-segment-group>
+  <label q-segment-group-item value="chart">Chart</label>
+  <label q-segment-group-item value="table">Table</label>
+</fieldset>
+```
+
+### Keyboard navigation
+
+::: terms
+keyboard shortcuts, keyboard support, focus management
+:::
+
+The group is a single `Tab` stop. The following keys are supported:
+
+- `Tab`/`Shift + Tab`: Move focus into and out of the group. Focus enters on the checked item. When no item is checked, `Tab` moves focus to the first enabled item.
+- `ArrowRight`/`ArrowDown`: Move focus to the next enabled item and check it. Focus wraps from the last item to the first.
+- `ArrowLeft`/`ArrowUp`: Move focus to the previous enabled item and check it. Focus wraps from the first item to the last.
+- `Space`: Check the focused item.
+
+Both arrow key pairs work in either orientation.
+
+## API
+
+### q-segment-group
+
+<TypeDocProps name="SegmentGroupDirective" />
+
+<TypeDocAngularAttributes
+  name={["QdsSegmentGroupRootBindings", "RadioGroupBindings"]}
+/>
+
+### q-segment-group-item
+
+The `q-segment-group-item` component extends the [q-segment-group-item-root](#q-segment-group-item-root) directive with the following inputs:
+
+<TypeDocProps
+  name="SegmentGroupItemComponent"
+  omitFrom="SegmentGroupItemRootDirective"
+/>
+
+### segmentGroupContext
+
+Use the `segmentGroupContext` structural directive to access the [RadioApi](#radio-api) in the template.
+
+```angular-html
+<fieldset aria-label="View" q-segment-group>
+  <ng-container *segmentGroupContext="let segmentGroupApi">
+    <button (click)="segmentGroupApi.clearValue()">Clear</button>
+  </ng-container>
+</fieldset>
+```
+
+<TypeDocProps name="SegmentGroupContextDirective" />
+
+### RadioApi
+
+The segment group runs on the radio group's API. `segmentGroupContext` provides it.
+
+<TypeDocProps
+  name="RadioApi"
+  omit={[
+    "getGroupBindings",
+    "getGroupErrorTextBindings",
+    "getGroupHintBindings",
+    "getGroupItemsBindings",
+    "getLabelBindings",
+    "getRadioBindings",
+    "getRadioControlBindings",
+    "getRadioHiddenInputBindings",
+    "getRadioHintBindings",
+    "getRadioLabelBindings",
+  ]}
+  partial
+/>
+
+## Composite API
+
+### q-segment-group-item-root
+
+<TypeDocProps name="SegmentGroupItemRootDirective" />
+
+<TypeDocAngularAttributes
+  name={["QdsSegmentGroupItemBindings", "RadioItemBindings"]}
+  omit={["data-invalid"]}
+/>
+
+### q-segment-group-item-text
+
+<TypeDocProps name="SegmentGroupItemTextDirective" />
+
+<TypeDocAngularAttributes
+  name={["QdsSegmentGroupItemTextBindings", "RadioItemLabelBindings"]}
+  omit={["data-invalid"]}
+/>
+
+### q-segment-group-hidden-input
+
+<TypeDocProps name="SegmentGroupHiddenInputDirective" />
+
+<TypeDocAngularAttributes
+  name={[
+    "QdsSegmentGroupItemHiddenInputBindings",
+    "RadioItemHiddenInputBindings",
+  ]}
+  omit={["data-invalid"]}
+/>

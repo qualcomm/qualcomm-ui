@@ -17,7 +17,7 @@ export default defineConfig(({mode}) => ({
   plugins: [
     tailwindcss(),
     angular({
-      tsconfig: resolve(__dirname, "./tsconfig.analog-vitest.json"),
+      tsconfig: resolve(__dirname, "./tsconfig.spec.json"),
     }),
   ],
   resolve: {

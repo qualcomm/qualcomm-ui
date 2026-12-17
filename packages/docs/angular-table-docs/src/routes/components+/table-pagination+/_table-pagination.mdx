@@ -1,0 +1,28 @@
+---
+title: Table Pagination
+---
+
+import {TypeDocProps} from "@qualcomm-ui/react-mdx/typedoc"
+import {QdsDemo} from "~components/demo"
+
+# {frontmatter.title}
+
+```ts
+import {createTablePagination, TableModule} from "@qualcomm-ui/angular/table"
+```
+
+`q-table-pagination` reads its size from the surrounding `q-table-root` and must be rendered inside it. It extends [q-pagination-root](https://angular.qui.qualcomm.com/components/pagination#q-pagination-root), so its children are the [Pagination](https://angular.qui.qualcomm.com/components/pagination) parts. See the [Pagination Guide](/feature-guides/pagination) for server-side pagination.
+
+<QdsDemo name="TablePaginationDemo" />
+
+## API
+
+### q-table-pagination
+
+<TypeDocProps name="TablePaginationDirective" />
+
+### createTablePagination
+
+Takes the table instance and these options. Returns an object of signals and callbacks that connect `q-table-pagination` to the table's pagination state. Bind `count`, `page`, and `pageSize` to the inputs of the same name, and call `onPageChange` and `onPageSizeChange` from the `pageChanged` and `pageSizeChanged` outputs.
+
+<TypeDocProps name="CreateTablePaginationOptions" />

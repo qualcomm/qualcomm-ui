@@ -12,6 +12,7 @@ const DIRECTIVES_REQUIRING_LABEL = [
   "q-icon-button",
   "q-inline-icon-button",
   "q-header-bar-action-icon-button",
+  "q-segment-group",
 ] as const
 
 type MessageIds = "missingLabel"

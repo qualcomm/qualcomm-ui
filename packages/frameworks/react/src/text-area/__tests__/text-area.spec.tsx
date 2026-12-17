@@ -458,6 +458,53 @@ const controlledStateTests: MultiComponentTestCase[] = [
   {
     composite: () => {
       const TestComponent = () => {
+        const [value, setValue] = useState("")
+        return (
+          <div>
+            <CompositeTextArea
+              label={demoLabel}
+              onValueChange={setValue}
+              value={value}
+            />
+            <button onClick={() => setValue("preset")}>Set value</button>
+            <output>{value}</output>
+          </div>
+        )
+      }
+      return <TestComponent />
+    },
+    simple: () => {
+      const TestComponent = () => {
+        const [value, setValue] = useState("")
+        return (
+          <div>
+            <SimpleTextArea
+              label={demoLabel}
+              onValueChange={setValue}
+              value={value}
+            />
+            <button onClick={() => setValue("preset")}>Set value</button>
+            <output>{value}</output>
+          </div>
+        )
+      }
+      return <TestComponent />
+    },
+    testCase(component) {
+      test(`clearing a value set by the parent reports the empty value - ${component.name}`, async () => {
+        await render(component())
+        const input = page.getByTestId(testIds.input)
+        await userEvent.click(page.getByRole("button", {name: "Set value"}))
+        await expect.element(input).toHaveValue("preset")
+        await userEvent.clear(input)
+        await expect.element(input).toHaveValue("")
+        await expect.element(page.getByRole("status")).toHaveTextContent("")
+      })
+    },
+  },
+  {
+    composite: () => {
+      const TestComponent = () => {
         const [value, setValue] = useState("initial")
         return (
           <div>

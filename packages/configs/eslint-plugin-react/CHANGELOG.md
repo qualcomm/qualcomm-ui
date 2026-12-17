@@ -1,5 +1,17 @@
 # @qualcomm-ui/eslint-plugin-react Changelog
 
+## 1.3.0
+
+Dec 9th, 2026
+
+### Features
+
+* [accessible-name]: require a label on segment group ([91e332b](https://github.com/qualcomm/qualcomm-ui/commit/91e332b))
+
+### Tests
+
+* [accessible-name]: cover segment group ([efe7cf9](https://github.com/qualcomm/qualcomm-ui/commit/efe7cf9))
+
 ## 1.2.3
 
 Aug 16th, 2026
@@ -12,13 +24,13 @@ Aug 16th, 2026
 
 Jun 10th, 2026
 
-### Miscellaneous Chores
-
-- update shared eslint configs ([5ae86dc](https://github.com/qualcomm/qualcomm-ui/commit/5ae86dc))
-
 ### Code Refactoring
 
 - support nodenext resolution ([fc89d84](https://github.com/qualcomm/qualcomm-ui/commit/fc89d84))
+
+### Miscellaneous Chores
+
+- update shared eslint configs ([5ae86dc](https://github.com/qualcomm/qualcomm-ui/commit/5ae86dc))
 
 ## 1.2.1
 

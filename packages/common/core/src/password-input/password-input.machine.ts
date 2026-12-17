@@ -1,7 +1,7 @@
 // Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 // SPDX-License-Identifier: BSD-3-Clause-Clear
 
-import {raf, setElementValue, trackFormControl} from "@qualcomm-ui/dom/query"
+import {raf, syncElementValue, trackFormControl} from "@qualcomm-ui/dom/query"
 import {createMachine, type MachineConfig} from "@qualcomm-ui/utils/machine"
 
 import {domEls} from "./internal/index.js"
@@ -36,7 +36,7 @@ export const passwordInputMachine: MachineConfig<PasswordInputSchema> =
         const inputEl = domEls.input(scope)
         const value = context.get("value")
         if (inputEl && inputEl.value !== value) {
-          setElementValue(inputEl, value)
+          syncElementValue(inputEl, value)
         }
       },
       setVisibility({context, event}) {
@@ -48,7 +48,7 @@ export const passwordInputMachine: MachineConfig<PasswordInputSchema> =
       syncInputValue({context, scope}) {
         const inputEl = domEls.input(scope)
         raf(() => {
-          setElementValue(inputEl, context.get("value"))
+          syncElementValue(inputEl, context.get("value"))
         })
       },
       toggleVisibility({context}) {

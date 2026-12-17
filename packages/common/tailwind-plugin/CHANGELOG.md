@@ -98,13 +98,13 @@ Feb 26th, 2026
 
 Jan 23rd, 2026
 
-### Documentation
-
-- update tailwind docs for clarity
-
 ### Code Refactoring
 
 - improve logging and error handling
+
+### Documentation
+
+- update tailwind docs for clarity
 
 ## 1.5.0
 

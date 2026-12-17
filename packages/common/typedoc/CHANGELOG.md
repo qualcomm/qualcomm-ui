@@ -8,7 +8,10 @@ Nov 19th, 2026
 
 * [deps]: update @clack/prompts to 1.9.0 ([f7f9950](https://github.com/qualcomm/qualcomm-ui/commit/f7f9950))
 * [typedoc]: deprecate in favor of typescoop ([a7d93a2](https://github.com/qualcomm/qualcomm-ui/commit/a7d93a2))
-* **deps:** update dependencies [@qualcomm-ui/typedoc-common@1.1.0]
+
+### Dependency Updates
+
+* [@qualcomm-ui/typedoc-common 1.1.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/typedoc-common/CHANGELOG.md#110)
 
 ## 1.1.8
 
@@ -17,7 +20,10 @@ Nov 9th, 2026
 ### Miscellaneous Chores
 
 * update documentation link in readme ([eecc3d8](https://github.com/qualcomm/qualcomm-ui/commit/eecc3d8))
-* **deps:** update dependencies [@qualcomm-ui/typedoc-common@1.0.9]
+
+### Dependency Updates
+
+* [@qualcomm-ui/typedoc-common 1.0.9](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/typedoc-common/CHANGELOG.md#109)
 
 ## 1.1.7
 
@@ -47,9 +53,9 @@ Jun 10th, 2026
 
 - apply lint updates ([1e0c493](https://github.com/qualcomm/qualcomm-ui/commit/1e0c493))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/typedoc-common@1.0.8]
+- [@qualcomm-ui/typedoc-common 1.0.8](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/typedoc-common/CHANGELOG.md#108)
 
 ## 1.1.5
 
@@ -63,27 +69,27 @@ Jun 4th, 2026
 
 Jun 3rd, 2026
 
+### Code Refactoring
+
+- prefix node imports with node namespace ([fa45462](https://github.com/qualcomm/qualcomm-ui/commit/fa45462))
+
 ### Miscellaneous Chores
 
 - clean up dependencies and remove legacy build scripts ([961e1bb](https://github.com/qualcomm/qualcomm-ui/commit/961e1bb))
 - migrate to vite for library bundling ([2216473](https://github.com/qualcomm/qualcomm-ui/commit/2216473))
 - **deps:** update dependencies [@qualcomm-ui/typedoc-common]
 
-### Code Refactoring
-
-- prefix node imports with node namespace ([fa45462](https://github.com/qualcomm/qualcomm-ui/commit/fa45462))
-
 ## 1.1.3
 
 May 23rd, 2026
 
-### Code Refactoring
-
-- [type-formatter]: replace prettier with oxfmt ([97cd586](https://github.com/qualcomm/qualcomm-ui/commit/97cd586))
-
 ### Bug Fixes
 
 - [guards]: quote kebab-case object property identifiers ([f535c90](https://github.com/qualcomm/qualcomm-ui/commit/f535c90))
+
+### Code Refactoring
+
+- [type-formatter]: replace prettier with oxfmt ([97cd586](https://github.com/qualcomm/qualcomm-ui/commit/97cd586))
 
 ## 1.1.2
 

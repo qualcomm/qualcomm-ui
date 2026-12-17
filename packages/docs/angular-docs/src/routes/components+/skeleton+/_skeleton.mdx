@@ -1,0 +1,139 @@
+---
+title: Skeleton
+description: Skeletons are placeholder shapes that stand in for content while it loads. They hold the space the content will fill, so the layout stays in place when the data arrives.
+component: Skeleton
+aliases: [placeholder, loading placeholder, loading state, content loader, shimmer, ghost]
+badges:
+  - id: beta
+    label: Beta
+    url: /versioning#beta
+---
+
+import {
+  TypeDocAngularAttributes,
+  TypeDocProps,
+} from "@qualcomm-ui/react-mdx/typedoc"
+import {QdsDemo} from "~components/demo"
+
+# {frontmatter.title}
+
+{frontmatter.description}
+
+```ts
+import {SkeletonModule} from "@qualcomm-ui/angular/skeleton"
+```
+
+## Examples
+
+### Showcase
+
+::: terms
+loading placeholder, content placeholder, loading state, pulse animation
+:::
+
+Show skeletons in place of content that is still loading, such as a profile card waiting on its data. Arrange the parts to match the layout of the content they replace.
+
+<QdsDemo name="SkeletonShowcaseDemo" />
+
+### Sizing
+
+::: terms
+width, height, dimensions, custom size, tailwind, aspect ratio
+:::
+
+Size each Skeleton part with your own classes or inline styles.
+
+- `q-skeleton-block` fills the width of its container by default.
+- `q-skeleton-circle` keeps a 1:1 aspect ratio. Use width or height to adjust its size.
+
+<QdsDemo name="SkeletonSizingDemo" />
+
+### Text
+
+::: terms
+paragraph placeholder, text lines, multiline, line count
+:::
+
+Use `q-skeleton-text` in place of a block of text. Set [lines](#lines) to match the length of the text it replaces.
+
+- Each line is as tall as the line height, like a line of real text. Each placeholder is as thick as the font size and shrinks if needed to leave at least 6px between placeholders.
+- Give `q-skeleton-text` the same font styles as the text it replaces.
+
+<QdsDemo name="SkeletonTextDemo" />
+
+### Loading
+
+::: terms
+accessibility, a11y, screen reader, assistive technology, aria-busy
+:::
+
+Put `aria-busy` on the container that stays mounted while its content loads, such as a profile card that shows skeletons until its data arrives. Assistive technology can wait for `aria-busy` to return to `false` before it reads the card. A container that unmounts with the skeleton parts never reports that loading finished.
+
+<QdsDemo name="SkeletonLoadingDemo" />
+
+### Overlay
+
+::: terms
+wrap content, cover content, content size, inert, remount, rounded avatar, full width
+:::
+
+The `q-skeleton-overlay` can infer the dimensions of child elements.
+
+While [loading](#loading-1) is `true`, the overlay covers its children and makes them inert. When `loading` is `false`, the overlay has no effect on layout.
+
+- Add a radius class such as `rounded-full` to the overlay around round content.
+
+<QdsDemo name="SkeletonOverlayDemo" />
+
+### Overlay Provider
+
+::: terms
+shared loading state, multiple overlays, context, override, loading input
+:::
+
+`q-skeleton-overlay-provider` sets [loading](#loading-2) for every `q-skeleton-overlay` inside it. Use it when several parts load together, like the elements of a card.
+
+<QdsDemo name="SkeletonOverlayProviderDemo" />
+
+### Overlay Text
+
+::: terms
+text variant, line placeholders, wrapped text, paragraph, line height, font size
+:::
+
+Set [variant](#variant) to `text` on an overlay around text. The overlay draws one placeholder per line of the real text instead of a single block.
+
+- Wrap a single text element, such as a `span` or `p`. The placeholders match that element's font size and line height. Text placed directly inside the overlay uses the overlay's font style.
+- When the text wraps, the last placeholder is 60% of the element's width, like `q-skeleton-text`. This width is fixed and does not follow the length of the real last line.
+
+<QdsDemo name="SkeletonOverlayTextDemo" />
+
+## API
+
+### q-skeleton-block
+
+<TypeDocProps name="SkeletonBlockDirective" />
+
+<TypeDocAngularAttributes name="QdsSkeletonBlockBindings" />
+
+### q-skeleton-circle
+
+<TypeDocProps name="SkeletonCircleDirective" />
+
+<TypeDocAngularAttributes name="QdsSkeletonCircleBindings" />
+
+### q-skeleton-text
+
+<TypeDocProps name="SkeletonTextDirective" />
+
+<TypeDocAngularAttributes name="QdsSkeletonTextBindings" />
+
+### q-skeleton-overlay
+
+<TypeDocProps name="SkeletonOverlayDirective" />
+
+<TypeDocAngularAttributes name="QdsSkeletonOverlayBindings" />
+
+### q-skeleton-overlay-provider
+
+<TypeDocProps name="SkeletonOverlayProviderDirective" />

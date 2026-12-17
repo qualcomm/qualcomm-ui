@@ -1,7 +1,11 @@
 import react from "@vitejs/plugin-react"
 import {defineConfig} from "vite"
 
-import {dependenciesToExternal, libraryEntriesPlugin} from "@qualcomm-ui/vite"
+import {
+  dependenciesToExternal,
+  libraryEntriesPlugin,
+  namespaceExportsPlugin,
+} from "@qualcomm-ui/vite"
 
 export default defineConfig({
   build: {
@@ -31,5 +35,6 @@ export default defineConfig({
   plugins: [
     react({compiler: true}),
     libraryEntriesPlugin({logTotalBundleSize: true}),
+    namespaceExportsPlugin(),
   ],
 })

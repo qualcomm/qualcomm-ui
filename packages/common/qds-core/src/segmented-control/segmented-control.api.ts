@@ -14,6 +14,10 @@ import type {
   QdsSegmentedControlItemTextBindings,
 } from "./segmented-control.types.js"
 
+/**
+ * @deprecated in 2.4.0, migrate to `createQdsSegmentGroupApi` from
+ * `@qualcomm-ui/qds-core/segment-group`
+ */
 export function createQdsSegmentedControlApi(
   props: Explicit<QdsSegmentedControlApiProps>,
   normalize: PropNormalizer,

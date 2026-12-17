@@ -1,0 +1,228 @@
+.qui-skeleton__block,
+.qui-skeleton__circle,
+.qui-skeleton__overlay[data-loading]::before,
+.qui-skeleton__overlay[data-loading][data-variant="text"]:not(:has(> *)),
+.qui-skeleton__overlay[data-loading][data-variant="text"] > * {
+  animation: qui-skeleton__pulse 2s ease-in-out infinite;
+  background: var(--color-border-neutral-01);
+}
+
+.qui-skeleton__block {
+  border-radius: var(--border-radius-100);
+  display: block;
+  height: 1em;
+  width: 100%;
+}
+
+.qui-skeleton__circle {
+  aspect-ratio: 1;
+  border-radius: var(--border-radius-max);
+  /*
+   * The default size is an intrinsic size rather than a `width`, so setting
+   * either the width or the height alone keeps the circle round. A default
+   * `width` would disable the aspect ratio once a height is set.
+   * `fit-content` stops the element from stretching to fill a block or a
+   * stretched flex line. The minimum sizes replace `auto`, which would
+   * resolve to the intrinsic size and prevent sizes below the default.
+   */
+  contain: size;
+  contain-intrinsic-size: var(--sizing-600);
+  flex-shrink: 0;
+  height: fit-content;
+  min-height: 2px;
+  min-width: 2px;
+  width: fit-content;
+}
+
+.qui-skeleton__text {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+
+  /*
+   * Each block fills one line box of the current font, like the lines drawn by
+   * the overlay's text variant, so the placeholder is as tall as a paragraph
+   * with the same number of lines.
+   */
+  > .qui-skeleton__block {
+    --skeleton-line-thickness: min(1em, 1lh - var(--spacing-150));
+    height: var(--skeleton-line-thickness);
+    margin-block: calc((1lh - var(--skeleton-line-thickness)) / 2);
+  }
+
+  > .qui-skeleton__block:last-child:not(:only-child) {
+    width: 60%;
+  }
+}
+
+.qui-skeleton__overlay {
+  display: contents;
+
+  &[data-loading] {
+    border-radius: var(--border-radius-100);
+    color: transparent;
+    display: grid;
+    position: relative;
+    width: fit-content;
+
+    /*
+     * The placeholder is painted inset from the overlay's box so that
+     * overlays around content with no gap between it, such as stacked lines
+     * of text, still read as separate shapes. The inset doesn't affect layout.
+     */
+    &::before {
+      border-radius: inherit;
+      content: "";
+      inset: var(--skeleton-overlay-inset, var(--spacing-50));
+      position: absolute;
+    }
+
+    * {
+      visibility: hidden;
+    }
+  }
+
+  &[data-loading][data-variant="text"] {
+    &::before {
+      content: none;
+    }
+
+    /*
+     * The lines are drawn on the wrapped text element because its own font
+     * classes set the size and line height that `1em` and `1lh` resolve
+     * against. The overlay inherits its parent's font instead. When the
+     * overlay wraps a text node directly, it draws the lines itself.
+     */
+    &:not(:has(> *)),
+    > * {
+      --skeleton-line-thickness: min(1em, 1lh - var(--spacing-150));
+      --skeleton-line-top: calc((1lh - var(--skeleton-line-thickness)) / 2);
+      --skeleton-line-bottom: calc(
+        var(--skeleton-line-top) + var(--skeleton-line-thickness)
+      );
+      --skeleton-line-radius: var(--border-radius-100);
+      --skeleton-line-last-width: 60%;
+      --skeleton-line-middle: linear-gradient(
+        transparent var(--skeleton-line-top),
+        #000 0 var(--skeleton-line-bottom),
+        transparent 0
+      );
+      --skeleton-line-band: linear-gradient(
+        transparent calc(var(--skeleton-line-top) + var(--skeleton-line-radius)),
+        #000 0 calc(var(--skeleton-line-bottom) - var(--skeleton-line-radius)),
+        transparent 0
+      );
+      --skeleton-line-start-top: radial-gradient(
+        circle at var(--skeleton-line-radius)
+          calc(var(--skeleton-line-top) + var(--skeleton-line-radius)),
+        #000 calc(var(--skeleton-line-radius) - 0.5px),
+        transparent var(--skeleton-line-radius)
+      );
+      --skeleton-line-start-bottom: radial-gradient(
+        circle at var(--skeleton-line-radius)
+          calc(var(--skeleton-line-bottom) - var(--skeleton-line-radius)),
+        #000 calc(var(--skeleton-line-radius) - 0.5px),
+        transparent var(--skeleton-line-radius)
+      );
+      --skeleton-line-end-top: radial-gradient(
+        circle at calc(100% - var(--skeleton-line-radius))
+          calc(var(--skeleton-line-top) + var(--skeleton-line-radius)),
+        #000 calc(var(--skeleton-line-radius) - 0.5px),
+        transparent var(--skeleton-line-radius)
+      );
+      --skeleton-line-end-bottom: radial-gradient(
+        circle at calc(100% - var(--skeleton-line-radius))
+          calc(var(--skeleton-line-bottom) - var(--skeleton-line-radius)),
+        #000 calc(var(--skeleton-line-radius) - 0.5px),
+        transparent var(--skeleton-line-radius)
+      );
+
+      /*
+       * Each line of text repeats a tile one line tall that holds a rounded
+       * rectangle. The background color is semi-transparent, so the rectangle
+       * is built from overlapping mask layers instead of overlapping
+       * backgrounds, which would darken where they overlap.
+       *
+       * The layers form three groups, listed top to bottom:
+       * 1. A shorter rounded rectangle anchored to the last line.
+       * 2. An intersect layer that removes the last line from the repeating
+       *    lines. Its cutoff never goes above the first line, so text that
+       *    fits on one line keeps its full width, like `qui-skeleton__text`
+       *    with a single block.
+       * 3. The full-width rounded rectangle repeated on every line.
+       */
+      mask-clip: content-box;
+      mask-composite:
+        add, add, add, add, add, add, intersect, add, add, add, add, add, add;
+      mask-image:
+        var(--skeleton-line-middle), var(--skeleton-line-band),
+        var(--skeleton-line-start-top), var(--skeleton-line-start-bottom),
+        var(--skeleton-line-end-top), var(--skeleton-line-end-bottom),
+        linear-gradient(#000 max(1lh, 100% - 1lh), transparent 0),
+        var(--skeleton-line-middle), var(--skeleton-line-band),
+        var(--skeleton-line-start-top), var(--skeleton-line-start-bottom),
+        var(--skeleton-line-end-top), var(--skeleton-line-end-bottom);
+      mask-origin: content-box;
+      mask-position:
+        var(--skeleton-line-radius) 100%,
+        0 100%,
+        0 100%,
+        0 100%,
+        0 100%,
+        0 100%,
+        0 0,
+        var(--skeleton-line-radius) 0,
+        0 0,
+        0 0,
+        0 0,
+        0 0,
+        0 0;
+      mask-repeat:
+        no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat,
+        no-repeat, repeat-y, repeat-y, repeat-y, repeat-y, repeat-y, repeat-y;
+      mask-size:
+        calc(var(--skeleton-line-last-width) - 2 * var(--skeleton-line-radius))
+          1lh,
+        var(--skeleton-line-last-width) 1lh,
+        var(--skeleton-line-last-width) 1lh,
+        var(--skeleton-line-last-width) 1lh,
+        var(--skeleton-line-last-width) 1lh,
+        var(--skeleton-line-last-width) 1lh,
+        100% 100%,
+        calc(100% - 2 * var(--skeleton-line-radius)) 1lh,
+        100% 1lh,
+        100% 1lh,
+        100% 1lh,
+        100% 1lh,
+        100% 1lh;
+      /*
+       * Consumers often load these styles in a cascade layer below their
+       * utilities, so a text color utility on the wrapped element would win
+       * over `color`. Utilities don't set the fill color.
+       */
+      text-decoration-color: transparent;
+      -webkit-text-fill-color: transparent;
+      text-shadow: none;
+    }
+
+    > * {
+      visibility: visible;
+
+      &::before,
+      &::after {
+        visibility: hidden;
+      }
+    }
+  }
+}
+
+@keyframes qui-skeleton__pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}

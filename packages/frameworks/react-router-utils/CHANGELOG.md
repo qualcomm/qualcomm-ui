@@ -7,39 +7,45 @@ Dec 1st, 2026
 ### Miscellaneous Chores
 
 * [deps]: update huggingface dependency ([8738354](https://github.com/qualcomm/qualcomm-ui/commit/8738354))
-* **deps:** update dependencies [@qualcomm-ui/mdx-vite@5.2.2, @qualcomm-ui/mdx-common@2.8.1]
+
+### Dependency Updates
+
+* [@qualcomm-ui/mdx-vite 5.2.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-vite/CHANGELOG.md#522)
+* [@qualcomm-ui/mdx-common 2.8.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-common/CHANGELOG.md#281)
 
 ## 3.1.6
 
 Nov 24th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/mdx-vite@5.2.1]
+* [@qualcomm-ui/mdx-vite 5.2.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-vite/CHANGELOG.md#521)
 
 ## 3.1.5
 
 Nov 23rd, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/mdx-vite@5.2.0, @qualcomm-ui/mdx-common@2.8.0]
+* [@qualcomm-ui/mdx-vite 5.2.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-vite/CHANGELOG.md#520)
+* [@qualcomm-ui/mdx-common 2.8.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-common/CHANGELOG.md#280)
 
 ## 3.1.4
 
 Nov 19th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/mdx-vite@5.1.1, @qualcomm-ui/mdx-common@2.7.2]
+* [@qualcomm-ui/mdx-vite 5.1.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-vite/CHANGELOG.md#511)
+* [@qualcomm-ui/mdx-common 2.7.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-common/CHANGELOG.md#272)
 
 ## 3.1.3
 
 Nov 12th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/mdx-vite@5.1.0]
+* [@qualcomm-ui/mdx-vite 5.1.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-vite/CHANGELOG.md#510)
 
 ## 3.1.2
 
@@ -48,7 +54,11 @@ Nov 9th, 2026
 ### Miscellaneous Chores
 
 * update documentation link in readme ([eecc3d8](https://github.com/qualcomm/qualcomm-ui/commit/eecc3d8))
-* **deps:** update dependencies [@qualcomm-ui/mdx-common@2.7.1, @qualcomm-ui/mdx-vite@5.0.1]
+
+### Dependency Updates
+
+* [@qualcomm-ui/mdx-common 2.7.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-common/CHANGELOG.md#271)
+* [@qualcomm-ui/mdx-vite 5.0.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-vite/CHANGELOG.md#501)
 
 ## 3.1.1
 
@@ -57,7 +67,10 @@ Nov 7th, 2026
 ### Miscellaneous Chores
 
 * expand peer range for v8 compat ([0b33a82](https://github.com/qualcomm/qualcomm-ui/commit/0b33a82))
-* **deps:** update dependencies [@qualcomm-ui/mdx-vite@5.0.0]
+
+### Dependency Updates
+
+* [@qualcomm-ui/mdx-vite 5.0.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-vite/CHANGELOG.md#500)
 
 ## 3.1.0
 
@@ -71,17 +84,18 @@ Nov 3rd, 2026
 
 Nov 2nd, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/mdx-common@2.7.0, @qualcomm-ui/mdx-vite@4.1.0]
+* [@qualcomm-ui/mdx-common 2.7.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-common/CHANGELOG.md#270)
+* [@qualcomm-ui/mdx-vite 4.1.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-vite/CHANGELOG.md#410)
 
 ## 3.0.1
 
 Oct 30th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/mdx-vite@4.0.1]
+* [@qualcomm-ui/mdx-vite 4.0.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-vite/CHANGELOG.md#401)
 
 ## 3.0.0
 
@@ -91,25 +105,26 @@ Oct 30th, 2026
 
 * [fallback-loader]: remove 404 redirect, return loader data ([296b44e](https://github.com/qualcomm/qualcomm-ui/commit/296b44e))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/mdx-common@2.6.2, @qualcomm-ui/mdx-vite@4.0.0]
+* [@qualcomm-ui/mdx-common 2.6.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-common/CHANGELOG.md#262)
+* [@qualcomm-ui/mdx-vite 4.0.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-vite/CHANGELOG.md#400)
 
 ## 2.2.3
 
 Oct 20th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/mdx-vite@3.11.1]
+* [@qualcomm-ui/mdx-vite 3.11.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-vite/CHANGELOG.md#3111)
 
 ## 2.2.2
 
 Oct 12th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/mdx-vite@3.11.0]
+* [@qualcomm-ui/mdx-vite 3.11.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-vite/CHANGELOG.md#3110)
 
 ## 2.2.1
 
@@ -119,9 +134,10 @@ Sep 8th, 2026
 
 * [docs-plugin]: use stable unique identifier for section ids ([8c9b2c6](https://github.com/qualcomm/qualcomm-ui/commit/8c9b2c6))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/mdx-common@2.6.1, @qualcomm-ui/mdx-vite@3.10.1]
+* [@qualcomm-ui/mdx-common 2.6.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-common/CHANGELOG.md#261)
+* [@qualcomm-ui/mdx-vite 3.10.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-vite/CHANGELOG.md#3101)
 
 ## 2.2.0
 
@@ -135,97 +151,100 @@ Aug 31st, 2026
 
 * [semantic-search]: cover artifact reuse and hybrid ranking ([e3f69fc](https://github.com/qualcomm/qualcomm-ui/commit/e3f69fc))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/mdx-vite@3.10.0, @qualcomm-ui/mdx-common@2.6.0]
+* [@qualcomm-ui/mdx-vite 3.10.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-vite/CHANGELOG.md#3100)
+* [@qualcomm-ui/mdx-common 2.6.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-common/CHANGELOG.md#260)
 
 ## 2.1.12
 
 Aug 30th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/mdx-vite@3.9.4]
+* [@qualcomm-ui/mdx-vite 3.9.4](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-vite/CHANGELOG.md#394)
 
 ## 2.1.11
 
 Aug 18th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/mdx-vite@3.9.3]
+* [@qualcomm-ui/mdx-vite 3.9.3](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-vite/CHANGELOG.md#393)
 
 ## 2.1.10
 
 Aug 16th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/mdx-vite@3.9.2]
+- [@qualcomm-ui/mdx-vite 3.9.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-vite/CHANGELOG.md#392)
 
 ## 2.1.9
 
 Aug 11th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/mdx-vite@3.9.1]
+- [@qualcomm-ui/mdx-vite 3.9.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-vite/CHANGELOG.md#391)
 
 ## 2.1.8
 
 Aug 6th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/mdx-common@2.5.0, @qualcomm-ui/mdx-vite@3.9.0]
+- [@qualcomm-ui/mdx-common 2.5.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-common/CHANGELOG.md#250)
+- [@qualcomm-ui/mdx-vite 3.9.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-vite/CHANGELOG.md#390)
 
 ## 2.1.7
 
 Jul 16th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/mdx-vite@3.8.7]
+- [@qualcomm-ui/mdx-vite 3.8.7](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-vite/CHANGELOG.md#387)
 
 ## 2.1.6
 
 Jul 13th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/mdx-vite@3.8.6]
+- [@qualcomm-ui/mdx-vite 3.8.6](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-vite/CHANGELOG.md#386)
 
 ## 2.1.5
 
 Jun 15th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/mdx-vite@3.8.5]
+- [@qualcomm-ui/mdx-vite 3.8.5](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-vite/CHANGELOG.md#385)
 
 ## 2.1.4
 
 Jun 10th, 2026
 
-### Styles
-
-- apply lint updates ([97fb9ab](https://github.com/qualcomm/qualcomm-ui/commit/97fb9ab))
-
 ### Code Refactoring
 
 - support nodenext resolution ([9808c49](https://github.com/qualcomm/qualcomm-ui/commit/9808c49))
 
-### Miscellaneous Chores
+### Styles
 
-- **deps:** update dependencies [@qualcomm-ui/mdx-vite@3.8.4, @qualcomm-ui/mdx-common@2.4.2]
+- apply lint updates ([97fb9ab](https://github.com/qualcomm/qualcomm-ui/commit/97fb9ab))
+
+### Dependency Updates
+
+- [@qualcomm-ui/mdx-vite 3.8.4](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-vite/CHANGELOG.md#384)
+- [@qualcomm-ui/mdx-common 2.4.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-common/CHANGELOG.md#242)
 
 ## 2.1.3
 
 Jun 5th, 2026
 
-### Miscellaneous Chores
+### Dependency Updates
 
-- **deps:** update dependencies [@qualcomm-ui/mdx-vite@3.8.3]
+- [@qualcomm-ui/mdx-vite 3.8.3](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-vite/CHANGELOG.md#383)
 
 ## 2.1.2
 
@@ -475,14 +494,14 @@ Nov 21st, 2025
 
 Nov 14th, 2025
 
-### Performance Improvements
-
-- use simple css transition on mobile
-
 ### Bug Fixes
 
 - exclude dependencies from bundle
 - shiki inner html padding
+
+### Performance Improvements
+
+- use simple css transition on mobile
 
 ### Miscellaneous Chores
 

@@ -8,13 +8,13 @@ Dec 1st, 2026
 
 * [filter]: add simpleContains, a faster case- and accent-insensitive matcher for long lists ([44b9d46](https://github.com/qualcomm/qualcomm-ui/commit/44b9d466d627f010ee1ac46becaaec6d955b5035))
 
-### Performance Improvements
-
-* [filter]: read the collator options once per filter instead of on every comparison ([81fdc95](https://github.com/qualcomm/qualcomm-ui/commit/81fdc953c55526cdb492fdb8c1fde25bf390ee56))
-
 ### Bug Fixes
 
 * [use-filter]: keep the same filter across renders when the options are passed inline ([57327eb](https://github.com/qualcomm/qualcomm-ui/commit/57327ebf6d17c000bf9e300d120d3e3fb3fc74ca))
+
+### Performance Improvements
+
+* [filter]: read the collator options once per filter instead of on every comparison ([81fdc95](https://github.com/qualcomm/qualcomm-ui/commit/81fdc953c55526cdb492fdb8c1fde25bf390ee56))
 
 ## 1.7.0
 
@@ -25,14 +25,14 @@ Nov 24th, 2026
 * [warning]: add warnOnce ([9a9e69e](https://github.com/qualcomm/qualcomm-ui/commit/9a9e69e))
 * [facet-index]: add FacetIndex ([c3bb38d](https://github.com/qualcomm/qualcomm-ui/commit/c3bb38d))
 
+### Bug Fixes
+
+* [number]: return 0 from getValuePercent for an empty range ([68ea486](https://github.com/qualcomm/qualcomm-ui/commit/68ea486))
+
 ### Tests
 
 * [warning]: cover warnOnce ([a2a7de4](https://github.com/qualcomm/qualcomm-ui/commit/a2a7de4))
 * [facet-index]: cover FacetIndex ([bf4db0a](https://github.com/qualcomm/qualcomm-ui/commit/bf4db0a))
-
-### Bug Fixes
-
-* [number]: return 0 from getValuePercent for an empty range ([68ea486](https://github.com/qualcomm/qualcomm-ui/commit/68ea486))
 
 ### Miscellaneous Chores
 
@@ -99,10 +99,6 @@ Aug 16th, 2026
 
 Jun 10th, 2026
 
-### Styles
-
-- apply lint updates ([6245b86](https://github.com/qualcomm/qualcomm-ui/commit/6245b86))
-
 ### Bug Fixes
 
 - properly account for index in forEach refactor ([eaf76b1](https://github.com/qualcomm/qualcomm-ui/commit/eaf76b1))
@@ -110,6 +106,10 @@ Jun 10th, 2026
 ### Code Refactoring
 
 - support nodenext resolution ([a4055d1](https://github.com/qualcomm/qualcomm-ui/commit/a4055d1))
+
+### Styles
+
+- apply lint updates ([6245b86](https://github.com/qualcomm/qualcomm-ui/commit/6245b86))
 
 ## 1.3.1
 

@@ -36,7 +36,7 @@ export class CoreRadioGroupDirective
    * Accessible name of the radio group. Use when the group has no
    * `q-radio-group-label`.
    *
-   * @since '@qualcomm-ui/angular-core@3.7.0'
+   * @since 3.7.0 (@qualcomm-ui/angular-core)
    */
   readonly ariaLabel = input<string | undefined>(undefined, {
     alias: "aria-label",
@@ -46,7 +46,7 @@ export class CoreRadioGroupDirective
    * ID of an external element that labels the radio group. Takes precedence
    * over {@link ariaLabel} and the `q-radio-group-label` element.
    *
-   * @since '@qualcomm-ui/angular-core@3.7.0'
+   * @since 3.7.0 (@qualcomm-ui/angular-core)
    */
   readonly ariaLabelledby = input<string | undefined>(undefined, {
     alias: "aria-labelledby",
@@ -111,6 +111,13 @@ export class CoreRadioGroupDirective
 
   protected readonly hostId = computed(() => useId(this, this.id()))
 
+  /**
+   * The segmented control extends this component. Radio defaults to vertical,
+   * segmented control defaults to horizontal. The machine coerces undefined to
+   * vertical, so components that need a different default must override it.
+   */
+  protected readonly orientationDefault: RadioOrientation = "vertical"
+
   private readonly isDestroyed = useIsDestroyed()
 
   protected onBlur() {
@@ -148,7 +155,7 @@ export class CoreRadioGroupDirective
             this.onTouched()
           }
         },
-        orientation: this.orientation(),
+        orientation: this.orientation() ?? this.orientationDefault,
         readOnly: this.readOnly(),
         required: this.isRequired(),
         value: this.value(),

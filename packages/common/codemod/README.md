@@ -214,6 +214,7 @@ Packages: `@qualcomm-ui/react`
 | `table-toolbar`      | `@qualcomm-ui/react` v2      | Replaces the deprecated `Table.ActionBar` with `TableToolbar.Root` and wraps its children in `TableToolbar.Start`                                                                                                                  |
 | `table-pagination`   | `@qualcomm-ui/react` v2      | Replaces the deprecated `Table.Pagination` with `TablePagination` and moves `TablePaginationProps`, `useTablePagination`, and `UseTablePaginationOptions` from `@qualcomm-ui/react/table` to `@qualcomm-ui/react/table-pagination` |
 | `table-title-bar`    | `@qualcomm-ui/react` v2      | Replaces the deprecated `Table.TitleBar` with `TableTitleBar.Root` and moves `TableTitleBarProps` to `TableTitleBarRootProps` from `@qualcomm-ui/react/table-title-bar`                                                            |
+| `segmented-control`  | `@qualcomm-ui/react` v2      | Replaces the deprecated SegmentedControl with SegmentGroup and moves its types and context from `@qualcomm-ui/react/segmented-control` to `@qualcomm-ui/react/segment-group`                                                       |
 
 Run the migration:
 
@@ -221,11 +222,11 @@ Run the migration:
 npx @qualcomm-ui/codemod@latest migrate react
 ```
 
-The deprecated props, values, types, InlineIconButton, `Table.ActionBar`, `Table.Pagination`, `Table.TitleBar`, and the pagination exports of `@qualcomm-ui/react/table` remain supported in v2. Run all five codemods before or after upgrading. Detected v1 dependencies are updated to v2 in `package.json`. Running them again makes no changes.
+The deprecated props, values, types, InlineIconButton, `Table.ActionBar`, `Table.Pagination`, `Table.TitleBar`, SegmentedControl, and the pagination exports of `@qualcomm-ui/react/table` remain supported in v2. Run all six codemods before or after upgrading. Detected v1 dependencies are updated to v2 in `package.json`. Running them again makes no changes.
 
-`table-toolbar` requires `TableToolbar`, added to `@qualcomm-ui/react` in 2.3.0. `table-pagination` and `table-title-bar` require `@qualcomm-ui/react/table-pagination` and `@qualcomm-ui/react/table-title-bar`, added in the minor release after 2.3.0. The migration does not update 2.x ranges, and it bumps a v1 `~` range to `~2.0.0`, which stays on 2.0.x. Projects on an earlier release, or with a `~2.0.0` range after the bump, must update the `@qualcomm-ui/react` range in `package.json` to allow these releases, or the new imports will not resolve.
+`table-toolbar` requires `TableToolbar`, added to `@qualcomm-ui/react` in 2.3.0. `table-pagination` and `table-title-bar` require `@qualcomm-ui/react/table-pagination` and `@qualcomm-ui/react/table-title-bar`, added in the minor release after 2.3.0. `segmented-control` requires `@qualcomm-ui/react/segment-group`, added in 2.6.0. The migration does not update 2.x ranges, and it bumps a v1 `~` range to `~2.0.0`, which stays on 2.0.x. Projects on an earlier release, or with a `~2.0.0` range after the bump, must update the `@qualcomm-ui/react` range in `package.json` to allow these releases, or the new imports will not resolve.
 
-All five codemods scan ts, tsx, mts, cts, js, jsx, mjs, and cjs files. They ignore `node_modules`, `dist`, `build`, `coverage`, and `.react-router`. Edits preserve formatting. New attributes go on their own lines when the element's attributes are already on separate lines. Edited props are not re-sorted, and edited code is not reformatted, so run your formatter afterward.
+All six codemods scan ts, tsx, mts, cts, js, jsx, mjs, and cjs files. They ignore `node_modules`, `dist`, `build`, `coverage`, and `.react-router`. Edits preserve formatting. New attributes go on their own lines when the element's attributes are already on separate lines. Edited props are not re-sorted, and edited code is not reformatted, so run your formatter afterward.
 
 #### emphasis-props
 
@@ -337,6 +338,46 @@ It reports the following for manual update:
 
 CSS targeting `.qui-table__title-bar` is not rewritten. Update it to target `.qui-table__title-bar-root` manually.
 
+#### segmented-control
+
+`segmented-control` renames `SegmentedControl` to `SegmentGroup`, including its references. It moves the import from `@qualcomm-ui/react/segmented-control` to `@qualcomm-ui/react/segment-group`, merging into an existing import. Aliased imports keep their local name. An existing `SegmentGroup` import, aliased or not, is reused. If another declaration uses `SegmentGroup`, the import keeps the old local name (`SegmentGroup as SegmentedControl`). Same-name components from other libraries are ignored.
+
+Item's `text` prop moves to its children, before any existing children. Self-closing items get a closing tag. Strings become JSX text unless they contain braces, angle brackets, or line breaks, or start or end with whitespace. Those are wrapped in an expression (`{" Padded "}`). Expressions such as `text={label}` become `{label}`.
+
+SegmentGroup's `defaultValue` and `value` are a `string` instead of a `string[]`. An array literal with one string literal becomes that string (`defaultValue={["chart"]}` → `defaultValue="chart"`). Strings containing `"`, `&`, or a line break stay in an expression (`defaultValue={"a&b"}`). Empty arrays are removed. `null` and `undefined` are kept. `multiple={false}` is removed.
+
+A Root that SegmentGroup can't represent is left unchanged with its nested elements and reported. This applies to Roots with:
+
+- `multiple` set to anything other than `{false}`
+- `onValueChange`, which receives a `string` or `null` in SegmentGroup instead of a `string[]`
+- A `defaultValue` or `value` other than `null`, `undefined`, or an array literal of zero or one string literals
+- Spread props
+
+A file that keeps a Root also keeps the SegmentedControl import. Only the migrated elements are renamed, and `SegmentGroup` gets its own import. If another declaration uses `SegmentGroup`, that import is aliased to `QuiSegmentGroup`.
+
+The prop types, `QdsSegmentedControlContextProvider`, and `useQdsSegmentedControlContext` are renamed with `SegmentGroup` in place of `SegmentedControl` (`SegmentedControlRootProps` → `SegmentGroupRootProps`), including their references. They move to `@qualcomm-ui/react/segment-group`. Aliased imports keep their local name. If another declaration uses the replacement name, the import keeps the old local name (`SegmentGroupRootProps as SegmentedControlRootProps`).
+
+Types from `@qualcomm-ui/qds-core/segmented-control` are renamed the same way and move to `@qualcomm-ui/qds-core/segment-group`. `QdsSegmentedControlGroupBindings` becomes `QdsSegmentGroupRootBindings`, and `QdsSegmentedControlVariant` becomes `QdsSegmentGroupEmphasis`.
+
+Re-exports from either module point to the new module when every re-exported name has a replacement. They keep their exported name (`QdsSegmentGroupLayout as QdsSegmentedControlLayout`).
+
+It reports the following for manual update:
+
+- A `variant` left on a migrated Root. `emphasis-props` keeps it when `emphasis` is also set. SegmentGroup only supports `emphasis`, so remove `variant`.
+- An Item or ItemRoot with no `SegmentedControl.Root` ancestor in the same file, or an ItemText or HiddenInput with no Root or ItemRoot ancestor. It is renamed. Check that it's rendered within a `SegmentGroup.Root`.
+- `SegmentedControl` used outside JSX, such as `const Item = SegmentedControl.Item`. It is renamed, but Item's `text` and `string[]` values can't be converted where it's rendered.
+- Namespace imports of `@qualcomm-ui/react/segmented-control` and `@qualcomm-ui/qds-core/segmented-control`. They are left unchanged.
+- Re-exports that include `SegmentedControl` or another name without a replacement, and `export *` re-exports. They are left unchanged.
+- qds-core names without a SegmentGroup equivalent, such as `createQdsSegmentedControlApi` and `segmentedControlClasses`. They are left unchanged.
+- Imports and re-exports of `@qualcomm-ui/react-core/segmented-control` and `@qualcomm-ui/core/segmented-control`. Replace them with the radio equivalents from `@qualcomm-ui/react-core/radio` and `@qualcomm-ui/core/radio`.
+- Files that keep a Root and already declare both `SegmentGroup` and `QuiSegmentGroup`. Their SegmentedControl elements are left unchanged.
+
+Item spread props and prop objects built elsewhere are not rewritten. Move their `text` to the item's children manually.
+
+SegmentGroup items are radio inputs. The group is a single Tab stop, and arrow keys move focus and check the next or previous item. SegmentedControl items were checkboxes, each with its own Tab stop.
+
+CSS targeting `.qui-segmented-control__*` classes is not rewritten. Update it to target the matching `.qui-segment-group__*` classes manually.
+
 ### angular
 
 Packages: `@qualcomm-ui/angular`
@@ -345,6 +386,7 @@ Packages: `@qualcomm-ui/angular`
 | -------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `emphasis-props`     | `@qualcomm-ui/angular` v3 → v4 | Replaces the deprecated `variant` prop of Slider and SegmentedControl with `emphasis`, deprecated `emphasis` values, and deprecated variant type names |
 | `inline-icon-button` | `@qualcomm-ui/angular` v3 → v4 | Replaces the deprecated InlineIconButton with the compact ghost IconButton (`q-icon-button`)                                                           |
+| `segmented-control`  | `@qualcomm-ui/angular` v4      | Replaces the deprecated SegmentedControl with SegmentGroup (`q-segment-group`) and `SegmentedControlModule` with `SegmentGroupModule`                  |
 
 Run the migration:
 
@@ -352,9 +394,11 @@ Run the migration:
 npx @qualcomm-ui/codemod@latest migrate angular
 ```
 
-The deprecated props, values, types, and InlineIconButton remain supported in v4. Run both codemods before or after upgrading. Detected v3 dependencies are updated to v4 in `package.json`. Running them again makes no changes.
+The deprecated props, values, types, InlineIconButton, and SegmentedControl remain supported in v4. Run all three codemods before or after upgrading. Detected v3 dependencies are updated to v4 in `package.json`. Running them again makes no changes.
 
-Both codemods rewrite external `.html` templates and inline `template` strings in `@Component` decorators. This includes elements inside `@if` and `@for` blocks, `ng-template`, and structural directives. `[attr.variant]` is unchanged.
+`segmented-control` requires `@qualcomm-ui/angular/segment-group`, added in 4.5.0. The migration does not update 4.x ranges, and it bumps a v3 `~` range to `~4.0.0`, which stays on 4.0.x. Projects on an earlier release, or with a `~4.0.0` range after the bump, must update the `@qualcomm-ui/angular` range in `package.json` to allow 4.5.0, or the new imports will not resolve.
+
+All three codemods rewrite external `.html` templates and inline `template` strings in `@Component` decorators. This includes elements inside `@if` and `@for` blocks, `ng-template`, and structural directives. `[attr.variant]` is unchanged.
 
 #### emphasis-props
 
@@ -430,4 +474,43 @@ It reports the following for manual update instead of rewriting them:
 
 CSS targeting InlineIconButton classes or data attributes is not rewritten. Update it manually.
 
-Both codemods scan ts, mts, cts, and html files. They ignore `node_modules`, `dist`, `build`, `coverage`, and `.angular`. Edits preserve formatting. New attributes go on their own lines when the element's attributes are already on separate lines. Edited props are not re-sorted, so run your formatter afterward.
+#### segmented-control
+
+`segmented-control` replaces each `q-segmented-control` selector with its `q-segment-group` equivalent, such as `q-segmented-control-item` with `q-segment-group-item`. This covers the root, item, item root, item text, item icon, and hidden input selectors.
+
+The `text` input of `q-segmented-control-item` moves to the item's content, after any existing content. In static text, `<`, `@`, `{`, and `}` are escaped as `&lt;`, `&#64;`, `&#123;`, and `&#125;`. Existing entities are kept. `[text]="label"` becomes `{{ label }}`. Interpolated text (`text="Hello {{ name }}"`) moves as is.
+
+SegmentGroup's `defaultValue` is a `string` instead of a `string[]`. A `[defaultValue]` array literal with one string literal becomes a static attribute (`[defaultValue]="['chart']"` → `defaultValue="chart"`). Strings containing `"`, `&`, `{`, or `}` stay bound (`[defaultValue]="'{a}'"`). Empty arrays are removed. `null` and `undefined` are kept. `multiple="false"` and `[multiple]="false"` are removed.
+
+A root that SegmentGroup can't represent is left unchanged with its nested elements and reported. This applies to roots that:
+
+- Set `multiple` to anything other than `false`
+- Listen to `(valueChanged)` or `(valueChange)`, which emit a `string` or `null` in SegmentGroup instead of a `string[]`
+- Set or bind `value`. SegmentGroup has no `value` input. Use `ngModel` or a form control for controlled state.
+- Bind `defaultValue` to anything other than `null`, `undefined`, or an array literal of zero or one string literals
+
+`SegmentedControlModule` in `imports` and `exports` arrays is replaced with `SegmentGroupModule`, or removed if the array already has it. This applies to `@Component`, `@NgModule`, and object literals such as `TestBed.configureTestingModule`. The import moves from `@qualcomm-ui/angular/segmented-control` to `@qualcomm-ui/angular/segment-group`. An existing `SegmentGroupModule` import, aliased or not, is reused.
+
+A component whose template keeps a root also keeps `SegmentedControlModule`. `SegmentGroupModule` is added beside it if the template also uses SegmentGroup. For `.html` templates, the owning component is the one whose `templateUrl` points to the file. Arrays outside `@Component`, such as `@NgModule` and `TestBed` imports, keep `SegmentedControlModule` and get `SegmentGroupModule` beside it while any scanned template still uses SegmentedControl. This includes templates the codemod couldn't rewrite.
+
+Types from `@qualcomm-ui/qds-core/segmented-control` are renamed with `SegmentGroup` in place of `SegmentedControl` (`QdsSegmentedControlSize` → `QdsSegmentGroupSize`), including their references. They move to `@qualcomm-ui/qds-core/segment-group`. `QdsSegmentedControlGroupBindings` becomes `QdsSegmentGroupRootBindings`, and `QdsSegmentedControlVariant` becomes `QdsSegmentGroupEmphasis`. Aliased imports keep their local name. If another declaration uses the replacement name, the import keeps the old local name. Re-exports point to `@qualcomm-ui/qds-core/segment-group` when every re-exported name has a replacement. They keep their exported name.
+
+It reports the following for manual update:
+
+- A `variant` left on a migrated root. `emphasis-props` keeps it when `emphasis` is also set. SegmentGroup only supports `emphasis`, so remove `variant`.
+- `q-segmented-control-item` and `q-segmented-control-item-root` elements with no `q-segmented-control` ancestor in the same template. They are replaced. Check that they're rendered within a `q-segment-group`.
+- `q-segmented-control-item-text` inside a `q-segmented-control-item`. It is replaced. `q-segment-group-item` already wraps its content in a `q-segment-group-item-text`, so move the text into the item and remove the element.
+- Other references to `SegmentedControlModule`, such as `const modules = [SegmentedControlModule]`. Replace them with `SegmentGroupModule`. The import is kept.
+- Other imports from `@qualcomm-ui/angular/segmented-control`, such as `SegmentedControlDirective` and `QdsSegmentedControlContextService`. Their APIs differ, so they are left unchanged. The report names each replacement, such as `SegmentGroupDirective`.
+- Namespace imports of `@qualcomm-ui/angular/segmented-control` and re-exports from it
+- Namespace imports of `@qualcomm-ui/qds-core/segmented-control`, re-exports from it that include a name without a replacement, and names without a SegmentGroup equivalent, such as `createQdsSegmentedControlApi` and `segmentedControlClasses`
+- Imports and re-exports of `@qualcomm-ui/angular-core/segmented-control` and `@qualcomm-ui/core/segmented-control`. Replace them with the radio equivalents from `@qualcomm-ui/angular-core/radio` and `@qualcomm-ui/core/radio`.
+- Inline templates that aren't plain strings (including template literals with `${}`), templates containing escape sequences, and templates that fail to parse. The component keeps `SegmentedControlModule` in its imports.
+- Components whose `templateUrl` can't be read, such as a template outside the scanned files. Their imports are left unchanged.
+- Files that already declare `SegmentGroupModule` from another module. These files are left unchanged.
+
+SegmentGroup items are radio inputs. The group is a single Tab stop, and arrow keys move focus and check the next or previous item. SegmentedControl items were checkboxes, each with its own Tab stop.
+
+CSS targeting `.qui-segmented-control__*` classes is not rewritten. Update it to target the matching `.qui-segment-group__*` classes manually.
+
+All three codemods scan ts, mts, cts, and html files. They ignore `node_modules`, `dist`, `build`, `coverage`, and `.angular`. Edits preserve formatting. New attributes go on their own lines when the element's attributes are already on separate lines. Edited props are not re-sorted, so run your formatter afterward.

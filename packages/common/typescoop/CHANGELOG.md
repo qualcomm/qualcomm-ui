@@ -8,9 +8,9 @@ Dec 1st, 2026
 
 * [serializer]: document function declarations, type parameters, and returns ([15b791c](https://github.com/qualcomm/qualcomm-ui/commit/15b791c))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/typedoc-common@1.3.0]
+* [@qualcomm-ui/typedoc-common 1.3.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/typedoc-common/CHANGELOG.md#130)
 
 ## 1.1.0
 
@@ -24,15 +24,15 @@ Nov 23rd, 2026
 
 * [typescoop]: cover refs, type parameters, mapped aliases, and arrays ([78891d1](https://github.com/qualcomm/qualcomm-ui/commit/78891d1))
 
-### Miscellaneous Chores
+### Dependency Updates
 
-* **deps:** update dependencies [@qualcomm-ui/typedoc-common@1.2.0]
+* [@qualcomm-ui/typedoc-common 1.2.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/typedoc-common/CHANGELOG.md#120)
 
 ## 1.0.1
 
-### Patch Changes
-
 ### Miscellaneous Chores
 * update documentation link in README ([70da53b](https://github.com/qualcomm/qualcomm-ui/commit/70da53b))
-### Miscellaneous Chores
-* **deps:** update dependencies [@qualcomm-ui/typedoc-common@1.1.0]
+
+### Dependency Updates
+
+* [@qualcomm-ui/typedoc-common 1.1.0](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/typedoc-common/CHANGELOG.md#110)

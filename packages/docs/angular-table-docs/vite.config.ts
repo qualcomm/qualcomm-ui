@@ -86,6 +86,7 @@ export default defineConfig({
       demoPattern: [
         // these paths must also be accounted for in
         // angular-demo-module/angular-demo.component.ts
+        "./src/routes/components+/**/demos/**/*.ts",
         "./src/routes/features+/**/demos/**/*.ts",
         "./src/routes/guides+/**/demos/**/*.ts",
         "./src/routes/home+/demos/**/*.ts",

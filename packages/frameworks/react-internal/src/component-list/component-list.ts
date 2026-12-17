@@ -209,11 +209,10 @@ export const componentList: UiComponent[] = [
     url: "/components/search-input",
   },
   {
-    description:
-      "Presents selectable segments for single or multi-select interactions.",
+    description: "Presents a linear set of mutually exclusive options.",
     fileName: "segmented-control.svg",
-    name: "Segmented Control",
-    url: "/components/segmented-control",
+    name: "Segment Group",
+    url: "/components/segment-group",
   },
   {
     description: "A select dropdown lets users choose one option from a list.",
@@ -227,6 +226,13 @@ export const componentList: UiComponent[] = [
     fileName: "side-navigation.svg",
     name: "Side Nav",
     url: "/components/side-nav",
+  },
+  {
+    description:
+      "A skeleton shows a placeholder for content that is still loading.",
+    fileName: "skeleton.svg",
+    name: "Skeleton",
+    url: "/components/skeleton",
   },
   {
     description: "A slider lets users select values by dragging along a track.",

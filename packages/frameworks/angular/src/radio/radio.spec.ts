@@ -1,4 +1,5 @@
 import {Component, output, signal} from "@angular/core"
+import {takeUntilDestroyed} from "@angular/core/rxjs-interop"
 import {
   FormControl,
   FormGroup,
@@ -1972,4 +1973,470 @@ describe("radio", () => {
       .element(page.getByRole("radiogroup", {name: expectedName}))
       .toBeVisible()
   })
+})
+
+const formOptions = [
+  {label: "Option 1", value: "option1"},
+  {label: "Option 2", value: "option2"},
+  {label: "Option 3", value: "option3"},
+]
+
+async function expectOnlyChecked(label: string) {
+  for (const option of formOptions) {
+    const radio = page.getByLabelText(option.label)
+    if (option.label === label) {
+      await expect.element(radio).toBeChecked()
+    } else {
+      await expect.element(radio).not.toBeChecked()
+    }
+  }
+}
+
+const formAndControlTestCases: MultiComponentTest[] = [
+  {
+    composite() {
+      @Component({
+        imports: [RadioModule, ReactiveFormsModule],
+        template: `
+          <form (submit)="onSubmit($event)">
+            <fieldset name="choice" q-radio-group [formControl]="formControl">
+              <div q-radio-group-items>
+                @for (option of options; track option.value) {
+                  <label q-radio [value]="option.value">
+                    <input q-radio-hidden-input />
+                    <div q-radio-control></div>
+                    <span q-radio-label>{{ option.label }}</span>
+                  </label>
+                }
+              </div>
+            </fieldset>
+            <button type="button" (click)="formControl.setValue('option3')">
+              Set option3
+            </button>
+            <button type="submit">Submit</button>
+          </form>
+          <output>{{ submitted() }}</output>
+        `,
+      })
+      class CompositeComponent {
+        protected readonly options = formOptions
+        readonly formControl = new FormControl<string | null>("option1")
+        readonly submitted = signal("none")
+
+        onSubmit(event: SubmitEvent) {
+          event.preventDefault()
+          const choice = new FormData(event.target as HTMLFormElement).get(
+            "choice",
+          )
+          this.submitted.set(typeof choice === "string" ? choice : "none")
+        }
+      }
+      return CompositeComponent
+    },
+    simple() {
+      @Component({
+        imports: [RadioModule, ReactiveFormsModule],
+        template: `
+          <form (submit)="onSubmit($event)">
+            <fieldset name="choice" q-radio-group [formControl]="formControl">
+              <div q-radio-group-items>
+                @for (option of options; track option.value) {
+                  <label
+                    q-radio
+                    [label]="option.label"
+                    [value]="option.value"
+                  ></label>
+                }
+              </div>
+            </fieldset>
+            <button type="button" (click)="formControl.setValue('option3')">
+              Set option3
+            </button>
+            <button type="submit">Submit</button>
+          </form>
+          <output>{{ submitted() }}</output>
+        `,
+      })
+      class SimpleComponent {
+        protected readonly options = formOptions
+        readonly formControl = new FormControl<string | null>("option1")
+        readonly submitted = signal("none")
+
+        onSubmit(event: SubmitEvent) {
+          event.preventDefault()
+          const choice = new FormData(event.target as HTMLFormElement).get(
+            "choice",
+          )
+          this.submitted.set(typeof choice === "string" ? choice : "none")
+        }
+      }
+      return SimpleComponent
+    },
+    testCase(component) {
+      test(`form control updates are submitted with the native form — ${component.name}`, async () => {
+        await render(component)
+
+        await page.getByRole("button", {name: "Set option3"}).click()
+        await expectOnlyChecked(formOptions[2].label)
+
+        await page.getByRole("button", {name: "Submit"}).click()
+        await expect
+          .element(page.getByRole("status"))
+          .toHaveTextContent("option3")
+      })
+    },
+  },
+  {
+    composite() {
+      @Component({
+        imports: [RadioModule, ReactiveFormsModule],
+        template: `
+          <fieldset q-radio-group [formControl]="formControl">
+            <div q-radio-group-items>
+              @for (option of options; track option.value) {
+                <label q-radio [value]="option.value">
+                  <input q-radio-hidden-input />
+                  <div q-radio-control></div>
+                  <span q-radio-label>{{ option.label }}</span>
+                </label>
+              }
+            </div>
+          </fieldset>
+        `,
+      })
+      class CompositeComponent {
+        protected readonly options = formOptions
+        readonly formControl = new FormControl<string | null>("option1")
+
+        constructor() {
+          this.formControl.valueChanges
+            .pipe(takeUntilDestroyed())
+            .subscribe((value) => {
+              if (value === "option2") {
+                this.formControl.setValue("option1")
+              }
+            })
+        }
+      }
+      return CompositeComponent
+    },
+    simple() {
+      @Component({
+        imports: [RadioModule, ReactiveFormsModule],
+        template: `
+          <fieldset q-radio-group [formControl]="formControl">
+            <div q-radio-group-items>
+              @for (option of options; track option.value) {
+                <label
+                  q-radio
+                  [label]="option.label"
+                  [value]="option.value"
+                ></label>
+              }
+            </div>
+          </fieldset>
+        `,
+      })
+      class SimpleComponent {
+        protected readonly options = formOptions
+        readonly formControl = new FormControl<string | null>("option1")
+
+        constructor() {
+          this.formControl.valueChanges
+            .pipe(takeUntilDestroyed())
+            .subscribe((value) => {
+              if (value === "option2") {
+                this.formControl.setValue("option1")
+              }
+            })
+        }
+      }
+      return SimpleComponent
+    },
+    testCase(component) {
+      test(`form control that rejects a selection keeps the previous radio checked — ${component.name}`, async () => {
+        await render(component)
+
+        await page.getByText(formOptions[1].label).click()
+
+        await expectOnlyChecked(formOptions[0].label)
+      })
+    },
+  },
+  {
+    composite() {
+      @Component({
+        imports: [RadioModule],
+        template: `
+          <fieldset disabled>
+            <fieldset defaultValue="option1" q-radio-group>
+              <div q-radio-group-items>
+                @for (option of options; track option.value) {
+                  <label q-radio [value]="option.value">
+                    <input q-radio-hidden-input />
+                    <div q-radio-control></div>
+                    <span q-radio-label>{{ option.label }}</span>
+                  </label>
+                }
+              </div>
+            </fieldset>
+          </fieldset>
+        `,
+      })
+      class CompositeComponent {
+        protected readonly options = formOptions
+      }
+      return CompositeComponent
+    },
+    simple() {
+      @Component({
+        imports: [RadioModule],
+        template: `
+          <fieldset disabled>
+            <fieldset defaultValue="option1" q-radio-group>
+              <div q-radio-group-items>
+                @for (option of options; track option.value) {
+                  <label
+                    q-radio
+                    [label]="option.label"
+                    [value]="option.value"
+                  ></label>
+                }
+              </div>
+            </fieldset>
+          </fieldset>
+        `,
+      })
+      class SimpleComponent {
+        protected readonly options = formOptions
+      }
+      return SimpleComponent
+    },
+    testCase(component) {
+      test(`radios report the disabled state inside a disabled ancestor fieldset — ${component.name}`, async () => {
+        await render(component)
+
+        for (const option of formOptions) {
+          const radio = page.getByLabelText(option.label)
+          await expect.element(radio).toBeDisabled()
+          await expect.element(radio).toHaveAttribute("data-disabled")
+        }
+      })
+    },
+  },
+  {
+    composite() {
+      @Component({
+        imports: [RadioModule],
+        template: `
+          <form>
+            <fieldset defaultValue="option1" name="choice" q-radio-group>
+              <div q-radio-group-items>
+                @for (option of options; track option.value) {
+                  <label q-radio [value]="option.value">
+                    <input q-radio-hidden-input />
+                    <div q-radio-control></div>
+                    <span q-radio-label>{{ option.label }}</span>
+                  </label>
+                }
+              </div>
+            </fieldset>
+            <button type="reset">Reset</button>
+          </form>
+        `,
+      })
+      class CompositeComponent {
+        protected readonly options = formOptions
+      }
+      return CompositeComponent
+    },
+    simple() {
+      @Component({
+        imports: [RadioModule],
+        template: `
+          <form>
+            <fieldset defaultValue="option1" name="choice" q-radio-group>
+              <div q-radio-group-items>
+                @for (option of options; track option.value) {
+                  <label
+                    q-radio
+                    [label]="option.label"
+                    [value]="option.value"
+                  ></label>
+                }
+              </div>
+            </fieldset>
+            <button type="reset">Reset</button>
+          </form>
+        `,
+      })
+      class SimpleComponent {
+        protected readonly options = formOptions
+      }
+      return SimpleComponent
+    },
+    testCase(component) {
+      test(`native form reset restores the defaultValue — ${component.name}`, async () => {
+        await render(component)
+
+        await page.getByText(formOptions[2].label).click()
+        await expectOnlyChecked(formOptions[2].label)
+
+        await page.getByRole("button", {name: "Reset"}).click()
+        await expectOnlyChecked(formOptions[0].label)
+      })
+    },
+  },
+  {
+    composite() {
+      @Component({
+        imports: [RadioModule],
+        template: `
+          <form (submit)="onSubmit($event)">
+            <fieldset name="choice" q-radio-group required>
+              <div q-radio-group-items>
+                @for (option of options; track option.value) {
+                  <label q-radio [value]="option.value">
+                    <input q-radio-hidden-input />
+                    <div q-radio-control></div>
+                    <span q-radio-label>{{ option.label }}</span>
+                  </label>
+                }
+              </div>
+            </fieldset>
+            <button type="submit">Submit</button>
+          </form>
+          <output>{{ submitted() }}</output>
+        `,
+      })
+      class CompositeComponent {
+        protected readonly options = formOptions
+        readonly submitted = signal("none")
+
+        onSubmit(event: SubmitEvent) {
+          event.preventDefault()
+          const choice = new FormData(event.target as HTMLFormElement).get(
+            "choice",
+          )
+          this.submitted.set(typeof choice === "string" ? choice : "no choice")
+        }
+      }
+      return CompositeComponent
+    },
+    simple() {
+      @Component({
+        imports: [RadioModule],
+        template: `
+          <form (submit)="onSubmit($event)">
+            <fieldset name="choice" q-radio-group required>
+              <div q-radio-group-items>
+                @for (option of options; track option.value) {
+                  <label
+                    q-radio
+                    [label]="option.label"
+                    [value]="option.value"
+                  ></label>
+                }
+              </div>
+            </fieldset>
+            <button type="submit">Submit</button>
+          </form>
+          <output>{{ submitted() }}</output>
+        `,
+      })
+      class SimpleComponent {
+        protected readonly options = formOptions
+        readonly submitted = signal("none")
+
+        onSubmit(event: SubmitEvent) {
+          event.preventDefault()
+          const choice = new FormData(event.target as HTMLFormElement).get(
+            "choice",
+          )
+          this.submitted.set(typeof choice === "string" ? choice : "no choice")
+        }
+      }
+      return SimpleComponent
+    },
+    testCase(component) {
+      test(`required group marks every radio as required — ${component.name}`, async () => {
+        await render(component)
+
+        for (const option of formOptions) {
+          await expect.element(page.getByLabelText(option.label)).toBeRequired()
+        }
+      })
+
+      test(`required group blocks native form submission until a radio is checked — ${component.name}`, async () => {
+        await render(component)
+        const status = page.getByRole("status")
+
+        await page.getByRole("button", {name: "Submit"}).click()
+        await expect.element(status).toHaveTextContent("none")
+
+        await page.getByText(formOptions[1].label).click()
+        await page.getByRole("button", {name: "Submit"}).click()
+        await expect.element(status).toHaveTextContent("option2")
+      })
+    },
+  },
+  {
+    composite() {
+      @Component({
+        imports: [RadioModule],
+        template: `
+          <fieldset aria-label="Choice" q-radio-group readOnly>
+            <div q-radio-group-items>
+              @for (option of options; track option.value) {
+                <label q-radio [value]="option.value">
+                  <input q-radio-hidden-input />
+                  <div q-radio-control></div>
+                  <span q-radio-label>{{ option.label }}</span>
+                </label>
+              }
+            </div>
+          </fieldset>
+        `,
+      })
+      class CompositeComponent {
+        protected readonly options = formOptions
+      }
+      return CompositeComponent
+    },
+    simple() {
+      @Component({
+        imports: [RadioModule],
+        template: `
+          <fieldset aria-label="Choice" q-radio-group readOnly>
+            <div q-radio-group-items>
+              @for (option of options; track option.value) {
+                <label
+                  q-radio
+                  [label]="option.label"
+                  [value]="option.value"
+                ></label>
+              }
+            </div>
+          </fieldset>
+        `,
+      })
+      class SimpleComponent {
+        protected readonly options = formOptions
+      }
+      return SimpleComponent
+    },
+    testCase(component) {
+      test(`read-only group is marked aria-readonly — ${component.name}`, async () => {
+        await render(component)
+
+        await expect
+          .element(page.getByRole("radiogroup", {name: "Choice"}))
+          .toHaveAttribute("aria-readonly", "true")
+      })
+    },
+  },
+]
+
+describe("radio group form and controlled state", () => {
+  runTests(formAndControlTestCases)
 })

@@ -26,6 +26,22 @@
             "scripts": [],
             "fileReplacements": [
               {
+                "replace": "src/routes/features+/features.filters-client-side.tsx",
+                "with": "angular-demo-module/stub.ts"
+              },
+              {
+                "replace": "src/routes/features+/features.filters-server-side.tsx",
+                "with": "angular-demo-module/stub.ts"
+              },
+              {
+                "replace": "src/routes/features+/filters-client-side+/_index.tsx",
+                "with": "angular-demo-module/stub.ts"
+              },
+              {
+                "replace": "src/routes/features+/filters-server-side+/_index.tsx",
+                "with": "angular-demo-module/stub.ts"
+              },
+              {
                 "replace": "src/routes/features+/filters.tsx",
                 "with": "angular-demo-module/stub.ts"
               },

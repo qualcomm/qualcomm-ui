@@ -3,9 +3,8 @@
   "compilerOptions": {
     "tsBuildInfoFile": "node_modules/.tmp/.tsbuildinfo-lib",
     "composite": true,
-    "outDir": "./dist",
+    "outDir": "node_modules/.cache/tsc/out-lib",
     "rootDir": "./src",
-    "moduleResolution": "bundler",
     "paths": {
       "@qualcomm-ui/angular-core/*": ["./src/*/index.ts"]
     }
