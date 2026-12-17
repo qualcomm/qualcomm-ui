@@ -1,0 +1,65 @@
+---
+title: Typography
+description: Apply VS Code fonts through CSS variables or the optional Tailwind adapter.
+---
+
+import {
+  bodyTypography,
+  headingTypography,
+  labelTypography,
+  markdownTypography,
+  sizeUtilities,
+} from "../../../data/typography"
+import {TypographyDemo, TypographyPreview} from "../../../components/theming/vscode-typography-preview"
+import {VscodeTypographyTable} from "../../../components/theming/vscode-typography-table"
+
+export default TypographyPreview
+
+# {frontmatter.title}
+
+VS Code supplies the interface and editor fonts. The library provides typography presets through CSS variables and Tailwind utilities, using the CSS `font` shorthand.
+
+Follow [Installation](/installation) for library setup and [Tailwind setup](/setup/vite#import-the-css) for the optional adapter.
+
+## Example
+
+<TypographyDemo />
+
+Change **Base font size (px)** to preview how the heading and body styles scale.
+
+> [!tip/Uncolored by default]
+> Typography styles inherit text color. Pair them with a class from [Colors](/theming/colors#text) when a specific color is needed.
+
+## Typography scale
+
+Interface sizes scale with `--vscode-font-size`. The tables update with the preview’s base font size; sizes are rounded to two decimal places.
+
+### Heading
+
+Use heading styles for page and section titles.
+
+<VscodeTypographyTable data={headingTypography} />
+
+### Body
+
+Use body styles for interface prose and supporting content.
+
+<VscodeTypographyTable data={bodyTypography} />
+
+### Label
+
+Use label styles to distinguish control labels and compact supporting information.
+
+<VscodeTypographyTable data={labelTypography} />
+
+### Markdown
+
+Use markdown styles for a heading hierarchy within rendered documentation or rich text.
+
+<VscodeTypographyTable data={markdownTypography} />
+
+### Size utilities
+
+Size utilities set font size and normal line height while inheriting the surrounding family and weight.
+
+<VscodeTypographyTable data={sizeUtilities} showWeight={false} />

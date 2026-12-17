@@ -1,0 +1,36 @@
+---
+title: Colors
+description: Apply VS Code host colors to text, backgrounds, borders, and component states.
+---
+
+import {VscodeColorTable} from "../../components/theming/vscode-color-table"
+import {VscodeOpacityDemo} from "../../components/theming/vscode-opacity-demo"
+import {backgroundColors, borderColors, textColors} from "../../data/colors"
+
+# {frontmatter.title}
+
+Use host color variables to match the active VS Code theme.
+
+Tailwind utilities require the optional VS Code adapter. Follow [Tailwind setup](/setup/vite#import-the-css) to configure it.
+
+## Text
+
+<VscodeColorTable data={textColors} />
+
+## Backgrounds
+
+<VscodeColorTable data={backgroundColors} roleHeading="Surface" />
+
+## Borders and focus
+
+<VscodeColorTable data={borderColors} />
+
+## Opacity
+
+The host supplies unused-code opacity as a color. `bindVscodeOpacity` converts its alpha into a numeric value for `opacity-editor-unnecessary-code`. Without the binding, the utility defaults to `1` (fully opaque).
+
+<VscodeOpacityDemo />
+
+Change **VS Code theme** in any table or the example to compare fading in light and dark themes. Both columns remain fully opaque in high-contrast themes. Use a standard utility such as `opacity-50` when opacity should stay fixed.
+
+Read Microsoft's [Theme Color Reference](https://code.visualstudio.com/api/references/theme-color) for the full list of host colors.
