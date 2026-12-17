@@ -34,6 +34,10 @@ export interface CodeSampleInput {
   requestBody?: {content?: Record<string, MediaType>}
   responses?: Record<string, {content?: Record<string, MediaType>}>
   servers: OpenApiServer[]
+  /**
+   * The server URL to use instead of the first server's.
+   */
+  serverUrl?: string
 }
 
 export interface CodeSample {
@@ -114,8 +118,9 @@ function getRequest({
   requestBody,
   responses,
   servers,
+  serverUrl,
 }: CodeSampleInput): Request {
-  let url = getServerUrl(servers[0]) + path
+  let url = (serverUrl ?? getServerUrl(servers[0])) + path
   const query = new URLSearchParams()
   const headers: Record<string, string> = {}
 

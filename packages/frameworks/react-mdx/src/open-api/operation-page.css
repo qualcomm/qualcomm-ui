@@ -459,3 +459,13 @@ button.qui-docs-openapi__field-header {
 .qui-docs-openapi__try-it-clear {
   align-self: flex-start;
 }
+
+.qui-docs-openapi__server-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-300);
+
+  .qui-docs-openapi__samples > & {
+    margin-bottom: var(--spacing-400);
+  }
+}

@@ -39,12 +39,9 @@ import {
   type MediaType,
 } from "./get-example.js"
 import {type OpenApiParameter, parameterLocations} from "./parameters.js"
-import {
-  getServerUrl,
-  type OpenApiServer,
-  toParameterValue,
-} from "./request-url.js"
+import {type OpenApiServer, toParameterValue} from "./request-url.js"
 import {sendRequest, type TryItResult} from "./send-request.js"
+import {ServerPicker, type ServerChoice} from "./server-picker.js"
 import {TryItAuth} from "./try-it-auth.js"
 import {TryItResultView} from "./try-it-response.js"
 
@@ -64,7 +61,24 @@ export interface TryItDialogProps {
   proxy: OpenApiProxyData
   requestBody?: {content?: Record<string, MediaType>; required?: boolean}
   security: OpenApiSecuritySchemeUse[][]
+  serverChoice: ServerChoice
   servers: OpenApiServer[]
+}
+
+function getServerProblem(
+  url: string,
+  allowedServers: string[],
+): string | null {
+  if (!url) {
+    return "This API doesn't declare a server."
+  }
+  if (!URL.canParse(url)) {
+    return "This server has no absolute URL."
+  }
+  const {origin} = new URL(url)
+  return allowedServers.includes(origin)
+    ? null
+    : `The proxy doesn't allow requests to ${origin}.`
 }
 
 /**
@@ -102,19 +116,6 @@ function getBodyText(
   }
   const declared = getDeclaredExample(media)
   return typeof declared === "string" ? declared : ""
-}
-
-function getServer(
-  servers: OpenApiServer[],
-  allowedServers: string[],
-): string | undefined {
-  return servers
-    .filter((server) => server.url)
-    .map(getServerUrl)
-    .find(
-      (url) =>
-        URL.canParse(url) && allowedServers.includes(new URL(url).origin),
-    )
 }
 
 function ParameterField({
@@ -189,11 +190,13 @@ export function TryItDialog({
   proxy,
   requestBody,
   security,
+  serverChoice,
   servers,
 }: TryItDialogProps): ReactNode {
   const content = useMemo(() => requestBody?.content ?? {}, [requestBody])
   const contentTypes = useMemo(() => Object.keys(content), [content])
-  const server = getServer(servers, proxy.allowedServers)
+  const server = serverChoice.url
+  const serverProblem = getServerProblem(server, proxy.allowedServers)
   const sendsBody = !["GET", "HEAD"].includes(method.toUpperCase())
 
   const [values, setValues] = useState(() => getInitialValues(parameters))
@@ -248,7 +251,7 @@ export function TryItDialog({
       method,
       parameters,
       path,
-      serverUrl: server ?? "",
+      serverUrl: server,
       values,
     }
     const built = buildRequest(input)
@@ -308,12 +311,15 @@ export function TryItDialog({
           </Dialog.Heading>
           <Dialog.CloseButton />
           <div className="qui-docs-openapi__try-it-form">
-            {server ? (
-              <code className="qui-docs-openapi__try-it-server">{server}</code>
+            <ServerPicker
+              choice={serverChoice}
+              portal={false}
+              servers={servers}
+            />
+            {serverProblem ? (
+              <p className="qui-docs-openapi__try-it-error">{serverProblem}</p>
             ) : (
-              <p className="qui-docs-openapi__try-it-error">
-                None of the servers of this API is allowed by the proxy.
-              </p>
+              <code className="qui-docs-openapi__try-it-server">{server}</code>
             )}
             {security.some((uses) => uses.length) ? (
               <TryItAuth
@@ -421,7 +427,7 @@ export function TryItDialog({
         </Dialog.Body>
         <Dialog.Footer>
           <Button
-            disabled={!server || pending}
+            disabled={!!serverProblem || pending}
             emphasis="primary"
             onClick={() => void send()}
             size="sm"

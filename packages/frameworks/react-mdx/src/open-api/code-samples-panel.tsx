@@ -75,8 +75,13 @@ function ExampleBlock({
 }
 
 export function CodeSamplesPanel({
+  children,
   operation,
 }: {
+  /**
+   * Rendered above the samples, e.g. the server picker.
+   */
+  children?: ReactNode
   operation: CodeSampleInput
 }): ReactNode {
   const requests = useMemo(() => getCodeSamples(operation), [operation])
@@ -99,6 +104,7 @@ export function CodeSamplesPanel({
 
   return (
     <aside className="qui-docs-openapi__samples">
+      {children}
       <ExampleBlock
         options={requests}
         pickerLabel="Language"

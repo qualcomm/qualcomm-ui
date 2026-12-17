@@ -1,16 +1,25 @@
 // Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 // SPDX-License-Identifier: BSD-3-Clause-Clear
 
+import type {Root} from "hast"
+
 export interface OpenApiServer {
+  description?: Root
   url?: string
-  variables?: Record<string, {default?: string}>
+  variables?: Record<string, {default?: string; enum?: string[]}>
 }
 
-export function getServerUrl(server: OpenApiServer | undefined): string {
+/**
+ * @param values server variable values; missing ones fall back to the default.
+ */
+export function getServerUrl(
+  server: OpenApiServer | undefined,
+  values: Record<string, string> = {},
+): string {
   const url = (server?.url ?? "https://api.example.com").replace(
     /\{([^}]+)\}/g,
     (placeholder, name: string) =>
-      server?.variables?.[name]?.default ?? placeholder,
+      values[name] ?? server?.variables?.[name]?.default ?? placeholder,
   )
   return url.replace(/\/$/, "")
 }

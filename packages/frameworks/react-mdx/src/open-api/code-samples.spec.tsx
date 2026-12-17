@@ -4,6 +4,7 @@
 import {describe, expect, test} from "vitest"
 
 import {type CodeSampleInput, getCodeSamples} from "./code-samples.js"
+import {getServerUrl} from "./request-url.js"
 
 const createPet: CodeSampleInput = {
   method: "post",
@@ -284,5 +285,26 @@ describe("getCodeSamples", () => {
     )
     expect(code).toContain("'X-Ids: 1,2'")
     expect(code).toContain("'https://api.example.com/pets/a,b'")
+  })
+
+  test("uses the picked server URL", () => {
+    expect(
+      sample({...createPet, serverUrl: "https://eu.example.com"}, "cURL"),
+    ).toContain("'https://eu.example.com/stores/{storeId}/pets?dryRun=true'")
+  })
+})
+
+describe("getServerUrl", () => {
+  const server = {
+    url: "https://{region}.example.com/{version}/",
+    variables: {region: {default: "us"}, version: {default: "v1"}},
+  }
+
+  test("fills in variable values, falling back to the defaults when missing", () => {
+    expect(getServerUrl(server)).toBe("https://us.example.com/v1")
+    expect(getServerUrl(server, {region: "eu"})).toBe(
+      "https://eu.example.com/v1",
+    )
+    expect(getServerUrl(server, {version: ""})).toBe("https://us.example.com/")
   })
 })

@@ -17,7 +17,9 @@ import {omitDirectionalOperation} from "./directional-schema.js"
 import {normalizeOperation} from "./normalize-schema.js"
 import {type OpenApiParameter, Parameters} from "./parameters.js"
 import {type OpenApiRequestBody, RequestBody} from "./request-body.js"
+import type {OpenApiServer} from "./request-url.js"
 import {type OpenApiResponse, Responses} from "./responses.js"
+import {ServerPicker, useServerChoice} from "./server-picker.js"
 import {type OpenApiProxyData, TryItDialog} from "./try-it-dialog.js"
 
 export interface OpenApiOperationData {
@@ -40,7 +42,7 @@ export interface OpenApiOperationData {
    * The alternative ways to authenticate, each a set of schemes to satisfy.
    */
   security?: OpenApiSecuritySchemeUse[][]
-  servers: {url?: string}[]
+  servers: OpenApiServer[]
   summary?: string
 }
 
@@ -78,6 +80,8 @@ function Endpoint({
   )
 }
 
+const noServers: OpenApiServer[] = []
+
 /**
  * Renders an OpenAPI operation from the data of the loader exported by
  * `@qualcomm-ui/docs-plugin/openapi`.
@@ -90,7 +94,12 @@ export function OperationPage({loaderData}: OperationPageProps): ReactNode {
       loaderData && omitDirectionalOperation(normalizeOperation(loaderData)),
     [loaderData],
   )
-  if (!operation) {
+  const serverChoice = useServerChoice(operation?.servers ?? noServers)
+  const samples = useMemo(
+    () => operation && {...operation, serverUrl: serverChoice.url || undefined},
+    [operation, serverChoice.url],
+  )
+  if (!operation || !samples) {
     return <NotFound />
   }
   const {
@@ -117,6 +126,7 @@ export function OperationPage({loaderData}: OperationPageProps): ReactNode {
         proxy={proxy}
         requestBody={requestBody}
         security={security}
+        serverChoice={serverChoice}
         servers={servers}
       />
     ) : null
@@ -162,7 +172,9 @@ export function OperationPage({loaderData}: OperationPageProps): ReactNode {
           <RequestBody body={requestBody} />
           <Responses key={path + method} responses={responses} />
         </div>
-        <CodeSamplesPanel operation={operation} />
+        <CodeSamplesPanel operation={samples}>
+          <ServerPicker choice={serverChoice} servers={servers} />
+        </CodeSamplesPanel>
       </div>
     </div>
   )
