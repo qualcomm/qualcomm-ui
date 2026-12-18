@@ -134,7 +134,8 @@ export function OperationPage({loaderData}: OperationPageProps): ReactNode {
     summary,
   } = operation
   const tryIt =
-    proxy && OPEN_API_PROXY_METHODS.includes(method.toUpperCase()) ? (
+    proxy?.allowedServers.length &&
+    OPEN_API_PROXY_METHODS.includes(method.toUpperCase()) ? (
       <TryItDialog
         key={`${operation.api}${path}${method}`}
         api={operation.api ?? ""}
