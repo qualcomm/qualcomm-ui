@@ -60,6 +60,7 @@ export const routes: Promise<RouteConfigEntry[]> = remixRoutesOptionAdapter(
 ).then((routes) =>
   withOpenApiRoutes(routes, {
     appDirectory: resolve(appDirectory),
+    config: quiDocsConfig,
     operationPage: resolve(appDirectory, "openapi-route.tsx"),
   }),
 )
@@ -70,10 +71,11 @@ export default routes
 `withOpenApiRoutes` options:
 
 - `appDirectory`: the React Router app directory that route files are relative to.
+- `config`: the QUI Docs config. Only needed for [Try It](#try-it). When `config.openApi.proxy` is set, `withOpenApiRoutes` mounts the proxy route at `/openapi-proxy`.
 - `operationPage`: absolute path to the operation route module.
 
 > [!note]
-> The site's root page can't be an API page. Its operation route would be `/*`, the site's own catch-all. `withOpenApiRoutes` throws an error for this case. Move the page to a subpath.
+> The site's root page can't be an API page, because its operation route would be `/*`, the site's own catch-all. `withOpenApiRoutes` throws an error in that case, so move the page to a subpath.
 
 ## Add an API
 
@@ -94,7 +96,7 @@ The page's MDX content renders as the intro of the API. Each operation of the sp
 
 - The slug is the operation's `operationId`.
 - Without an `operationId`, the slug is built from the path and method: `GET /pets/{petId}` becomes `pets-petid-get`.
-- Two operations with the same slug fail with an error. Give them distinct `operationId`s.
+- Two operations with the same slug cause an error, so give them distinct `operationId`s.
 
 ## Frontmatter Fields
 
@@ -112,12 +114,12 @@ See [PageFrontmatter](./api/page-frontmatter.mdx#openApi) for the full field ref
 
 ## Navigation
 
-API pages, the intro page included, are not part of the global nav.
+API pages, including the intro page, aren't part of the global nav.
 
-On a site with at least one API page, the sidebar shows a switcher. It lists the regular documentation and every API.
+On a site with at least one API page, the sidebar shows a switcher between the regular documentation and every API.
 
 - The documentation entry is labelled "Documentation". Change the label with the `docsNavLabel` setting of the docs layout.
-- An API whose intro page sets `hidden: true` is not listed, except while one of its pages is open.
+- An API whose intro page sets `hidden: true` isn't listed, except while one of its pages is open.
 
 On an API page, the sidebar lists:
 
@@ -125,27 +127,28 @@ On an API page, the sidebar lists:
 2. Operations without tags.
 3. One collapsible section per tag. Tags declared in the spec's `tags` array come first, in spec order. An operation with several tags appears under each one.
    - A tag with a `parent` (OpenAPI 3.2) is nested in its parent's section, after the parent's own operations. Nesting can go several levels deep.
-   - A `parent` that names no declared tag, or that forms a cycle, is ignored. The tag stays at the top level.
-   - With `x-tagGroups`, each group becomes a section containing its tags. Tags in no group stay at the top level.
-   - Ambiguous `x-tagGroups`, such as a tag listed in two groups or a group named like an existing tag, are ignored. All tags stay at the top level.
-   - Tags whose `kind` is `badge` or `audience` get no section. An operation with only such tags is listed with the operations without tags.
-   - A section with no operations, nested sections included, is not shown.
+   - A `parent` that names no declared tag, or that forms a cycle, is ignored, and the tag stays at the top level.
+   - With `x-tagGroups`, each group becomes a section containing its tags. Tags outside any group stay at the top level.
+   - Ambiguous `x-tagGroups`, such as a tag listed in two groups or a group named like an existing tag, are ignored, and all tags stay at the top level.
+   - Tags whose `kind` is `badge` or `audience` don't get a section. An operation with only such tags is listed with the operations without tags.
+   - A section is hidden when neither it nor its nested sections contain any operation.
 
-Each entry shows the operation's HTTP method and its `summary`, or its path when the operation has no `summary`. A tag section's title is the tag's `x-displayName`, then its `summary`, then its name. The sidebar filter also matches an operation by the title of any tag section that contains it.
+Each entry shows the operation's HTTP method and its `summary`, or its path when the operation doesn't have any. A tag section's title is the tag's `x-displayName`, falling back to its `summary`, then its name. The sidebar filter also matches an operation by the title of any tag section that contains it.
 
 ## Operation Pages
 
 Each operation page contains:
 
-- The `summary` as the page title, followed by the method and path. Without a `summary`, the method and path form the title.
+- The `summary` as the page title, followed by the method and path. Without a `summary`, the method and path serve as the title.
 - A "Deprecated" badge for operations marked `deprecated`.
-- The `description`, rendered as Markdown. [GitHub alerts](./markdown.mdx#alerts) are supported. Raw HTML is dropped.
+- The `description`, rendered as Markdown with support for [GitHub alerts](./markdown.mdx#alerts). Raw HTML is dropped.
 - Parameters, request body, and responses.
 - A side panel with request samples in cURL, JavaScript, and Python, and an example response per status code.
 
 Request samples:
 
-- The URL uses the first server of the operation, else of the path item, else of the spec. Server variables use their `default`. Without a server, the URL starts with `https://api.example.com`.
+- The URL uses the server selected in the [server picker](#server-selection). By default, this is the operation's first server, falling back to the path item's, then the spec's. Server variables use the selected values, which default to their `default`. When there is no server, the URL starts with `https://api.example.com`.
+- Relative server URLs, such as `/api/v3`, are resolved against the spec's URL for remote specs, and against the docs site's origin for local specs. On a site served at `https://docs.example.com`, a local spec's `/api/v3` becomes `https://docs.example.com/api/v3`.
 - Path parameters keep their `{name}` placeholder unless the spec provides an example.
 - Only required query and header parameters are included.
 - The request body comes from the spec's examples, or is generated from the schema.
@@ -153,9 +156,133 @@ Request samples:
 Example responses:
 
 - JSON responses use the spec's example, or an example generated from the schema.
-- Other media types show only the spec's own example.
+- Other media types only show the spec's own example.
 
-Schemas are shown per direction. `readOnly` properties are omitted from request bodies. `writeOnly` properties are omitted from responses.
+Schemas are shown per direction: request bodies omit `readOnly` properties, and responses omit `writeOnly` properties.
+
+## Try It
+
+Try It sends requests to the API from an operation page and shows the response. Once it's enabled, operation pages show a "Try it" button next to the method and path, except for `TRACE` operations. Requests go through a proxy route on the docs server, because browsers block most cross-origin API calls.
+
+### Enable Try It
+
+Set `openApi.proxy` in the QUI Docs config, with the servers the proxy can reach in `allowedServers`:
+
+```ts
+// src/qui-docs.config.ts
+openApi: {
+  proxy: {
+    allowedServers: ["https://api.example.com"],
+  },
+},
+```
+
+The "Try it" button only shows when the list of [allowed servers](#allowed-servers) isn't empty. The list combines `allowedServers` and the `QUI_DOCS_OPENAPI_PROXY_SERVERS` environment variable. An empty object (`proxy: {}`) is for sites that provide their servers through the environment variable.
+
+Pass the config to `withOpenApiRoutes` with the `config` option, as in the [Route Config](#route-config) sample, so that it mounts the proxy route at `/openapi-proxy`. Without `openApi.proxy`, no route is mounted and operation pages have no "Try it" button.
+
+The site must run with SSR (`ssr: true`, served with `react-router-serve`), which operation pages already require.
+
+### Allowed Servers
+
+The proxy only sends requests to allowed servers.
+
+- Each `allowedServers` entry is an origin (scheme, host, and port), such as `https://api.example.com`. An entry with a path, such as `https://api.example.com/v1`, a non-HTTP(S) URL, or a value that isn't a URL causes an error when the config loads, at build time or when the dev server starts.
+- Matching is exact: `https://api.example.com` doesn't allow `http://api.example.com`, `https://eu.api.example.com`, or another port. Wildcards aren't supported.
+- The `QUI_DOCS_OPENAPI_PROXY_SERVERS` environment variable adds comma-separated origins to the list. It's read from the shell or a `.env` file at build time, or when `pnpm dev` starts the dev server, so changing it requires a rebuild or a dev server restart. Invalid entries cause an error when the config loads, like invalid `allowedServers` entries. It can't enable the proxy on its own: `openApi.proxy` must be set.
+- Relative server URLs of local specs resolve to the page's origin in the dialog. Add that origin to use them with Try It.
+- A spec's `servers` are never allowed automatically, for security reasons: the proxy sends requests from your server, and a spec can list any host, including internal ones.
+
+A server that isn't allowed still shows in the dialog, but Send is disabled and a message names the origin.
+
+### Proxy Behavior
+
+The Try It dialog doesn't call the API itself. It sends the proxy route a JSON description of the request (method, URL, headers, and body). The proxy sends that request to the API server and returns the response to the dialog. Along the way, it applies a few safeguards:
+
+- It doesn't follow redirects. The dialog shows the redirect status and its target instead.
+- It drops cookies set by the API server (`Set-Cookie`) and `Clear-Site-Data`, so the API can't affect the docs site.
+- It doesn't forward the browser's cookies for the docs site.
+- It limits request and response bodies to 10 MB.
+- It times out requests after 30 seconds.
+
+> [!warning]
+> The proxy has no rate limiting. Anyone who can reach the docs site can use it to send requests to the allowed servers, so only allow servers you can expose this way. Add rate limiting at the hosting level if needed.
+
+### Server Selection
+
+When the operation has several servers or server variables, a server picker appears on the page, above the request sample, and in the dialog.
+
+- The page and the dialog share the selected server.
+- The choice persists across the operations of the API.
+- Server variables are prefilled with their `default`, and variables with an `enum` use a select.
+
+### Authentication
+
+When the operation declares `security`, the dialog shows authentication inputs. If it offers several security alternatives, an "Authentication method" picker selects one.
+
+| Scheme                     | Input                                                                   |
+| :------------------------- | :---------------------------------------------------------------------- |
+| API key                    | A key, sent in the header, query parameter, or cookie the scheme names. |
+| HTTP bearer                | A token.                                                                |
+| HTTP basic                 | A username and password.                                                |
+| OAuth 2 and OpenID Connect | A pasted access token, sent as a bearer token.                          |
+
+- OAuth sign-in flows aren't supported.
+- Other schemes, such as HTTP digest or mutual TLS, show a note that they can't be sent.
+- Empty credentials don't block sending.
+
+Credentials are stored per API in the browser's `sessionStorage`, so they persist across operations and page reloads. They're cleared when the tab closes, or with the dialog's "Clear credentials" button.
+
+### Parameters
+
+Parameters are grouped by location: path, query, header, and cookie.
+
+- Required parameters are prefilled with the spec's example, or a generated one.
+- Optional parameters start empty and are left out of the request while empty. Their placeholder shows the spec's example, if any.
+- Array and object values are entered as JSON.
+- Parameters with a non-default `style` or a `content` map are sent as typed.
+- `Accept`, `Authorization`, and `Content-Type` header parameters are ignored, as the OpenAPI specification requires.
+
+### Request Body
+
+The body is a text area. `GET` and `HEAD` operations don't have one.
+
+- For JSON media types, the body is prefilled with the example.
+- When the operation accepts several media types, a picker selects one.
+- JSON bodies must be valid JSON to be sent, but aren't validated against the schema.
+
+### Additional Headers
+
+The "Additional headers" text area sends headers the spec doesn't declare, such as the authentication of an API whose spec has no `security`. It takes one `Name: value` per line.
+
+- Blank lines are skipped. A malformed line shows an error and blocks sending.
+- These headers are sent last, so they override parameters and credentials with the same name.
+- Like credentials, they're stored per API in `sessionStorage` and cleared when the tab closes.
+- The Request tab masks their `Authorization`, `Cookie`, and `Proxy-Authorization` values.
+
+### Response
+
+The response shows the status, the round-trip time through the proxy, and the size, with tabs for the body, the response headers, and the request that was sent.
+
+- JSON bodies show in a tree, with a Raw toggle. JSON over 1 MB only shows raw.
+- Binary content isn't displayed, except for images (`image/*`, including SVG). The dialog shows its size and type instead.
+- Proxy errors, such as a disallowed server or a timeout, show as error messages, distinct from API responses.
+- The Request tab masks credentials, such as `Bearer ********` or `********`.
+
+### Custom Proxy Route
+
+A site that needs its own proxy route, for example to add authentication or rate limiting, can build one with `createOpenApiProxy` from `@qualcomm-ui/mdx-vite/open-api-proxy`. Keep `openApi.proxy` and its allowed servers in the config, since the dialog relies on them, but don't pass `config` to `withOpenApiRoutes`, so that it doesn't mount its own route.
+
+`createOpenApiProxy` options:
+
+- `allowedServers`: the allowed origins.
+- `maxBodySize`: maximum request and response body size, in bytes. Default: `10485760` (10 MB).
+- `timeout`: request timeout, in milliseconds. Default: `30000`.
+
+It returns a `(request: Request) => Promise<Response>` handler to call from the route's `action`.
+
+> [!note]
+> The dialog always sends requests to `openapi-proxy` under the router basename. Mount the custom route at that path.
 
 ## Search and AI Knowledge
 
@@ -164,20 +291,20 @@ Every operation is indexed as its own entry, under the intro page:
 - The site search indexes the operation's title and description. The endpoint (`GET /pets/{petId}`), the `operationId`, and the parameter names are added as search terms.
 - The [AI knowledge export](./ai-knowledge.mdx) adds one section per operation to `sections.json`.
 
-Operations follow their intro page. An intro page excluded from the knowledge export or hidden from search takes its operations with it.
+Operations follow their intro page: when it's excluded from the knowledge export or hidden from search, so are its operations.
 
 ## Supported Specs and Limits
 
 - Specs can be JSON or YAML. The format is detected from the content: a spec that starts with `{` is parsed as JSON, anything else as YAML.
 - Swagger 2.0 and OpenAPI 3.x specs are upgraded to OpenAPI 3.2 on load. A warning lists anything that can't be upgraded losslessly.
-- Local `$ref`s (`#/...`) are inlined. Refs to other files are left as is.
-- A spec that fails to load fails the production build. The dev server logs a warning and renders the intro page with an empty API sidebar.
+- Local `$ref`s (`#/...`) are inlined, while refs to other files are left as is.
+- A spec that fails to load fails the production build. The dev server logs a warning instead, and renders the intro page with an empty API sidebar.
 
 ### Remote Specs
 
 An `openApi` value starting with `http://` or `https://` is fetched.
 
-- Each URL is fetched once per process. The dev server does not refetch a spec that loaded. Restart it to pick up changes to a remote spec.
+- Each URL is fetched once per process, so the dev server doesn't refetch a spec that loaded. Restart it to pick up changes to a remote spec.
 - A fetch times out after 30 seconds. A failed fetch is retried after one minute, the next time the dev server reindexes the pages.
 
 ### Development Server
