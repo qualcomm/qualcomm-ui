@@ -469,3 +469,9 @@ button.qui-docs-openapi__field-header {
     margin-bottom: var(--spacing-400);
   }
 }
+
+.qui-docs-openapi__try-it-image {
+  align-self: flex-start;
+  max-height: min(360px, 40vh);
+  max-width: 100%;
+}

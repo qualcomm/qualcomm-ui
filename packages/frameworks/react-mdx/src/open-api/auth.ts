@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: BSD-3-Clause-Clear
 
 import type {TryItCredential} from "./build-request.js"
+import {toBase64} from "./send-request.js"
 
 /**
  * A security scheme an operation requires, as the docs plugin resolves it.
@@ -54,10 +55,6 @@ export function getAuthInputKind(
   return "unsupported"
 }
 
-function toBase64(text: string): string {
-  return btoa(String.fromCharCode(...new TextEncoder().encode(text)))
-}
-
 /**
  * The credentials to send for one security alternative. Schemes without a
  * value are left out.
@@ -85,7 +82,11 @@ export function getCredentials(
               {
                 in: "header",
                 name: "Authorization",
-                value: `Basic ${toBase64(`${value.username ?? ""}:${value.password ?? ""}`)}`,
+                value: `Basic ${toBase64(
+                  new TextEncoder().encode(
+                    `${value.username ?? ""}:${value.password ?? ""}`,
+                  ),
+                )}`,
               },
             ]
           : []

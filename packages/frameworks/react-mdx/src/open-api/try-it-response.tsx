@@ -80,6 +80,16 @@ function ResponseBody({response}: {response: TryItResponse}): ReactNode {
     [contentType, response],
   )
 
+  if (response.image) {
+    // An `<img>` doesn't run scripts, so SVG responses are safe to show.
+    return (
+      <img
+        alt=""
+        className="qui-docs-openapi__try-it-image"
+        src={response.image}
+      />
+    )
+  }
   if (response.body === null) {
     return (
       <p className="qui-docs-openapi__try-it-note">

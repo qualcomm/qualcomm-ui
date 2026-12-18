@@ -18,6 +18,10 @@ export interface TryItResponse {
    */
   elapsed: number
   headers: [string, string][]
+  /**
+   * A `data:` URL, set for image content.
+   */
+  image?: string
   kind: "response"
   size: number
   status: number
@@ -35,6 +39,14 @@ export function parseJson(text: string): unknown {
   } catch {
     return undefined
   }
+}
+
+export function toBase64(bytes: Uint8Array): string {
+  let binary = ""
+  for (let start = 0; start < bytes.length; start += 0x8000) {
+    binary += String.fromCharCode(...bytes.subarray(start, start + 0x8000))
+  }
+  return btoa(binary)
 }
 
 const binaryContentType =
@@ -85,6 +97,9 @@ export async function sendRequest(
       : new TextDecoder().decode(bytes),
     elapsed,
     headers: [...response.headers],
+    image: /^image\//i.test(contentType)
+      ? `data:${contentType};base64,${toBase64(new Uint8Array(bytes))}`
+      : undefined,
     kind: "response",
     size: bytes.byteLength,
     status: redirectStatus ? Number(redirectStatus) : response.status,
