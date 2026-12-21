@@ -2,10 +2,8 @@ import type {ReactNode} from "react"
 
 import {Table} from "@qualcomm-ui/react/table"
 
-import {VscodePreviewControls} from "../demo/vscode-preview-controls"
-
 import {VscodeDocsTable} from "./vscode-docs-table"
-import {TypographySize, useTypographyPreview} from "./vscode-typography-preview"
+import {TypographySize} from "./vscode-typography-preview"
 
 export interface VscodeTypographyData {
   size: number
@@ -21,25 +19,17 @@ export function VscodeTypographyTable({
   data: readonly VscodeTypographyData[]
   showWeight?: boolean
 }): ReactNode {
-  const {fontSize, setFontSize} = useTypographyPreview()
-
   return (
     <div className="vscode-preview-table vscode-typography-table">
-      <VscodePreviewControls
-        fontSize={fontSize}
-        onFontSizeChange={setFontSize}
-      />
-      <VscodeDocsTable>
+      <VscodeDocsTable controls={{fontSize: true}}>
         <Table.Header className="mdx">
           <Table.Row className="mdx">
-            <Table.HeaderCell className="mdx">Tailwind class</Table.HeaderCell>
-            <Table.HeaderCell className="mdx">CSS variable</Table.HeaderCell>
-            <Table.HeaderCell className="mdx">
+            <Table.HeaderCell>Tailwind class</Table.HeaderCell>
+            <Table.HeaderCell>CSS variable</Table.HeaderCell>
+            <Table.HeaderCell>
               Size at <TypographySize size={13} /> base
             </Table.HeaderCell>
-            {showWeight ? (
-              <Table.HeaderCell className="mdx">Weight</Table.HeaderCell>
-            ) : null}
+            {showWeight ? <Table.HeaderCell>Weight</Table.HeaderCell> : null}
           </Table.Row>
         </Table.Header>
         <Table.Body className="mdx">

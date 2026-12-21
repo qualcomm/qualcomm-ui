@@ -48,8 +48,7 @@
     "postpublish": "qui-cli post-publish",
     "generate-tailwind-knowledge": "pnpm tsx scripts/variables-to-text.ts src/qui.css ./generated/tailwind-qui-next-gen.txt",
     "generate-css:qds": "tsx scripts/generate-nextgen-plugin.ts",
-    "generate-css:vscode": "tsx scripts/generate-vscode-plugin.ts",
-    "typecheck:scripts": "tsc -b tsconfig.scripts.json"
+    "generate-css:vscode": "tsx scripts/generate-vscode-plugin.ts"
   },
   "devDependencies": {
     "@qualcomm-ui/cli": "catalog:",

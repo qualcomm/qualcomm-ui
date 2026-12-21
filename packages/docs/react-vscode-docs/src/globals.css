@@ -95,21 +95,6 @@ body {
   background-image: url("/assets/images/home/hex-bg-dark.svg");
 }
 
-.vscode-demo-toolbar {
-  align-items: center;
-  background: var(--color-background-neutral-01);
-  border-bottom: 1px solid var(--color-border-neutral-01);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  justify-content: flex-end;
-  padding: 0 12px;
-}
-
 .vscode-preview-table {
   margin-block: 32px;
-
-  > .mdx.table-wrapper {
-    margin-block: 0;
-  }
 }

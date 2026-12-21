@@ -1,15 +1,13 @@
 ---
-title: Migrate from JavaScript plugin to CSS adapter
-description: Replace vscodePlugin registration with the VS Code CSS adapter and update Tailwind utilities.
+title: Migrate from @qui/react-vscode
+description: Use this guide to migrate from the legacy @qui/react-vscode package.
 ---
 
 import {NpmInstallTabs} from "@qualcomm-ui/react-mdx/npm-install-tabs"
 
 # {frontmatter.title}
 
-Replace `vscodePlugin` from `@qualcomm-ui/tailwind-plugin/vscode` with `@qualcomm-ui/tailwind-plugin/vscode.css`. Update utility names and verify typography, shadows, and opacity in your VS Code webview.
-
-The JavaScript entrypoint has been removed. The CSS adapter supplies theme values through `@theme inline` and typography, shadow, opacity, and semantic text utilities through `@utility`.
+Use this guide to migrate from the legacy `@qui/react-vscode` package.
 
 ## Migration
 
@@ -17,7 +15,7 @@ The JavaScript entrypoint has been removed. The CSS adapter supplies theme value
 
 ### Install the packages
 
-Run the installation commands from your application's directory. Install React VS Code and its dependencies:
+Install React VS Code and its dependencies:
 
 <NpmInstallTabs
   packages={[

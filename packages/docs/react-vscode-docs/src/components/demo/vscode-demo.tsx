@@ -24,6 +24,7 @@ interface Props extends Omit<ReactDemoProps, "demo" | "colorScheme"> {
  * Each demo's theme is independent of the documentation site's QDS theme.
  */
 export function VscodeDemo({
+  actions,
   fontSize,
   onFontSizeChange,
   onThemeChange,
@@ -55,8 +56,26 @@ export function VscodeDemo({
 
   return (
     <ReactDemo
+      actions={
+        <>
+          <VscodePreviewControls
+            fontSize={showFontSizeControl ? baseFontSize : undefined}
+            onFontSizeChange={(value) => {
+              setBaseFontSize(value)
+              onFontSizeChange?.(value)
+            }}
+            onThemeChange={(value) => {
+              setPreviewTheme(value)
+              onThemeChange?.(value)
+            }}
+            theme={previewTheme}
+          />
+          {actions}
+        </>
+      }
       colorScheme={siteTheme === Theme.LIGHT ? "light" : "dark"}
       demo={demo}
+      keepActionBarVisible
       wrapperProps={
         {
           ...wrapperProps,
@@ -73,19 +92,6 @@ export function VscodeDemo({
         } as ReactDemoProps["wrapperProps"]
       }
       {...props}
-    >
-      <VscodePreviewControls
-        fontSize={showFontSizeControl ? baseFontSize : undefined}
-        onFontSizeChange={(value) => {
-          setBaseFontSize(value)
-          onFontSizeChange?.(value)
-        }}
-        onThemeChange={(value) => {
-          setPreviewTheme(value)
-          onThemeChange?.(value)
-        }}
-        theme={previewTheme}
-      />
-    </ReactDemo>
+    />
   )
 }

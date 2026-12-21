@@ -9,7 +9,7 @@ import {backgroundColors, borderColors, textColors} from "../../data/colors"
 
 # {frontmatter.title}
 
-Use host color variables to match the active VS Code theme.
+VS Code provides the `--vscode-*` CSS variables used by the tailwind utilities below.
 
 Tailwind utilities require the optional VS Code adapter. Follow [Tailwind setup](/setup/vite#import-the-css) to configure it.
 
@@ -31,6 +31,6 @@ The host supplies unused-code opacity as a color. `bindVscodeOpacity` converts i
 
 <VscodeOpacityDemo />
 
-Change **VS Code theme** in any table or the example to compare fading in light and dark themes. Both columns remain fully opaque in high-contrast themes. Use a standard utility such as `opacity-50` when opacity should stay fixed.
+VS Code creates webview CSS variables by prefixing theme color IDs with `--vscode-` and replacing dots with hyphens, preserving case: `input.border` becomes `--vscode-input-border`.
 
 Read Microsoft's [Theme Color Reference](https://code.visualstudio.com/api/references/theme-color) for the full list of host colors.

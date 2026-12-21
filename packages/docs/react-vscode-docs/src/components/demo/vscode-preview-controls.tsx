@@ -23,20 +23,25 @@ export function VscodePreviewControls({
   theme,
 }: Props): ReactElement {
   return (
-    <div className="vscode-demo-toolbar">
+    <>
       {theme !== undefined && onThemeChange ? (
         <VscodeThemeSelector onThemeChange={onThemeChange} theme={theme} />
       ) : null}
       {fontSize !== undefined && onFontSizeChange ? (
         <NumberInput
-          className="w-40"
+          allowOverflow={false}
+          className="w-auto flex-row items-center gap-2"
+          inputGroupProps={{className: "w-20"}}
+          inputProps={{maxLength: 2}}
           label="Base font size (px)"
+          labelProps={{className: "whitespace-nowrap"}}
+          max={99}
           min={1}
           onValueChange={({value}) => onFontSizeChange(value)}
           size="sm"
           value={fontSize}
         />
       ) : null}
-    </div>
+    </>
   )
 }
