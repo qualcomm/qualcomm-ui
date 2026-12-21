@@ -159,7 +159,8 @@ async function pruneUnusedInstalls(executable: string): Promise<void> {
     } catch (error) {
       if (!hasErrorCode(error, "ENOENT")) {
         console.warn(
-          `Could not remove VS Code cache folder ${installPath}:`,
+          "Could not remove VS Code cache folder %s:",
+          installPath,
           error,
         )
       }
