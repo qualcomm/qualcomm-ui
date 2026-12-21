@@ -1,0 +1,10 @@
+{
+  "extends": "@qualcomm-ui/tsconfig/tsconfig.scripts.json",
+  "compilerOptions": {
+    "composite": true,
+    "noEmit": true,
+    "lib": ["ES2022"],
+    "types": ["node", "vscode"]
+  },
+  "include": ["src/extension", "src/shared/messages.ts"]
+}

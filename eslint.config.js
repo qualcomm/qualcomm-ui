@@ -41,6 +41,7 @@ export default defineConfig(
       "**/.nyc-output/",
       "**/.react-router/",
       "**/.turbo/",
+      "**/.vscode-test/",
       "**/.sst/",
       "**/build/",
       "**/coverage/",
@@ -155,8 +156,10 @@ export default defineConfig(
       "packages/docs/qui-site/**/*.{ts,tsx}",
       "packages/docs/qui-docs/**/*.{ts,tsx}",
       "packages/docs/react-docs/**/*.{ts,tsx}",
+      "packages/docs/react-vscode-docs/**/*.{ts,tsx}",
       "packages/docs/react-table-docs/**/*.{ts,tsx}",
       "packages/debug-apps/react-ssr/**/*.{ts,tsx}",
+      "packages/debug-apps/react-vscode-webview/src/webview/**/*.{ts,tsx}",
       "packages/docs/angular*/**/*.tsx",
     ],
     languageOptions,
@@ -187,7 +190,7 @@ export default defineConfig(
   {
     extends: [quiPathAlias.configs.recommended],
     files: [
-      "packages/*/{angular-core,angular,core,dom,react-mdx,qds-core,react,react-core,utils}/**/*.{ts,tsx}",
+      "packages/*/{angular-core,angular,core,dom,react-mdx,qds-core,react,react-core,react-vscode,vscode-core,utils}/**/*.{ts,tsx}",
     ],
     languageOptions,
   },

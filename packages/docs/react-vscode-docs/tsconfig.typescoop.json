@@ -1,0 +1,21 @@
+{
+  "extends": "@qualcomm-ui/tsconfig/tsconfig.typedoc.json",
+  "compilerOptions": {
+    "noCheck": true,
+    "types": ["vite/client"]
+  },
+  "include": [
+    "../../common/core/src",
+    "../../common/dom/src",
+    "../../common/utils/src",
+    "../../common/vscode-core/src",
+    "../../frameworks/react-core/src",
+    "../../frameworks/react-vscode/src"
+  ],
+  "exclude": [
+    "../../common/core/src/table",
+    "../../frameworks/react-core/src/components",
+    "../../**/*.spec.ts",
+    "../../**/*.spec.tsx"
+  ]
+}
