@@ -38,7 +38,7 @@
     "watch:ts": "tsc -b -w --preserveWatchOutput",
     "code-connect": "tsx scripts/code-connect/cli.ts",
     "figma:publish-components": "figma connect publish -c figma/components.config.json",
-    "figma:check": "pnpm figma:publish-components --dry-run",
+    "figma:check": "figma connect publish -c figma/components.config.json --dry-run",
     "figma:publish-icons": "figma connect publish -c figma/icons.config.json --batch-size 500"
   },
   "devDependencies": {

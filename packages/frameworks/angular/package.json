@@ -31,6 +31,7 @@
     "explore-bundle": "run-s build:bundle-size analyze-bundle",
     "publish-angular-package": "tsx apply-package && qui-cli publish-angular qui-angular",
     "figma:publish-components": "figma connect publish -c figma/components.config.json && figma connect publish -c figma/components-ts.config.json",
+    "figma:check": "figma connect publish -c figma/components.config.json --dry-run && figma connect publish -c figma/components-ts.config.json --dry-run",
     "figma:publish-icons": "figma connect publish -c figma/icons.config.json --batch-size 500"
   },
   "devDependencies": {

@@ -49,15 +49,13 @@ Improve documentation searchability by adding prose to empty sections and FTS te
 ### Section Title
 
 ::: terms
-multiselect
-multi-select
-select in modal
+multiselect, multi-select, select in modal
 :::
 
 Section content here.
 ```
 
-Flat list, one term per line. No YAML, no keys.
+One line of comma-separated terms. No YAML, no keys.
 
 ## What terms are FOR
 
@@ -93,9 +91,7 @@ FTS matches exact tokens (with stemming). Terms fill gaps where users search wor
 
 ```mdx
 ::: terms
-sm
-md
-lg
+sm, md, lg
 :::
 
 Three sizes available: `sm`, `md` (default), and `lg`.
@@ -107,10 +103,7 @@ Three sizes available: `sm`, `md` (default), and `lg`.
 
 ```mdx
 ::: terms
-small
-medium
-large
-compact
+small, medium, large, compact
 :::
 
 Three sizes available: `sm`, `md` (default), and `lg`.
@@ -132,8 +125,7 @@ After:
 ### Multiple Selection
 
 ::: terms
-multiselect
-multi-select
+multiselect, multi-select
 :::
 
 Use the `multiple` prop to allow selecting more than one item. Selected values display as a comma-separated list in the trigger.
@@ -149,8 +141,7 @@ Prose gives embeddings signal. Terms catch exact FTS queries.
 ### Within Dialog
 
 ::: terms
-select in modal
-nested portal
+select in modal, nested portal
 :::
 
 To use the Select within a Dialog, set `portalProps.disabled` to `true`.
@@ -164,8 +155,7 @@ Users search "select in modal"; prose says "within a Dialog".
 ### Accessibility
 
 ::: terms
-a11y
-wcag
+a11y, wcag
 :::
 
 The Select component follows WAI-ARIA patterns for accessible dropdowns.

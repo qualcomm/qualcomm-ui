@@ -50,14 +50,14 @@ Format: `<type>(<scope>): <description>`
 2. Verify preconditions:
    ```
    git status  # must be clean working tree
-   git log --oneline main..HEAD  # must have commits to rebase
+   git log --oneline <base>..HEAD  # must have commits to rebase
    ```
    If the working tree is dirty or there are no commits, stop and inform the user.
 
-3. Save the current state for verification:
+3. Save the current state for verification. Shell variables do not survive between commands, so record both printed hashes and substitute the literal values in every later step:
    ```
-   ORIGINAL_TREE=$(git rev-parse HEAD^{tree})
-   ORIGINAL_SHA=$(git rev-parse HEAD)
+   git rev-parse HEAD^{tree}   # ORIGINAL_TREE
+   git rev-parse HEAD          # ORIGINAL_SHA
    ```
 
 4. Gather commit metadata:
@@ -105,14 +105,14 @@ Ask: "Does this commit plan look correct? Select 'Execute' to proceed or 'Revise
 
 1. Soft reset to the merge base:
    ```
-   MERGE_BASE=$(git merge-base <base> HEAD)
-   git reset --soft $MERGE_BASE
+   git merge-base <base> HEAD    # MERGE_BASE
+   git reset --soft <MERGE_BASE>
    git reset HEAD .
    ```
 
 2. Restore any new files that became untracked:
    ```
-   git checkout $ORIGINAL_SHA -- <path>   # for each new file
+   git checkout <ORIGINAL_SHA> -- <path>   # for each new file
    git reset HEAD .                        # unstage after restore
    ```
 
@@ -137,13 +137,12 @@ Ask: "Does this commit plan look correct? Select 'Execute' to proceed or 'Revise
 
 1. Confirm the tree matches:
    ```
-   FINAL_TREE=$(git rev-parse HEAD^{tree})
-   [ "$ORIGINAL_TREE" = "$FINAL_TREE" ] && echo "MATCH" || echo "MISMATCH"
+   git rev-parse HEAD^{tree}   # must equal ORIGINAL_TREE
    ```
 
-2. If MISMATCH: immediately alert the user. Run `git diff $ORIGINAL_SHA HEAD --stat` to identify discrepancies. The original SHA was saved — recovery is possible via `git reset --hard $ORIGINAL_SHA`.
+2. If it differs: immediately alert the user. Run `git diff <ORIGINAL_SHA> HEAD --stat` to identify discrepancies. Recovery is possible via `git reset --hard <ORIGINAL_SHA>`.
 
-3. If MATCH: show the final commit log:
+3. If it matches: show the final commit log:
    ```
    git log --oneline --format="%h %ae %s" <base>..HEAD
    ```
@@ -173,6 +172,6 @@ Signed-off-by: Primary Author <primary@example.com>
 
 If anything goes wrong during execution, the original branch state can be restored:
 ```
-git reset --hard $ORIGINAL_SHA
+git reset --hard <ORIGINAL_SHA>
 ```
-Always keep `$ORIGINAL_SHA` available until verification passes.
+Always keep `ORIGINAL_SHA` available until verification passes.
