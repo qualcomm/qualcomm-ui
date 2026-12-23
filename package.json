@@ -88,7 +88,7 @@
     "execa": "catalog:",
     "glob": "catalog:",
     "ignore": "^7.0.5",
-    "npm-check-updates": "^22.2.0",
+    "npm-check-updates": "^23.1.0",
     "npm-run-all2": "catalog:",
     "oxfmt": "catalog:",
     "playwright": "^1.60.0",
