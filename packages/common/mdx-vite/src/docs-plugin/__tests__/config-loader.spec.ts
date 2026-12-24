@@ -68,6 +68,17 @@ describe("ConfigLoader", () => {
     )
   })
 
+  test("rejects OpenAPI proxy servers that aren't origins", () => {
+    const filePath = writeConfigFile(
+      `module.exports = {openApi: {proxy: {allowedServers: ["https://api.example.com/v1"]}}}`,
+    )
+    const loader = new ConfigLoader({configFile: filePath})
+
+    expect(() => loader.loadConfig()).toThrow(
+      /openApi\.proxy\.allowedServers\[0\]: .*must be an origin without a path/,
+    )
+  })
+
   test("returns invalid values from lintConfig instead of throwing", () => {
     const filePath = writeConfigFile(
       `module.exports = {lint: {pageTitle: "fatal"}}`,

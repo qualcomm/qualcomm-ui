@@ -273,6 +273,28 @@ export interface QuiDocsLintOptions {
   pageTitle?: LintSeverity
 }
 
+export interface QuiDocsOpenApiProxyConfig {
+  /**
+   * The API servers the "Try it" dialog may send requests to, as origins such
+   * as `https://api.example.com`. Merged with the comma-separated origins in the
+   * `QUI_DOCS_OPENAPI_PROXY_SERVERS` environment variable, which is read at
+   * build time and can come from a `.env` file.
+   *
+   * The `servers` of a spec are not allowed automatically: a remote spec could
+   * otherwise point the proxy at any host.
+   */
+  allowedServers?: string[]
+}
+
+export interface QuiDocsOpenApiConfig {
+  /**
+   * Enables the "Try it" dialog on operation pages. Its requests go through a
+   * proxy route that `withOpenApiRoutes` mounts at `/openapi-proxy`, which
+   * only forwards them to the allowed servers.
+   */
+  proxy?: QuiDocsOpenApiProxyConfig
+}
+
 export interface QuiDocsConfig extends Omit<
   SearchIndexerOptions,
   | "srcDir"
@@ -299,6 +321,13 @@ export interface QuiDocsConfig extends Omit<
    * @inheritDoc
    */
   knowledge?: KnowledgeConfig
+
+  /**
+   * Options for OpenAPI reference pages.
+   *
+   * @since next-release
+   */
+  openApi?: QuiDocsOpenApiConfig
 
   /**
    * Name of the directory where the MDX pages are located. NOT the full path to the

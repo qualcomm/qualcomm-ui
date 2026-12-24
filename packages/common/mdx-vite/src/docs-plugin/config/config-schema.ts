@@ -3,6 +3,7 @@
 
 import {z, type ZodObject, type ZodSafeParseResult, type ZodSchema} from "zod"
 
+import {getOriginError} from "../../open-api-proxy/origin.js"
 import type {FolderNavConfig, NavMeta, RouteMeta} from "../nav-builder/types.js"
 
 import type {
@@ -11,6 +12,8 @@ import type {
   PagesExportConfig,
   QuiDocsConfig,
   QuiDocsLintOptions,
+  QuiDocsOpenApiConfig,
+  QuiDocsOpenApiProxyConfig,
   QuiDocsTypeDocOptions,
   SectionExportConfig,
 } from "./types.js"
@@ -195,6 +198,23 @@ const lintSchema = implement<QuiDocsLintOptions>().with({
   pageTitle: lintSeveritySchema.optional(),
 })
 
+const openApiSchema = implement<QuiDocsOpenApiConfig>().with({
+  proxy: implement<QuiDocsOpenApiProxyConfig>()
+    .with({
+      allowedServers: z
+        .array(
+          z.string().superRefine((server, context) => {
+            const message = getOriginError(server)
+            if (message) {
+              context.addIssue({code: "custom", message})
+            }
+          }),
+        )
+        .optional(),
+    })
+    .optional(),
+})
+
 const configSchema = implement<QuiDocsConfig>().with({
   appDirectory: z.string().optional(),
   disableCache: z.boolean().optional(),
@@ -215,6 +235,7 @@ const configSchema = implement<QuiDocsConfig>().with({
   knowledge: knowledgeConfigSchema.optional(),
   lint: lintSchema.optional(),
   navConfig: z.array(z.union([routeMetaSchema, navMetaSchema])).optional(),
+  openApi: openApiSchema.optional(),
   pageDirectory: z.string().optional(),
   pageTimestampMetadata: z
     .union([
