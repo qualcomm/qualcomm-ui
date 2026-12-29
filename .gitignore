@@ -104,6 +104,7 @@ tsconfig.*.tsbuildinfo
 **/coverage
 packages/**/.vitest-attachments
 .playwright-mcp/
+packages/debug-apps/react-vscode-webview/.vscode-test/
 **/.vitest/attachments
 
 ###############################################################################

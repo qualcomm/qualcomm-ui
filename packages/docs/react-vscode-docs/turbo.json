@@ -1,0 +1,30 @@
+{
+  "extends": [
+    "//"
+  ],
+  "tasks": {
+    "build": {
+      "outputs": [
+        "build/**",
+        ".typescoop/**"
+      ]
+    },
+    "typescoop-extract": {
+      "inputs": [
+        "typescoop.config.ts",
+        "tsconfig.typescoop.json",
+        "../../common/typescoop/src/**/*.ts",
+        "../../common/vscode-core/src/**",
+        "../../frameworks/react-vscode/src/**",
+        "../../frameworks/react-core/src/**",
+        "../../common/core/src/**",
+        "../../common/dom/src/**",
+        "../../common/utils/src/**"
+      ],
+      "outputs": [
+        ".typescoop/*.json"
+      ]
+    }
+  }
+}
+

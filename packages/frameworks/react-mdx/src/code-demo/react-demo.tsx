@@ -56,6 +56,12 @@ export interface ReactDemoProps extends ComponentPropsWithRef<"div"> {
   expanded?: boolean
 
   /**
+   * Keep the action bar visible when the source is collapsed and there is no code
+   * preview.
+   */
+  keepActionBarVisible?: boolean
+
+  /**
    * The name of the primary demo. This is the PascalCase name of the demo file
    * without its extension.
    *
@@ -88,6 +94,7 @@ export function ReactDemo({
   demo: demoProp,
   expandable = true,
   expanded: expandedProp = false,
+  keepActionBarVisible,
   name,
   wrapperProps = {},
   ...props
@@ -201,6 +208,7 @@ export function ReactDemo({
             hasInlineStyles={hasInlineStyles}
             hasPreview={hasPreview}
             highlighterRef={highlighterRef}
+            keepActionBarVisible={keepActionBarVisible}
             onExpandedChange={handleExpandedChange}
             onTabChange={setActiveTab}
             tabsValue={expanded || hasPreview ? activeTab : null}
