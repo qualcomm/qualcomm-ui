@@ -14,7 +14,9 @@ allowBuilds:
   esbuild: true
   lmdb: true
   msgpackr-extract: true
-  onnxruntime-node: true
+  #  On linux/x64, that script fetches Microsoft.ML.OnnxRuntime.Gpu.Linux from api.nuget.org
+  # to get the CUDA and TensorRT providers. We don't use these providers.
+  onnxruntime-node: false
   protobufjs: true
   sharp: true
   tree-sitter: true
