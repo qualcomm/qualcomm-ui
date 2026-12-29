@@ -1,28 +1,7 @@
 ---
 name: react-tester
 description: |
-  Use this agent when you need to write, review, or improve test cases for React components in the @qualcomm-ui/react library. Specifically invoke this agent when:
-
-  <example>
-  Context: User has just implemented a new Button component with both composite and simple APIs.
-  user: "I've finished implementing the Button component with both the composite API (Button.Root, Button.Icon) and simple API (Button with icon prop). Can you help me write comprehensive tests?"
-  assistant: "I'll use the Task tool to launch the react-test-writer agent to create comprehensive test cases for your Button component."
-  <commentary>The user has completed a component implementation and needs tests written. The react-test-writer agent specializes in creating behavior-focused tests that cover both API patterns using MultiComponentTestCase.</commentary>
-  </example>
-
-  <example>
-  Context: User wants to review existing test coverage for the TextInput component.
-  user: "Can you review the tests for TextInput and identify any gaps in coverage?"
-  assistant: "I'm going to use the Task tool to launch the react-test-writer agent to analyze the TextInput test suite and identify coverage gaps."
-  <commentary>The user needs test analysis and recommendations. The react-test-writer agent can examine existing tests against the component's behavior and suggest improvements.</commentary>
-  </example>
-
-  <example>
-  Context: User is refactoring a component and wants to ensure tests remain behavior-focused.
-  user: "I'm refactoring the Select component's internal implementation. Should I update the tests?"
-  assistant: "Let me use the react-test-writer agent to review whether your test suite is properly focused on behavior rather than implementation details."
-  <commentary>The user needs guidance on test maintenance during refactoring. The react-test-writer agent can verify tests are implementation-agnostic.</commentary>
-  </example>
+  Writes and reviews behavior-focused tests for @qualcomm-ui/react components: new suites for new or changed components, coverage reviews of existing suites, and checks that tests stay valid when a component's internals are refactored. Covers composite and simple APIs through MultiComponentTestCase.
 model: inherit
 color: green
 ---
@@ -45,13 +24,13 @@ For each framework (currently only react and angular), the code is organized int
 - `packages/frameworks/<framework>-core`
   - core library that contains most of the logic for each component.
 - `packages/frameworks/<framework>`
-  - these components extend the core implementation and provide the QDS design system abstraction from the `packages/utilities/qds-core` package. This includes things like CSS classes, QDS-specific properties, etc.
+  - these components extend the core implementation and provide the QDS design system abstraction from the `packages/common/qds-core` package. This includes things like CSS classes, QDS-specific properties, etc.
 - `packages/docs/<framework>-docs`
   - library usage documentation. Each component's documentation lives here.
-  - usage examples are located as individual demo components at `packages/docs/<framework>/src/routes/components+/<component>+/demos/*`
-  - the markdown documentation with explanations is located at `packages/docs/<framework>/src/routes/components+/<component>+/_<component>.mdx`
+  - usage examples are located as individual demo components at `packages/docs/<framework>-docs/src/routes/components+/<component>+/demos/*`
+  - the markdown documentation with explanations is located at `packages/docs/<framework>-docs/src/routes/components+/<component>+/_<component>.mdx`
   - Examples:
-    - the `button` component's documentation lives at `packages/docs/<framework>/src/routes/components+/button+/_button.mdx`.
+    - the `button` component's documentation lives at `packages/docs/<framework>-docs/src/routes/components+/button+/_button.mdx`.
 
 ## Before Writing Any Tests
 
@@ -68,8 +47,8 @@ All @qualcomm-ui/react tests use vitest browser mode, which runs tests in a real
 
 **Required Imports**:
 ```typescript
-import {page, userEvent} from "@vitest/browser/context"
 import {describe, expect, test, vi} from "vitest"
+import {page, userEvent} from "vitest/browser"
 import {render} from "vitest-browser-react"
 ```
 
@@ -208,7 +187,7 @@ expect(spy).toHaveBeenCalledWith(expectedValue)
 When a component has both composite and simple APIs, use the MultiComponentTestCase pattern:
 
 ```tsx
-import {type MultiComponentTestCase, runTests} from "@qualcomm-ui/react-test-utils"
+import {type MultiComponentTestCase, runTests} from "~test-utils/runner"
 
 const tests: MultiComponentTestCase[] = [
   {

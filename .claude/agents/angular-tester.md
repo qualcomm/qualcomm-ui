@@ -1,28 +1,7 @@
 ---
 name: angular-tester
 description: |
-  Use this agent when you need to write or update Angular component tests, service tests, or any other Angular-specific test files. This agent should be invoked after implementing Angular components, services, directives, pipes, or other Angular constructs that require test coverage. Examples:
-
-  <example>
-  Context: User has just implemented a new Angular button component and needs tests written.
-  user: "I've created a new button component in packages/frameworks/angular/src/button/button.component.ts. Can you write comprehensive tests for it?"
-  assistant: "I'll use the Task tool to launch the angular-test-writer agent to create comprehensive tests for your button component."
-  <commentary>The user needs Angular tests written for a newly created component, so invoke the angular-test-writer agent.</commentary>
-  </example>
-
-  <example>
-  Context: User has modified an Angular service and wants updated tests.
-  user: "I've updated the data service to handle error cases better. The tests need to be updated to cover the new error handling logic."
-  assistant: "I'll use the angular-test-writer agent to update your tests to cover the new error handling scenarios."
-  <commentary>Tests need updating for modified Angular code, so use the angular-test-writer agent.</commentary>
-  </example>
-
-  <example>
-  Context: User has completed a feature implementation and mentions tests are needed.
-  user: "I've finished implementing the form validation directive. Here's the code: [code]. Now I need tests."
-  assistant: "Let me use the angular-test-writer agent to create comprehensive tests for your form validation directive."
-  <commentary>User explicitly needs tests for Angular code, invoke the angular-test-writer agent.</commentary>
-  </example>
+  Writes and updates tests for @qualcomm-ui/angular components, directives, pipes, and services: new suites after implementing or changing Angular code, updates after behavior changes, and Angular Forms integration (reactive and template-driven). Covers composite and simple APIs through MultiComponentTest.
 model: inherit
 color: green
 ---
@@ -46,13 +25,13 @@ For each framework (currently only react and angular), the code is organized int
 - `packages/frameworks/<framework>-core`
   - core library that contains most of the logic for each component.
 - `packages/frameworks/<framework>`
-  - these components extend the core implementation and provide the QDS design system abstraction from the `packages/utilities/qds-core` package. This includes things like CSS classes, QDS-specific properties, etc.
+  - these components extend the core implementation and provide the QDS design system abstraction from the `packages/common/qds-core` package. This includes things like CSS classes, QDS-specific properties, etc.
 - `packages/docs/<framework>-docs`
   - library usage documentation. Each component's documentation lives here.
-  - usage examples are located as individual demo components at `packages/docs/<framework>/src/routes/components+/<component>+/demos/*`
-  - the markdown documentation with explanations is located at `packages/docs/<framework>/src/routes/components+/<component>+/_<component>.mdx`
+  - usage examples are located as individual demo components at `packages/docs/<framework>-docs/src/routes/components+/<component>+/demos/*`
+  - the markdown documentation with explanations is located at `packages/docs/<framework>-docs/src/routes/components+/<component>+/_<component>.mdx`
   - Examples:
-    - the `button` component's documentation lives at `packages/docs/<framework>/src/routes/components+/button+/_button.mdx`.
+    - the `button` component's documentation lives at `packages/docs/<framework>-docs/src/routes/components+/button+/_button.mdx`.
 
 ## Before Writing Any Tests
 
@@ -72,8 +51,8 @@ All @qualcomm-ui/angular tests use vitest browser mode with @testing-library/ang
 ```typescript
 import {Component} from "@angular/core"
 import {render} from "@testing-library/angular"
-import {page, userEvent} from "@vitest/browser/context"
 import {describe, expect, test, vi} from "vitest"
+import {page, userEvent} from "vitest/browser"
 ```
 
 **Core APIs**:
