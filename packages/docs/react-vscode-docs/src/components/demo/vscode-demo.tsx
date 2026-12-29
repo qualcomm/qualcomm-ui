@@ -1,5 +1,6 @@
 import {type ReactNode, useEffect, useState} from "react"
 
+import {useAtom} from "jotai"
 import {getDemo} from "virtual:qui-demo-scope/auto"
 
 import type {ReactDemoData} from "@qualcomm-ui/mdx-common"
@@ -10,36 +11,28 @@ import {
   getPreviewFontSize,
   VscodePreviewControls,
 } from "./vscode-preview-controls"
+import {previewFontSizeAtom, previewThemeAtom} from "./vscode-preview-state"
 
 interface Props extends Omit<ReactDemoProps, "demo" | "colorScheme"> {
-  fontSize?: string
-  onFontSizeChange?: (fontSize: string) => void
-  onThemeChange?: (theme: string) => void
-  previewTheme?: string
+  fontSizeLabel?: string
   showFontSizeControl?: boolean
 }
 
 /**
  * Render host theme fixtures inside the shared docs demo and source viewer.
- * Each demo's theme is independent of the documentation site's QDS theme.
+ * Preview settings are shared across routes and independent of the QDS site theme.
  */
 export function VscodeDemo({
   actions,
-  fontSize,
-  onFontSizeChange,
-  onThemeChange,
-  previewTheme: previewThemeProp,
+  fontSizeLabel,
   showFontSizeControl,
   wrapperProps,
   ...props
 }: Props): ReactNode {
   const [siteTheme] = useTheme()
-  const [localPreviewTheme, setPreviewTheme] = useState("dark-modern")
-  const [localFontSize, setBaseFontSize] = useState("13")
-  const previewTheme = previewThemeProp ?? localPreviewTheme
-  const baseFontSize = fontSize ?? localFontSize
+  const [previewTheme, setPreviewTheme] = useAtom(previewThemeAtom)
+  const [fontSize, setFontSize] = useAtom(previewFontSizeAtom)
   const [demo, setDemo] = useState<ReactDemoData>(getDemo(props.name))
-  const previewFontSize = getPreviewFontSize(baseFontSize)
 
   useEffect(() => {
     if (!import.meta.hot) {
@@ -59,15 +52,10 @@ export function VscodeDemo({
       actions={
         <>
           <VscodePreviewControls
-            fontSize={showFontSizeControl ? baseFontSize : undefined}
-            onFontSizeChange={(value) => {
-              setBaseFontSize(value)
-              onFontSizeChange?.(value)
-            }}
-            onThemeChange={(value) => {
-              setPreviewTheme(value)
-              onThemeChange?.(value)
-            }}
+            fontSize={showFontSizeControl ? fontSize : undefined}
+            fontSizeLabel={fontSizeLabel}
+            onFontSizeChange={setFontSize}
+            onThemeChange={setPreviewTheme}
             theme={previewTheme}
           />
           {actions}
@@ -79,15 +67,10 @@ export function VscodeDemo({
       wrapperProps={
         {
           ...wrapperProps,
-          className: ["qui-vscode vscode-preview", wrapperProps?.className]
-            .filter(Boolean)
-            .join(" "),
           "data-vscode-preview-theme": previewTheme,
           style: {
             ...wrapperProps?.style,
-            ...(showFontSizeControl && {
-              "--vscode-font-size": `${previewFontSize}px`,
-            }),
+            "--vscode-font-size": `${getPreviewFontSize(fontSize)}px`,
           },
         } as ReactDemoProps["wrapperProps"]
       }

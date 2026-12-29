@@ -6,6 +6,7 @@
   font: inherit;
   gap: 8px;
   min-width: 160px;
+  padding: 0;
 
   code {
     overflow-wrap: anywhere;

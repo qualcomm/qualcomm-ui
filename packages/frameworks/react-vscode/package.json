@@ -20,7 +20,8 @@
       "import": "./dist/*/index.js",
       "default": "./dist/*/index.js"
     },
-    "./styles.css": "./dist/styles.css"
+    "./styles.css": "./dist/styles.css",
+    "./codicons.css": "./dist/codicons.css"
   },
   "publishConfig": {
     "access": "public"
@@ -51,6 +52,7 @@
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
     "@vitest/browser-playwright": "catalog:",
+    "@vscode/codicons": "0.0.46-24",
     "npm-run-all2": "catalog:",
     "react": "catalog:",
     "react-compiler-runtime": "^1.0.0",

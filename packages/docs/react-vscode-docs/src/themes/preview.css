@@ -5,18 +5,20 @@
  */
 .vscode-preview {
   --vscode-font-family: system-ui, sans-serif;
-  --vscode-font-size: 13px;
   --vscode-font-weight: normal;
   --vscode-editor-font-family: ui-monospace, monospace;
   --vscode-editor-font-size: 13px;
   --vscode-editor-font-weight: normal;
   background: var(--vscode-editor-background);
+  box-sizing: border-box;
   color: var(--vscode-foreground);
   font-family: var(--vscode-font-family);
-  font-size: var(--vscode-font-size);
+  font-size: var(--vscode-font-size, 13px);
   font-weight: var(--vscode-font-weight);
+  padding: 16px;
 
-  &[data-vscode-preview-theme="dark-modern"] {
+  &[data-vscode-preview-theme="dark-modern"],
+  :where([data-vscode-preview-theme="dark-modern"]) & {
     color-scheme: dark;
     --vscode-button-background: #0078d4;
     --vscode-button-border: rgba(255, 255, 255, 0.1);
@@ -45,7 +47,8 @@
     --vscode-minimap-foregroundOpacity: #000000;
   }
 
-  &[data-vscode-preview-theme="dark-plus"] {
+  &[data-vscode-preview-theme="dark-plus"],
+  :where([data-vscode-preview-theme="dark-plus"]) & {
     color-scheme: dark;
     --vscode-button-background: #0e639c;
     --vscode-button-border: initial;
@@ -74,7 +77,8 @@
     --vscode-minimap-foregroundOpacity: #000000;
   }
 
-  &[data-vscode-preview-theme="dark-high-contrast"] {
+  &[data-vscode-preview-theme="dark-high-contrast"],
+  :where([data-vscode-preview-theme="dark-high-contrast"]) & {
     color-scheme: dark;
     --vscode-button-background: #000000;
     --vscode-button-border: #6fc3df;
@@ -103,7 +107,8 @@
     --vscode-minimap-foregroundOpacity: #000000;
   }
 
-  &[data-vscode-preview-theme="light-modern"] {
+  &[data-vscode-preview-theme="light-modern"],
+  :where([data-vscode-preview-theme="light-modern"]) & {
     color-scheme: light;
     --vscode-button-background: #005fb8;
     --vscode-button-border: rgba(0, 0, 0, 0.1);
@@ -132,7 +137,8 @@
     --vscode-minimap-foregroundOpacity: #000000;
   }
 
-  &[data-vscode-preview-theme="light-plus"] {
+  &[data-vscode-preview-theme="light-plus"],
+  :where([data-vscode-preview-theme="light-plus"]) & {
     color-scheme: light;
     --vscode-button-background: #007acc;
     --vscode-button-border: initial;
@@ -161,7 +167,8 @@
     --vscode-minimap-foregroundOpacity: #000000;
   }
 
-  &[data-vscode-preview-theme="light-high-contrast"] {
+  &[data-vscode-preview-theme="light-high-contrast"],
+  :where([data-vscode-preview-theme="light-high-contrast"]) & {
     color-scheme: light;
     --vscode-button-background: #0f4a85;
     --vscode-button-border: #0f4a85;
@@ -190,7 +197,8 @@
     --vscode-minimap-foregroundOpacity: #000000;
   }
 
-  &[data-vscode-preview-theme="monokai"] {
+  &[data-vscode-preview-theme="monokai"],
+  :where([data-vscode-preview-theme="monokai"]) & {
     color-scheme: dark;
     --vscode-button-background: #75715e;
     --vscode-button-border: initial;
@@ -219,7 +227,8 @@
     --vscode-minimap-foregroundOpacity: #000000;
   }
 
-  &[data-vscode-preview-theme="quiet-light"] {
+  &[data-vscode-preview-theme="quiet-light"],
+  :where([data-vscode-preview-theme="quiet-light"]) & {
     color-scheme: light;
     --vscode-button-background: #705697;
     --vscode-button-border: initial;
@@ -248,7 +257,8 @@
     --vscode-minimap-foregroundOpacity: #000000;
   }
 
-  &[data-vscode-preview-theme="solarized-dark"] {
+  &[data-vscode-preview-theme="solarized-dark"],
+  :where([data-vscode-preview-theme="solarized-dark"]) & {
     color-scheme: dark;
     --vscode-button-background: rgba(42, 161, 152, 0.6);
     --vscode-button-border: initial;
@@ -277,7 +287,8 @@
     --vscode-minimap-foregroundOpacity: #000000;
   }
 
-  &[data-vscode-preview-theme="solarized-light"] {
+  &[data-vscode-preview-theme="solarized-light"],
+  :where([data-vscode-preview-theme="solarized-light"]) & {
     color-scheme: light;
     --vscode-button-background: #ac9d57;
     --vscode-button-border: initial;

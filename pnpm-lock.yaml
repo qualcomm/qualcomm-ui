@@ -1339,12 +1339,18 @@ importers:
       '@qualcomm-ui/tsconfig':
         specifier: 'catalog:'
         version: 3.0.0(typescript@6.0.3)
+      '@qualcomm-ui/utils':
+        specifier: workspace:^1.8.0
+        version: link:../utils
       '@qualcomm-ui/vite':
         specifier: 'catalog:'
         version: 2.1.0(vite@8.3.5(@types/node@24.9.2)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(tsx@4.21.0)(yaml@2.9.0))
       '@types/node':
         specifier: 'catalog:'
         version: 24.9.2
+      '@vscode/codicons':
+        specifier: 0.0.46-24
+        version: 0.0.46-24
       npm-run-all2:
         specifier: 'catalog:'
         version: 8.0.4
@@ -5044,6 +5050,9 @@ importers:
       '@vitest/browser-playwright':
         specifier: 'catalog:'
         version: 5.1.2(@vitest/browser@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(playwright@1.62.1)(vite@8.3.5(@types/node@24.9.2)(esbuild@0.28.2)(jiti@2.7.0)(less@4.9.1(supports-color@10.2.2))(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(tsx@4.21.0)(yaml@2.9.0))(vitest@5.1.2)
+      '@vscode/codicons':
+        specifier: 0.0.46-24
+        version: 0.0.46-24
       npm-run-all2:
         specifier: 'catalog:'
         version: 8.0.4
@@ -10706,6 +10715,9 @@ packages:
     peerDependenciesMeta:
       typescript:
         optional: true
+
+  '@vscode/codicons@0.0.46-24':
+    resolution: {integrity: sha512-KIDWUYxG6eh+DHRg+3G4bS487T+g1ZkLfB4HylOBbCcHsvLdfLMRM/m92DS1Ljhi8nglLr9ucwwWhHTEAC+DpA==}
 
   '@vscode/test-electron@4.0.0':
     resolution: {integrity: sha512-J4g9QMPjnwC/CcM1d2c1EmM0Lb05dfiT1hQHiNijmvBVaG71CPecZGOG+yeulPKgDDD8GL4L68Gg0LrlyO4eWw==}
@@ -23935,6 +23947,8 @@ snapshots:
       vscode-uri: 3.1.0
     optionalDependencies:
       typescript: 6.0.3
+
+  '@vscode/codicons@0.0.46-24': {}
 
   '@vscode/test-electron@4.0.0':
     dependencies:

@@ -79,6 +79,72 @@ describe("VS Code typography", () => {
     expect(input.fontWeight).toBe("400")
   })
 
+  test("keeps application fonts unchanged outside the VS Code container", async () => {
+    function Example() {
+      const [size, setSize] = useState("13px")
+      return (
+        <div
+          style={
+            {
+              "--font-static-body-md-default": "400 16px / 24px serif",
+              "--font-static-body-sm-default": "400 14px / 20px serif",
+            } as CSSProperties
+          }
+        >
+          <button onClick={() => setSize("26px")}>
+            Increase host font size
+          </button>
+          <div>
+            <p style={{font: "var(--font-static-body-sm-default)"}}>
+              Application small body
+            </p>
+            <p style={{font: "var(--font-static-body-md-default)"}}>
+              Application medium body
+            </p>
+          </div>
+          <div
+            className="qui-vscode"
+            style={
+              {
+                "--vscode-font-family": "sans-serif",
+                "--vscode-font-size": size,
+              } as CSSProperties
+            }
+          >
+            <p style={{font: "var(--font-static-body-md-default)"}}>
+              Host body
+            </p>
+          </div>
+        </div>
+      )
+    }
+    await render(<Example />)
+    const hostBody = page.getByText("Host body", {exact: true})
+    expect(getComputedStyle(hostBody.element()).fontSize).toBe("13px")
+    expect(getComputedStyle(hostBody.element()).fontFamily).toBe("sans-serif")
+
+    function expectApplicationFonts() {
+      for (const [name, size, lineHeight] of [
+        ["Application small body", "14px", "20px"],
+        ["Application medium body", "16px", "24px"],
+      ]) {
+        const font = getComputedStyle(
+          page.getByText(name, {exact: true}).element(),
+        )
+        expect(font.fontSize).toBe(size)
+        expect(font.fontFamily).toBe("serif")
+        expect(font.lineHeight).toBe(lineHeight)
+      }
+    }
+
+    expectApplicationFonts()
+    await page.getByRole("button", {name: "Increase host font size"}).click()
+    await expect
+      .poll(() => getComputedStyle(hostBody.element()).fontSize)
+      .toBe("26px")
+    expectApplicationFonts()
+  })
+
   test("uses host text colors and falls back when optional tokens are missing", async () => {
     function Example() {
       const [colors, setColors] = useState<CSSProperties>({})

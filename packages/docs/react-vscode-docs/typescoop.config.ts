@@ -22,5 +22,6 @@ const pkgImportResolvers: Record<string, ImportResolverFn> = {
 export default {
   importResolver: (params) => pkgImportResolvers[params.packageName]?.(params),
   prettyJson: true,
+  referenceLinks: {Codicon: "/components/icon#icon-search"},
   tsconfig: "tsconfig.typescoop.json",
 } satisfies BuildOptions

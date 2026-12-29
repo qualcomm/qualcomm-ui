@@ -2,7 +2,7 @@ import {type ReactElement, useEffect, useRef, useState} from "react"
 
 import {useAtomValue} from "jotai"
 
-import {previewThemeAtom} from "./vscode-preview-theme"
+import {previewThemeAtom} from "../demo/vscode-preview-state"
 
 import "./vscode-color-preview.css"
 

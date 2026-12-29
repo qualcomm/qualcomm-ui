@@ -27,7 +27,7 @@ export default {
     },
     {separator: true},
     {
-      children: [{id: "overview"}],
+      children: [{id: "overview"}, {id: "icon"}],
       expanded: true,
       id: "components",
     },

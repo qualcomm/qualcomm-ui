@@ -1,0 +1,12 @@
+.icon-example-preview {
+  border-radius: 4px;
+  display: grid;
+  min-height: 120px;
+  min-width: 0;
+  place-items: center;
+  width: 100%;
+}
+
+.icon-label {
+  font-size: 13px;
+}

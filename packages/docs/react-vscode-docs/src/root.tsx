@@ -32,10 +32,15 @@ import {
   type QdsBrand,
   QdsThemeContextProvider,
 } from "@qualcomm-ui/react/qds-theme"
-import "@qualcomm-ui/react-vscode/styles.css"
 
+import {createPreviewStore} from "./components/demo/vscode-preview-state"
 import {MdxLayout} from "./components/mdx-layout"
-import {themeCookie} from "./sessions.server"
+import {
+  previewFontSizeCookie,
+  previewThemeCookie,
+  themeCookie,
+} from "./sessions.server"
+import {vscodePreviewThemes} from "./themes/preview-themes"
 
 import "./globals.css"
 import "./themes/preview-utilities.css"
@@ -59,8 +64,22 @@ export const links: LinksFunction = () => [
 ]
 
 export async function loader({request}: LoaderFunctionArgs) {
-  const cookieTheme = await themeCookie.parse(request.headers.get("cookie"))
+  const cookie = request.headers.get("cookie")
+  const [cookieTheme, previewTheme, previewFontSize] = await Promise.all([
+    themeCookie.parse(cookie),
+    previewThemeCookie.parse(cookie),
+    previewFontSizeCookie.parse(cookie),
+  ])
   return {
+    previewFontSize:
+      typeof previewFontSize === "string" &&
+      Number.isFinite(Number(previewFontSize)) &&
+      Number(previewFontSize) > 0
+        ? previewFontSize
+        : "13",
+    previewTheme: vscodePreviewThemes.some(({id}) => id === previewTheme)
+      ? (previewTheme as string)
+      : "dark-modern",
     ssrUserAgent: request.headers.get("user-agent"),
     theme: isTheme(cookieTheme) ? cookieTheme : Theme.DARK,
   }
@@ -121,6 +140,9 @@ function App() {
 
 export default function AppWithProviders() {
   const data = useLoaderData<typeof loader>()
+  const [previewStore] = useState(() =>
+    createPreviewStore(data.previewTheme, data.previewFontSize),
+  )
   const [docsSiteData, setDocsSiteData] = useState<SiteData>(siteData)
   const [propsLayout, setPropsLayout] = useState<DocPropsLayout>("table")
   const [brand, setBrand] = useState<QdsBrand | null>("qualcomm")
@@ -149,7 +171,7 @@ export default function AppWithProviders() {
       <PropsLayoutProvider value={propsLayoutContext}>
         <ThemeProvider theme={data.theme} themeAction="/action/set-theme">
           <QdsThemeContextProvider value={qdsThemeContext}>
-            <Provider>
+            <Provider store={previewStore}>
               <App />
             </Provider>
           </QdsThemeContextProvider>

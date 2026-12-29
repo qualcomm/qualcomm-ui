@@ -1,0 +1,60 @@
+.vscode-icon-search {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  gap: 16px;
+  min-width: 0;
+  width: 100%;
+}
+
+.vscode-icon-search__input {
+  max-width: 300px;
+}
+
+.vscode-icon-search__status {
+  margin: 0;
+}
+
+.vscode-icon-search__viewport {
+  max-height: 600px;
+  overflow: auto;
+}
+
+.vscode-icon-search__grid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(min(120px, 100%), 1fr));
+  padding: 4px;
+}
+
+.vscode-icon-search__item {
+  align-items: center;
+  background: var(--vscode-button-secondaryBackground);
+  border: 1px solid var(--vscode-button-border, transparent);
+  border-radius: 4px;
+  color: var(--vscode-button-secondaryForeground);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  font: inherit;
+  gap: 12px;
+  justify-content: center;
+  min-height: 120px;
+  min-width: 0;
+  padding: 12px;
+
+  &:hover {
+    background: var(--vscode-button-secondaryHoverBackground);
+  }
+
+  &:focus-visible {
+    outline: 1px solid var(--vscode-focusBorder);
+    outline-offset: 2px;
+  }
+}
+
+.vscode-icon-search__name {
+  font-size: 13px;
+  line-height: normal;
+  overflow-wrap: anywhere;
+}

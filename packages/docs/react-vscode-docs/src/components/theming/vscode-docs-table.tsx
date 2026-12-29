@@ -6,9 +6,10 @@ import {Table} from "@qualcomm-ui/react/table"
 import {TableToolbar} from "@qualcomm-ui/react/table-toolbar"
 
 import {VscodePreviewControls} from "../demo/vscode-preview-controls"
-
-import {previewThemeAtom} from "./vscode-preview-theme"
-import {useTypographyPreview} from "./vscode-typography-preview"
+import {
+  previewFontSizeAtom,
+  previewThemeAtom,
+} from "../demo/vscode-preview-state"
 
 export function VscodeDocsTable({
   children,
@@ -18,7 +19,7 @@ export function VscodeDocsTable({
   controls: {fontSize?: boolean; theme?: boolean}
 }): ReactElement {
   const [theme, setTheme] = useAtom(previewThemeAtom)
-  const {fontSize, setFontSize} = useTypographyPreview()
+  const [fontSize, setFontSize] = useAtom(previewFontSizeAtom)
 
   return (
     <Table.Root className="mdx" size="sm">

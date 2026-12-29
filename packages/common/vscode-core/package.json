@@ -32,12 +32,13 @@
     "access": "public"
   },
   "scripts": {
-    "build": "run-s clean generate-styles build:js build:css build:ts",
+    "build": "run-s clean generate-styles generate-icons build:js build:css build:ts",
     "build:css": "qui-css-utils build",
     "build:js": "vite build",
     "build:ts": "tsc -b tsconfig.lib.json tsconfig.scripts.json",
     "clean": "shx rm -rf node_modules/.tmp dist",
     "dev": "run-p watch:js watch:css watch:ts",
+    "generate-icons": "tsx scripts/generate-icons.ts",
     "generate-styles": "tsx scripts/generate-styles.ts",
     "lint": "eslint --quiet",
     "watch:css": "qui-css-utils watch",
@@ -47,12 +48,17 @@
   "devDependencies": {
     "@qualcomm-ui/css-utils": "catalog:",
     "@qualcomm-ui/tsconfig": "catalog:",
+    "@qualcomm-ui/utils": "workspace:^1.8.0",
     "@qualcomm-ui/vite": "catalog:",
     "@types/node": "catalog:",
+    "@vscode/codicons": "0.0.46-24",
     "npm-run-all2": "catalog:",
     "shx": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:"
+  },
+  "peerDependencies": {
+    "@qualcomm-ui/utils": "workspace:^1.8.0"
   }
 }

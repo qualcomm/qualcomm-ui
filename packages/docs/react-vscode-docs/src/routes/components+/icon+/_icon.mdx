@@ -1,0 +1,64 @@
+---
+title: Icon
+description: Render VS Code Codicons by name.
+component: Icon
+aliases: [codicon, glyph, symbol]
+---
+
+import {TypeDocProps} from "@qualcomm-ui/react-mdx/typedoc"
+import {VscodeDemo} from "../../../components/demo/vscode-demo"
+import {IconExampleDemo, IconSearchDemo} from "./demos"
+
+# {frontmatter.title}
+
+{frontmatter.description}
+
+```tsx
+import {Icon} from "@qualcomm-ui/react-vscode/icon"
+```
+
+## Installation
+
+Import the bundled Codicons stylesheet in your base CSS:
+
+```css
+@import "@qualcomm-ui/react-vscode/codicons.css" layer(base);
+```
+
+## Example
+
+Pass a [Codicon name](#icon-search) to `icon`. Icons default to 16px. Set `size` to a number for pixels or a CSS font size such as `"inherit"`.
+
+<VscodeDemo
+  name="IconExampleDemo"
+  component={IconExampleDemo}
+  showFontSizeControl
+/>
+
+## Icon search
+
+Search by name. Select an icon to copy its ID.
+
+<VscodeDemo
+  name="IconSearchDemo"
+  component={IconSearchDemo}
+  showFontSizeControl
+/>
+
+## Accessibility
+
+Icons are decorative by default. Add `aria-label` or `aria-labelledby` when an icon conveys information without accompanying text:
+
+```tsx
+<Icon icon="check" aria-label="Success" />
+```
+
+## API
+
+### \<Icon>
+
+The properties of the `<span>` element also apply.
+
+Use `render` to replace the default `<span>` element.
+
+<TypeDocProps name="IconProps" />
