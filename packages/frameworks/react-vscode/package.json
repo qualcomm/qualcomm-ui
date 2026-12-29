@@ -1,13 +1,14 @@
 {
   "name": "@qualcomm-ui/react-vscode",
-  "version": "0.0.0",
   "description": "VS Code components built on design-agnostic QUI React primitives.",
+  "version": "0.0.0",
   "license": "BSD-3-Clause-Clear",
   "repository": "https://github.com/qualcomm/qualcomm-ui",
   "files": [
     "dist"
   ],
   "type": "module",
+  "private": true,
   "sideEffects": [
     "**/*.css",
     "./dist/styles/index.js"
