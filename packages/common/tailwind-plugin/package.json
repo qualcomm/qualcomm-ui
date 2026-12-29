@@ -35,7 +35,7 @@
   "scripts": {
     "build": "run-s clean generate-css build:js build:ts build:css",
     "clean": "shx rm -rf node_modules/.tmp dist",
-    "generate-css": "run-s generate-css:qds generate-css:vscode",
+    "generate-css": "tsx scripts/generate-nextgen-plugin.ts",
     "build:js": "vite build",
     "build:ts": "tsc -b",
     "build:css": "qui-css-utils build",
@@ -46,18 +46,14 @@
     "lint": "eslint --quiet",
     "prepublishOnly": "qui-cli pre-publish",
     "postpublish": "qui-cli post-publish",
-    "generate-tailwind-knowledge": "pnpm tsx scripts/variables-to-text.ts src/qui.css ./generated/tailwind-qui-next-gen.txt",
-    "generate-css:qds": "tsx scripts/generate-nextgen-plugin.ts",
-    "generate-css:vscode": "tsx scripts/generate-vscode-plugin.ts",
-    "typecheck:scripts": "tsc -b tsconfig.scripts.json"
+    "generate-tailwind-knowledge": "pnpm tsx scripts/variables-to-text.ts src/qui.css ./generated/tailwind-qui-next-gen.txt"
   },
   "devDependencies": {
     "@qualcomm-ui/cli": "catalog:",
     "@qualcomm-ui/css-utils": "catalog:",
-    "@qualcomm-ui/qds-core": "workspace:^2.4.1",
+    "@qualcomm-ui/qds-core": "workspace:^2.5.0",
     "@qualcomm-ui/tsconfig": "catalog:",
     "@qualcomm-ui/vite": "catalog:",
-    "@qualcomm-ui/vscode-core": "workspace:^0.0.0",
     "npm-run-all2": "catalog:",
     "shx": "catalog:",
     "tailwindcss": "catalog:",
@@ -66,12 +62,6 @@
     "vite": "catalog:"
   },
   "peerDependencies": {
-    "@qualcomm-ui/vscode-core": "workspace:^0.0.0",
     "tailwindcss": ">=4"
-  },
-  "peerDependenciesMeta": {
-    "@qualcomm-ui/vscode-core": {
-      "optional": true
-    }
   }
 }

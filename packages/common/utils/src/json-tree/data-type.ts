@@ -1164,20 +1164,13 @@ export const ArrayType: JsonDataTypeOptions<unknown[]> = dataType<
       }
     }
 
-    // Add length property to show the true size of the array (including sparse
-    // slots)
-    const lengthChild = createNode(["length"], value.length)
-
     // Get non-enumerable properties
     const propertyNames = Object.getOwnPropertyNames(value)
     const enumerableKeys = Object.keys(value).filter(
       (key) => !Number.isNaN(Number(key)),
     ) // Only numeric indices
     const nonEnumerableKeys = propertyNames.filter(
-      (key) =>
-        !enumerableKeys.includes(key) &&
-        key !== "length" && // length is already handled above
-        Number.isNaN(Number(key)), // exclude numeric indices
+      (key) => !enumerableKeys.includes(key) && Number.isNaN(Number(key)), // exclude numeric indices
     )
 
     const nonEnumerableChildren = options?.showNonenumerable
@@ -1190,7 +1183,7 @@ export const ArrayType: JsonDataTypeOptions<unknown[]> = dataType<
         })
       : []
 
-    const children = [...arrayChildren, lengthChild, ...nonEnumerableChildren]
+    const children = [...arrayChildren, ...nonEnumerableChildren]
 
     return {
       children,
@@ -1217,14 +1210,41 @@ export const ArrayType: JsonDataTypeOptions<unknown[]> = dataType<
   },
   previewText(node, opts) {
     const maxItems = opts.maxPreviewItems
-    const children = node.children || []
-    const enumerableChildren = children.filter(
-      (child) =>
-        !child.isNonEnumerable && keyPathToKey(child.keyPath) !== "length",
+    const enumerableChildren = (node.children || []).filter(
+      (child) => !child.isNonEnumerable,
     )
-    const values = enumerableChildren.slice(0, maxItems).map(formatValueMini)
-    const hasMore = enumerableChildren.length > maxItems
-    return generatePreviewText(values, hasMore)
+    const items: string[] = []
+    const pushEmpty = (count: number) => {
+      if (count > 0) {
+        items.push(count === 1 ? "empty" : `empty × ${count}`)
+      }
+    }
+
+    let nextIndex = 0
+    for (const child of enumerableChildren) {
+      if (items.length > maxItems) {
+        break
+      }
+      /**
+       * Items inside a `[a…b]` group keep the key path of the real array, so
+       * their index says nothing about holes within the group.
+       */
+      const isDirectItem = child.keyPath.length === node.keyPath.length + 1
+      const index = Number(keyPathToKey(child.keyPath))
+      if (isDirectItem && Number.isInteger(index)) {
+        pushEmpty(index - nextIndex)
+        nextIndex = index + 1
+      }
+      items.push(formatValueMini(child))
+    }
+    if (nextIndex > 0 || enumerableChildren.length === 0) {
+      pushEmpty(node.value.length - nextIndex)
+    }
+
+    return generatePreviewText(
+      items.slice(0, maxItems),
+      items.length > maxItems,
+    )
   },
   type: "array",
 })

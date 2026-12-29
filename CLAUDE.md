@@ -89,7 +89,7 @@ When translating examples between frameworks, inspect the component code first. 
 
 - Do not speak like an AI. Avoid emojis, EM-dashes, and fake enthusiasm.
 - Match the existing documentation tone.
-- Always use the docs agent.
+- Write new or substantially revised MDX documentation through the docs agent, which carries the house style. Small edits can be made directly in the same style.
 
 ## Testing
 

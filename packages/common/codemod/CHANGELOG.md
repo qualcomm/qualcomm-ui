@@ -1,5 +1,13 @@
 # @qualcomm-ui/codemod Changelog
 
+## 1.7.1
+
+Dec 29th, 2026
+
+### Dependency Updates
+
+* [@qualcomm-ui/utils 1.8.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#181)
+
 ## 1.7.0
 
 Dec 9th, 2026

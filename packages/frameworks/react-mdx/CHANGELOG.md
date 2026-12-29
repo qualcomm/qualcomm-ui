@@ -1,5 +1,20 @@
 # @qualcomm-ui/react-mdx Changelog
 
+## 3.6.4
+
+Dec 29th, 2026
+
+### Bug Fixes
+
+* [copy-to-clipboard]: copy on insecure origins and only show the copied state on success ([f55cbcf](https://github.com/qualcomm/qualcomm-ui/commit/f55cbcf2285d88bc6757cd25ea2ca78af0720307))
+
+### Dependency Updates
+
+* [@qualcomm-ui/utils 1.8.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#181)
+* [@qualcomm-ui/react 2.6.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react/CHANGELOG.md#262)
+* [@qualcomm-ui/core 1.16.4](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1164)
+* [@qualcomm-ui/react-core 1.13.2](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/frameworks/react-core/CHANGELOG.md#1132)
+
 ## 3.6.3
 
 Dec 15th, 2026

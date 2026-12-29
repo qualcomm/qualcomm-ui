@@ -301,40 +301,13 @@ When a component set has sub-components with their own Figma node IDs (e.g., Acc
 - Files: `packages/frameworks/react/src/[component]/figma/[component].figma.js`
 - Config: `packages/frameworks/react/figma/components.config.json`
 
-> **Note:** React is currently still using the parser-based format (`.figma.tsx` files). The config below is for when React is migrated to parserless. Until then, coexistence of both formats in the same config is not supported — new parserless `.figma.js` files cannot be added until the full migration is done.
-
-```json
-{
-  "codeConnect": {
-    "include": ["src/**/*.figma.js"],
-    "label": "React",
-    "language": "jsx",
-    "documentUrlSubstitutions": {
-      "<FIGMA_COMPONENTS_BASE>": "https://www.figma.com/design/ETvFgN3bbNvr6sbpoZyNuA",
-      "<FIGMA_ICONS_BASE>": "https://www.figma.com/design/4xDg5Mrv4mxjsK3xC3L5up"
-    }
-  }
-}
-```
+> **Note:** React is mid-migration: `src/` holds both parser-based `.figma.tsx` and parserless `.figma.js` files. Read `packages/frameworks/react/figma/components.config.json` for the current settings before adding a file.
 
 ### Angular
 
 - Files: `packages/frameworks/angular/src/[component]/figma/[component].figma.js`
-- Config: `packages/frameworks/angular/figma/components.config.json`
-
-```json
-{
-  "codeConnect": {
-    "include": ["src/**/*.figma.js"],
-    "label": "Angular",
-    "language": "html",
-    "documentUrlSubstitutions": {
-      "<FIGMA_COMPONENTS_BASE>": "https://www.figma.com/design/G6YKSbQ5Jn83xQBRvlqe6M",
-      "<FIGMA_ICONS_BASE>": "https://www.figma.com/design/fJC9KDk1b8v5KxHRttSbqS"
-    }
-  }
-}
-```
+- Config: `packages/frameworks/angular/figma/components.config.json` (HTML snippets)
+- TypeScript snippets: name the file `[component].ts.figma.js`. `packages/frameworks/angular/figma/components-ts.config.json` publishes those with `language: "typescript"`, because a parserless file takes its snippet language from its config.
 
 ### Angular Template Syntax
 
@@ -374,7 +347,7 @@ Key differences from React templates:
 - Output uses Angular template syntax (`<q-component>`, `[prop]="value"`, `(event)="handler()"`)
 - Component names use kebab-case with `q-` prefix
 - **Boolean attributes use bare attribute syntax** (`disabled`, not `[disabled]="true"`), since Angular components use `booleanAttribute` transforms
-- React CC publishes to the prod Figma file, Angular CC publishes to a dev branch of the same file. Since branches share node IDs, Figma merges `imports` from all CC entries for a node into one `<script>` block regardless of label. This is a platform limitation -- use the `imports` array correctly anyway.
+- React and Angular CC publish to the same Figma file, so Figma merges `imports` from all CC entries for a node into one `<script>` block regardless of label. This is a platform limitation -- use the `imports` array correctly anyway.
 
 ### Formatting Guidelines
 
@@ -467,8 +440,8 @@ If the old `.figma.tsx` had multiple `figma.connect()` calls targeting **differe
 3. **Verify Figma properties** via MCP tools - don't assume from similar components
 4. **Write the .figma.js file** - use conditionals to collapse variants, omit defaults
 5. **Run dry-run validation**:
-   - React: `pnpm qui-react figma:publish-components -- --dry-run`
-   - Angular: `pnpm qui-angular figma:publish-components -- --dry-run`
+   - React: `pnpm react figma:check`
+   - Angular: `pnpm angular figma:check`
 6. **Verify checklist**:
    - [ ] Using correct node ID (not variant node IDs from metadata)
    - [ ] Every Figma property verified via MCP
@@ -485,6 +458,6 @@ If the old `.figma.tsx` had multiple `figma.connect()` calls targeting **differe
 
 ## Resources
 
-- Figma file: `https://www.figma.com/design/G6YKSbQ5Jn83xQBRvlqe6M`
+- Figma file: `https://www.figma.com/design/ETvFgN3bbNvr6sbpoZyNuA`
 - Code Connect docs: `https://developers.figma.com/docs/code-connect/no-parser/`
 - Code Connect source: `https://github.com/figma/code-connect`

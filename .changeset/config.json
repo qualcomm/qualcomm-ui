@@ -39,10 +39,14 @@
     "@qualcomm-ui/qui-site",
     "@qualcomm-ui/react-docs",
     "@qualcomm-ui/react-internal",
+    "@qualcomm-ui/react-vscode",
+    "@qualcomm-ui/react-vscode-docs",
     "@qualcomm-ui/react-table-docs",
     "@qualcomm-ui/typedoc",
+    "@qualcomm-ui/vscode-core",
     "angular-csr",
     "angular-ssr",
-    "react-ssr"
+    "react-ssr",
+    "react-vscode-webview"
   ]
 }

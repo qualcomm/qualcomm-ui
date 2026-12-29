@@ -33,6 +33,7 @@ export interface DemoCodePanelProps {
    * code copying).
    */
   highlighterRef?: RefObject<HTMLDivElement | null>
+  keepActionBarVisible?: boolean
   onExpandedChange: (expanded: boolean) => void
   onTabChange: (tab: string) => void
   /**
@@ -55,6 +56,7 @@ export function DemoCodePanel({
   hasInlineStyles,
   hasPreview,
   highlighterRef,
+  keepActionBarVisible,
   onExpandedChange,
   onTabChange,
   suppressHydrationWarning,
@@ -132,7 +134,9 @@ export function DemoCodePanel({
     <div className="qui-demo-runner__tabs">
       <div
         className="qui-demo-runner__action-bar"
-        data-state={expanded || hasPreview ? "open" : "closed"}
+        data-state={
+          expanded || hasPreview || keepActionBarVisible ? "open" : "closed"
+        }
       >
         {fileNames.length > 1 ? (
           <Tabs.Root

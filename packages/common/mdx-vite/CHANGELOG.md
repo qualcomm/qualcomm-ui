@@ -1,5 +1,13 @@
 # @qualcomm-ui/mdx-vite Changelog
 
+## 5.2.3
+
+Dec 29th, 2026
+
+### Dependency Updates
+
+* [@qualcomm-ui/utils 1.8.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#181)
+
 ## 5.2.2
 
 Dec 1st, 2026

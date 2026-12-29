@@ -71,7 +71,7 @@ Use lists for multiple related facts. No prose paragraphs when bullets work.
 
 Write:
 ```
-Consider these constraints:
+Constraints:
 - Server query time and cost
 - Fetch payload size
 - Client memory consumption

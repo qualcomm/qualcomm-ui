@@ -1,9 +1,10 @@
 {
   "name": "@qualcomm-ui/vscode-core",
-  "version": "0.0.0",
   "description": "Framework-independent VS Code presentation tokens, typography, styles, and bindings.",
+  "version": "0.0.0",
   "license": "BSD-3-Clause-Clear",
   "repository": "https://github.com/qualcomm/qualcomm-ui",
+  "private": true,
   "files": [
     "dist"
   ],
@@ -32,17 +33,17 @@
   },
   "scripts": {
     "build": "run-s clean generate-styles generate-icons build:js build:css build:ts",
-    "clean": "shx rm -rf node_modules/.tmp dist",
-    "generate-styles": "tsx scripts/generate-styles.ts",
-    "generate-icons": "tsx scripts/generate-icons.ts",
-    "build:js": "vite build",
     "build:css": "qui-css-utils build",
+    "build:js": "vite build",
     "build:ts": "tsc -b tsconfig.lib.json tsconfig.scripts.json",
+    "clean": "shx rm -rf node_modules/.tmp dist",
     "dev": "run-p watch:js watch:css watch:ts",
-    "watch:js": "vite build -w",
+    "generate-icons": "tsx scripts/generate-icons.ts",
+    "generate-styles": "tsx scripts/generate-styles.ts",
+    "lint": "eslint --quiet",
     "watch:css": "qui-css-utils watch",
-    "watch:ts": "pnpm build:ts -w --preserveWatchOutput",
-    "lint": "eslint --quiet"
+    "watch:js": "vite build -w",
+    "watch:ts": "pnpm build:ts -w --preserveWatchOutput"
   },
   "devDependencies": {
     "@qualcomm-ui/css-utils": "catalog:",

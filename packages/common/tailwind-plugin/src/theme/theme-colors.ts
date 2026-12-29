@@ -160,6 +160,16 @@ const border: ColorData[] = [
     variable: "--color-border-neutral-03",
   },
   {
+    description: "Translucent structural edge — firmest rung while still adapting to the surface beneath. Chain stops at Theme (opacity literal). Not for: state edges (→ support/*); fills. Contrast: verify 3:1 against effective adjacent colour at point of use. Scoped to STROKE_COLOR.",
+    tailwindClasses: ["border-neutral-04"],
+    variable: "--color-border-neutral-04",
+  },
+  {
+    description: "Translucent structural edge — firmest rung while still adapting to the surface beneath. Chain stops at Theme (opacity literal). Not for: state edges (→ support/*); fills. Contrast: verify 3:1 against effective adjacent colour at point of use. Scoped to STROKE_COLOR.",
+    tailwindClasses: ["border-neutral-05"],
+    variable: "--color-border-neutral-05",
+  },
+  {
     description: "Opaque dark (inverse) structural edge — fixed dark colour regardless of backdrop. Distinct role, NOT the continuation of the translucent ladder. Not for: state edges (→ support/*); brand edges; fills. Contrast: verify 3:1 at point of use. Scoped to STROKE_COLOR.",
     tailwindClasses: ["border-neutral-10"],
     variable: "--color-border-neutral-10",
@@ -575,6 +585,11 @@ const text: ColorData[] = [
     description: "Semantic text — success charge, cues &quot;this is done, this is right&quot;. Not for: main reading content (→ neutral/primary); error conditions (→ danger); text on any success-coloured fill (signal collapse — use neutral/inverse).\nGuaranteed AA: all 4 surfaces, neutral 00–02 (03 manual). Scoped to TEXT_FILL.",
     tailwindClasses: ["text-support-success"],
     variable: "--color-text-support-success",
+  },
+  {
+    description: "Semantic text — info charge, cues &quot;for your information, no action required&quot;. Not for: main reading content (→ neutral/primary); error conditions (→ danger); text on any info-coloured fill (signal collapse — use neutral/inverse).\nGuaranteed AA: all 4 surfaces, neutral 00–01 (02–03 manual). Scoped to TEXT_FILL.",
+    tailwindClasses: ["text-support-warning"],
+    variable: "--color-text-support-warning",
   },
 ]
 

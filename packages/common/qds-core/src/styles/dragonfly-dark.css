@@ -33,6 +33,8 @@
   --color-border-neutral-01: #ffffff1a;
   --color-border-neutral-02: #ffffff33;
   --color-border-neutral-03: #ffffff4d;
+  --color-border-neutral-04: #ffffff66;
+  --color-border-neutral-05: #ffffff80;
   --color-border-neutral-10: #ffffff;
   --color-border-support-danger-medium: #7e0700;
   --color-border-support-danger: #f1826f;
@@ -190,6 +192,7 @@
   --color-text-support-danger: #f1735e;
   --color-text-support-info: #7697ff;
   --color-text-support-success: #49b140;
+  --color-text-support-warning: #fabb00;
   --color-utility-disabled-background-solid: #515048;
   --color-utility-disabled-background: #ffffff14;
   --color-utility-disabled-border: #ffffff1f;
@@ -244,6 +247,7 @@
   --color-utility-placeholder-icon: #87867e;
   --color-utility-placeholder-text: #87867e;
   --color-utility-scrim-default: #000000cc;
+  --color-utility-scrim-subtle: #0000007a;
   --border-radius-0: 0px;
   --border-radius-100: 4px;
   --border-radius-150: 6px;

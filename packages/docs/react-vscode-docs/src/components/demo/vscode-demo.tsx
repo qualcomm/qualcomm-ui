@@ -23,6 +23,7 @@ interface Props extends Omit<ReactDemoProps, "demo" | "colorScheme"> {
  * Preview settings are shared across routes and independent of the QDS site theme.
  */
 export function VscodeDemo({
+  actions,
   fontSizeLabel,
   showFontSizeControl,
   wrapperProps,
@@ -48,8 +49,21 @@ export function VscodeDemo({
 
   return (
     <ReactDemo
+      actions={
+        <>
+          <VscodePreviewControls
+            fontSize={showFontSizeControl ? fontSize : undefined}
+            fontSizeLabel={fontSizeLabel}
+            onFontSizeChange={setFontSize}
+            onThemeChange={setPreviewTheme}
+            theme={previewTheme}
+          />
+          {actions}
+        </>
+      }
       colorScheme={siteTheme === Theme.LIGHT ? "light" : "dark"}
       demo={demo}
+      keepActionBarVisible
       wrapperProps={
         {
           ...wrapperProps,
@@ -61,14 +75,6 @@ export function VscodeDemo({
         } as ReactDemoProps["wrapperProps"]
       }
       {...props}
-    >
-      <VscodePreviewControls
-        fontSize={showFontSizeControl ? fontSize : undefined}
-        fontSizeLabel={fontSizeLabel}
-        onFontSizeChange={setFontSize}
-        onThemeChange={setPreviewTheme}
-        theme={previewTheme}
-      />
-    </ReactDemo>
+    />
   )
 }

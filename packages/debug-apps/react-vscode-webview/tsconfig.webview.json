@@ -1,0 +1,9 @@
+{
+  "extends": "@qualcomm-ui/tsconfig/tsconfig.react-app.json",
+  "compilerOptions": {
+    "composite": true,
+    "noEmit": true,
+    "types": ["vite/client"]
+  },
+  "include": ["src/webview", "src/shared/messages.ts"]
+}
