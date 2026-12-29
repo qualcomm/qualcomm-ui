@@ -1,6 +1,5 @@
 .qui-dialog__backdrop {
-  /* TODO: design token? */
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--color-utility-scrim-default);
   height: 100vh;
   left: 0;
   overflow: hidden;

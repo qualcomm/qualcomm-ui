@@ -294,6 +294,18 @@ export const tokens: TokenWithComment[] = [
     "value": "#ffffff4d"
   },
   {
+    "comment": "Translucent structural edge — firmest rung while still adapting to the surface beneath. Chain stops at Theme (opacity literal). Not for: state edges (→ support/*); fills. Contrast: verify 3:1 against effective adjacent colour at point of use. Scoped to STROKE_COLOR.",
+    "name": "color-border-neutral-04",
+    "type": "color",
+    "value": "#ffffff66"
+  },
+  {
+    "comment": "Translucent structural edge — firmest rung while still adapting to the surface beneath. Chain stops at Theme (opacity literal). Not for: state edges (→ support/*); fills. Contrast: verify 3:1 against effective adjacent colour at point of use. Scoped to STROKE_COLOR.",
+    "name": "color-border-neutral-05",
+    "type": "color",
+    "value": "#ffffff80"
+  },
+  {
     "comment": "Opaque dark (inverse) structural edge — fixed dark colour regardless of backdrop. Distinct role, NOT the continuation of the translucent ladder. Not for: state edges (→ support/*); brand edges; fills. Contrast: verify 3:1 at point of use. Scoped to STROKE_COLOR.",
     "name": "color-border-neutral-10",
     "type": "color",
@@ -1236,6 +1248,12 @@ export const tokens: TokenWithComment[] = [
     "value": "#49b140"
   },
   {
+    "comment": "Semantic text — info charge, cues &quot;for your information, no action required&quot;. Not for: main reading content (→ neutral/primary); error conditions (→ danger); text on any info-coloured fill (signal collapse — use neutral/inverse).\nGuaranteed AA: all 4 surfaces, neutral 00–01 (02–03 manual). Scoped to TEXT_FILL.",
+    "name": "color-text-support-warning",
+    "type": "color",
+    "value": "#fabb00"
+  },
+  {
     "comment": "Disabled fill (opaque) — for when translucent disabled/background bleeds through the backdrop. Use alongside disabled/border, /icon, /text. Not for enabled low-emphasis content. Scoped to FRAME_FILL, SHAPE_FILL.",
     "name": "color-utility-disabled-background-solid",
     "type": "color",
@@ -1538,6 +1556,12 @@ export const tokens: TokenWithComment[] = [
     "name": "color-utility-scrim-default",
     "type": "color",
     "value": "#000000cc"
+  },
+  {
+    "comment": "Overlay-dimming layer — the dark translucent fill placed between the content behind and the overlay above it. The overlay sits ON the scrim. Not for: translucent panel fills (→ color/surface/*); general transparency (→ opacity/*). No contrast guarantee — content sits on the overlay, not the scrim. Scoped to FRAME_FILL, SHAPE_FILL.",
+    "name": "color-utility-scrim-subtle",
+    "type": "color",
+    "value": "#0000007a"
   },
   {
     "name": "component-button-global-border-radius",
