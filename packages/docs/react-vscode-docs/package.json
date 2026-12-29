@@ -1,8 +1,8 @@
 {
   "name": "@qualcomm-ui/react-vscode-docs",
+  "description": "Documentation for the NextGen QUI React VS Code library.",
   "version": "0.0.0",
   "private": true,
-  "description": "Documentation for the NextGen QUI React VS Code library.",
   "license": "BSD-3-Clause-Clear",
   "repository": "https://github.com/qualcomm/qualcomm-ui",
   "type": "module",
@@ -11,13 +11,13 @@
     "build:site": "react-router build --mode production",
     "dev": "run-p dev:app typecheck:watch typescoop-extract:watch",
     "dev:app": "react-router typegen && vite -c vite.config.ts",
-    "typescoop-extract": "typescoop extract",
-    "typescoop-extract:watch": "typescoop extract -w",
     "lint": "eslint --quiet",
     "lint-docs": "qui-docs lint",
     "start": "cross-env NODE_ENV=production react-router-serve ./build/server/index.js",
     "typecheck": "react-router typegen && tsc -b tsconfig.lib.json tsconfig.scripts.json",
-    "typecheck:watch": "tsc -b tsconfig.lib.json tsconfig.scripts.json -w --preserveWatchOutput"
+    "typecheck:watch": "tsc -b tsconfig.lib.json tsconfig.scripts.json -w --preserveWatchOutput",
+    "typescoop-extract": "typescoop extract",
+    "typescoop-extract:watch": "typescoop extract -w"
   },
   "dependencies": {
     "@mdx-js/react": "catalog:",
