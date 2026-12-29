@@ -1,5 +1,15 @@
 # @qualcomm-ui/angular-core Changelog
 
+## 3.9.1
+
+Dec 29th, 2026
+
+### Dependency Updates
+
+* [@qualcomm-ui/utils 1.8.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#181)
+* [@qualcomm-ui/core 1.16.4](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1164)
+* [@qualcomm-ui/dom 1.4.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#141)
+
 ## 3.9.0
 
 Dec 15th, 2026

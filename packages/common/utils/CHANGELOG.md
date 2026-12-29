@@ -1,5 +1,13 @@
 # @qualcomm-ui/utils Changelog
 
+## 1.8.1
+
+Dec 29th, 2026
+
+### Bug Fixes
+
+* [json-viewer]: show an array's `length` as a non-enumerable property, hidden when `showNonenumerable` is false, and show holes in sparse array previews ([5c2fd3a](https://github.com/qualcomm/qualcomm-ui/commit/5c2fd3a21b131294b7b5b4c7fcdfe1f8289bb307))
+
 ## 1.8.0
 
 Dec 1st, 2026

@@ -1,5 +1,14 @@
 # @qualcomm-ui/core Changelog
 
+## 1.16.4
+
+Dec 29th, 2026
+
+### Dependency Updates
+
+* [@qualcomm-ui/utils 1.8.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#181)
+* [@qualcomm-ui/dom 1.4.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/dom/CHANGELOG.md#141)
+
 ## 1.16.3
 
 Dec 9th, 2026

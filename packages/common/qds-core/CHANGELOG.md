@@ -1,5 +1,22 @@
 # @qualcomm-ui/qds-core Changelog
 
+## 2.5.0
+
+Dec 29th, 2026
+
+### Features
+
+* [tokens]: add `--color-text-support-warning`, `--color-utility-scrim-subtle`, and `--color-border-neutral-04`/`-05`; drop the stray `--color-scrim-scrim` left over from a deleted Figma variable ([a6603dd](https://github.com/qualcomm/qualcomm-ui/commit/a6603dd30341d2b1b22d2d2ef356dd72a46c58a4))
+
+### Bug Fixes
+
+* [dialog]: use the scrim design token for the dialog and drawer backdrop ([f64c8ad](https://github.com/qualcomm/qualcomm-ui/commit/f64c8ad3301b0951b6483a33c93afeb03b63faef))
+
+### Dependency Updates
+
+* [@qualcomm-ui/utils 1.8.1](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/utils/CHANGELOG.md#181)
+* [@qualcomm-ui/core 1.16.4](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/core/CHANGELOG.md#1164)
+
 ## 2.4.1
 
 Dec 15th, 2026
