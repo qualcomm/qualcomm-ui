@@ -1,5 +1,4 @@
 /** Generated from @qualcomm-ui/vscode-core/tokens. Do not edit directly. */
-@import "@qualcomm-ui/vscode-core/styles/tokens.css";
 @theme inline {
   --font-sans: var(--type-font-family-primary);
   --font-mono: var(--vscode-editor-font-family, ui-monospace, monospace);
