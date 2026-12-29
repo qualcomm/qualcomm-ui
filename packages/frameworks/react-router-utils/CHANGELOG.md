@@ -1,5 +1,13 @@
 # @qualcomm-ui/react-router-utils Changelog
 
+## 3.1.8
+
+Dec 29th, 2026
+
+### Dependency Updates
+
+* [@qualcomm-ui/mdx-vite 5.2.3](https://github.com/qualcomm/qualcomm-ui/blob/main/packages/common/mdx-vite/CHANGELOG.md#523)
+
 ## 3.1.7
 
 Dec 1st, 2026

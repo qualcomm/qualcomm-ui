@@ -38,12 +38,12 @@
     "watch:ts": "pnpm build:ts -w --preserveWatchOutput"
   },
   "devDependencies": {
-    "@qualcomm-ui/core": "workspace:^1.15.0",
-    "@qualcomm-ui/dom": "workspace:^1.3.3",
-    "@qualcomm-ui/react-core": "workspace:^1.11.0",
+    "@qualcomm-ui/core": "workspace:^1.16.4",
+    "@qualcomm-ui/dom": "workspace:^1.4.1",
+    "@qualcomm-ui/react-core": "workspace:^1.13.2",
     "@qualcomm-ui/react-test-utils": "workspace:^1.0.6",
     "@qualcomm-ui/tsconfig": "catalog:",
-    "@qualcomm-ui/utils": "workspace:^1.6.0",
+    "@qualcomm-ui/utils": "workspace:^1.8.1",
     "@qualcomm-ui/vite": "catalog:",
     "@qualcomm-ui/vscode-core": "workspace:^0.0.0",
     "@types/node": "catalog:",
@@ -62,10 +62,10 @@
     "vitest-browser-react": "^2.0.2"
   },
   "peerDependencies": {
-    "@qualcomm-ui/core": "workspace:^1.15.0",
-    "@qualcomm-ui/dom": "workspace:^1.3.3",
-    "@qualcomm-ui/react-core": "workspace:^1.11.0",
-    "@qualcomm-ui/utils": "workspace:^1.6.0",
+    "@qualcomm-ui/core": "workspace:^1.16.4",
+    "@qualcomm-ui/dom": "workspace:^1.4.1",
+    "@qualcomm-ui/react-core": "workspace:^1.13.2",
+    "@qualcomm-ui/utils": "workspace:^1.8.1",
     "@qualcomm-ui/vscode-core": "workspace:^0.0.0",
     "react": ">=19.0.0",
     "react-dom": ">=19.0.0"
