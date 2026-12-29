@@ -8,7 +8,17 @@ import type {inputClasses} from "./input.classes.js"
 
 export type QdsInputSize = "sm" | "md" | "lg"
 
+export type QdsInputBackgroundColor = "neutral-00" | "neutral-01"
+
 export interface QdsInputApiProps<IconType> {
+  /**
+   * The background color of the input field. Use `neutral-01` for an alternate,
+   * subtle background.
+   *
+   * @default 'neutral-00'
+   */
+  backgroundColor?: QdsInputBackgroundColor
+
   /**
    * {@link https://lucide.dev lucide} icon, positioned at the end of the
    * input field.
@@ -68,6 +78,7 @@ export interface QdsInputErrorTextBindings {
 
 export interface QdsInputGroupBindings {
   className: InputClasses["group"]
+  "data-background": QdsInputBackgroundColor
   "data-size": QdsInputSize
 }
 

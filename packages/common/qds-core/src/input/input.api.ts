@@ -35,6 +35,7 @@ export function createQdsInputApi<IconType>(
   normalize: PropNormalizer,
 ): QdsInputApi<IconType> {
   const size = props.size || "md"
+  const background = props.backgroundColor || "neutral-00"
 
   const iconSize = inputIconSizes[size] || inputIconSizes.md
 
@@ -72,6 +73,7 @@ export function createQdsInputApi<IconType>(
     getGroupBindings(): QdsInputGroupBindings {
       return normalize.element({
         className: inputClasses.group,
+        "data-background": background,
         "data-size": size,
       })
     },

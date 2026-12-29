@@ -39,6 +39,7 @@ export interface TextInputRootProps
  * Groups all parts of the text input. Renders a `<div>` element by default.
  */
 export function TextInputRoot({
+  backgroundColor,
   children,
   endIcon,
   size: sizeProp,
@@ -51,8 +52,12 @@ export function TextInputRoot({
   const context = useTextInput(textInputProps)
 
   const qdsContext = useMemo(
-    () => createQdsInputApi({endIcon, size, startIcon}, normalizeProps),
-    [endIcon, size, startIcon],
+    () =>
+      createQdsInputApi(
+        {backgroundColor, endIcon, size, startIcon},
+        normalizeProps,
+      ),
+    [backgroundColor, endIcon, size, startIcon],
   )
 
   const mergedProps = mergeProps(

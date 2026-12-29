@@ -1,6 +1,8 @@
 // Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 // SPDX-License-Identifier: BSD-3-Clause-Clear
 
+import type {QdsInputBackgroundColor} from "@qualcomm-ui/qds-core/input"
+
 import type {selectClasses} from "./select.classes.js"
 
 export type QdsSelectSize = "sm" | "md" | "lg"
@@ -8,6 +10,13 @@ export type QdsSelectSize = "sm" | "md" | "lg"
 export type QdsSelectSelectionIndicator = "checkmark" | "checkbox"
 
 export interface QdsSelectApiProps {
+  /**
+   * The background color of the input field. Use `neutral-01` for an alternate,
+   * subtle background.
+   *
+   * @default 'neutral-00'
+   */
+  backgroundColor?: QdsInputBackgroundColor
   /**
    * Visual indicator style for selected items. Use "checkbox" for multi-select
    * with always-visible checkboxes on the left, or "checkmark" for a checkmark
@@ -38,6 +47,7 @@ export interface QdsSelectLabelBindings {
 
 export interface QdsSelectControlBindings {
   className: SelectClasses["control"]
+  "data-background": QdsInputBackgroundColor
   "data-size": QdsSelectSize
 }
 

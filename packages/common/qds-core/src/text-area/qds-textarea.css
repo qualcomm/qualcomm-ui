@@ -3,8 +3,8 @@
   color: var(--color-text-neutral-secondary);
   display: grid;
   font: var(--font-static-body-xs-default);
-  row-gap: var(--spacing-100);
   grid-template-columns: 1fr auto;
+  row-gap: var(--spacing-100);
 
   &[data-disabled] {
     pointer-events: none;
@@ -13,13 +13,13 @@
 }
 
 .qui-text-area__input {
-  grid-column: 1 / -1;
   background: var(--color-background-neutral-00);
   border: solid 1px var(--color-interactive-border-neutral-idle);
   border-radius: var(--border-radius-75);
   box-sizing: border-box;
   color: var(--color-text-neutral-primary);
   font: var(--font-static-body-sm-default);
+  grid-column: 1 / -1;
   letter-spacing: inherit;
   margin: 0;
   opacity: 1;
@@ -28,16 +28,20 @@
   resize: vertical;
 
   &[data-size="sm"] {
-    padding: var(--spacing-200);
     font: var(--font-static-body-xs-default);
+    padding: var(--spacing-200);
   }
   &[data-size="lg"] {
-    padding: var(--spacing-400);
     font: var(--font-static-body-md-default);
+    padding: var(--spacing-400);
   }
 
   &:hover {
     border-color: var(--color-interactive-border-neutral-hover);
+  }
+
+  &[data-background="neutral-01"] {
+    background: var(--color-background-neutral-01);
   }
 
   &[data-invalid] {
@@ -71,9 +75,9 @@
 }
 
 .qui-text-area__label {
-  grid-column: 1;
   color: var(--color-text-neutral-secondary);
   font: var(--font-static-body-xs-default);
+  grid-column: 1;
   width: max-content;
 
   &[data-disabled] {
@@ -82,9 +86,9 @@
 }
 
 .qui-text-area__counter {
-  grid-column: 2;
   color: var(--color-text-neutral-secondary);
   font: var(--font-static-body-xs-default);
+  grid-column: 2;
   justify-self: end;
   text-align: right;
   width: max-content;
@@ -95,9 +99,9 @@
 }
 
 .qui-text-area__hint {
-  grid-column: 1 / -1;
   color: var(--color-text-neutral-secondary);
   font: var(--font-static-body-xs-default);
+  grid-column: 1 / -1;
 
   &[data-disabled] {
     color: var(--color-utility-disabled-text);

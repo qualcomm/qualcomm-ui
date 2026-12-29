@@ -37,6 +37,7 @@ export interface PasswordInputRootProps
 }
 
 export function PasswordInputRoot({
+  backgroundColor,
   children,
   size: sizeProp,
   startIcon,
@@ -48,8 +49,8 @@ export function PasswordInputRoot({
   const context = CorePasswordInput.usePasswordInput(textInputProps)
 
   const qdsContext: QdsReactInputApi = useMemo(
-    () => createQdsInputApi({size, startIcon}, normalizeProps),
-    [size, startIcon],
+    () => createQdsInputApi({backgroundColor, size, startIcon}, normalizeProps),
+    [backgroundColor, size, startIcon],
   )
 
   const mergedProps = mergeProps(

@@ -1,11 +1,20 @@
 // Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 // SPDX-License-Identifier: BSD-3-Clause-Clear
 
+import type {QdsInputBackgroundColor} from "@qualcomm-ui/qds-core/input"
+
 import type {textAreaClasses} from "./text-area.classes.js"
 
 export type QdsTextAreaSize = "sm" | "md" | "lg"
 
 export interface QdsTextAreaApiProps {
+  /**
+   * The background color of the input field. Use `neutral-01` for an alternate,
+   * subtle background.
+   *
+   * @default 'neutral-00'
+   */
+  backgroundColor?: QdsInputBackgroundColor
   /**
    * The size of the textarea and its elements. Governs properties like font size,
    * and item padding.
@@ -34,6 +43,7 @@ export interface QdsTextAreaLabelBindings {
 
 export interface QdsTextAreaInputBindings {
   className: TextAreaClasses["input"]
+  "data-background": QdsInputBackgroundColor
   "data-size": QdsTextAreaSize
 }
 

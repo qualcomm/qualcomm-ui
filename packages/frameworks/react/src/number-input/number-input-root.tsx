@@ -23,6 +23,7 @@ export interface NumberInputRootProps
   extends CoreNumberInputRootProps, QdsReactInputApiProps {}
 
 export function NumberInputRoot({
+  backgroundColor,
   endIcon,
   size: sizeProp,
   startIcon,
@@ -31,8 +32,12 @@ export function NumberInputRoot({
   const inputDefaults = useInputPropsContext()
   const size = sizeProp ?? inputDefaults?.size
   const qdsContext = useMemo(
-    () => createQdsInputApi({endIcon, size, startIcon}, normalizeProps),
-    [endIcon, size, startIcon],
+    () =>
+      createQdsInputApi(
+        {backgroundColor, endIcon, size, startIcon},
+        normalizeProps,
+      ),
+    [backgroundColor, endIcon, size, startIcon],
   )
   const numberInputContext = useMemo(
     () => createQdsNumberInputApi({size}, normalizeProps),

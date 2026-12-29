@@ -68,6 +68,10 @@
     border-color: var(--color-interactive-border-neutral-hover);
   }
 
+  &[data-background="neutral-01"] {
+    background: var(--color-background-neutral-01);
+  }
+
   &[data-invalid]:not([data-state="open"]) {
     border-color: var(--color-interactive-border-danger-idle);
     outline: 1px solid var(--color-interactive-border-danger-idle);

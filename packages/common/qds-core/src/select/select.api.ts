@@ -28,6 +28,7 @@ export function createQdsSelectApi(
   props: QdsSelectApiProps,
   normalize: PropNormalizer,
 ): QdsSelectApi {
+  const backgroundColor = props.backgroundColor || "neutral-01"
   const selectionIndicator = props.selectionIndicator || "checkmark"
   const size = props.size || "md"
   return {
@@ -49,6 +50,7 @@ export function createQdsSelectApi(
     getControlBindings(): QdsSelectControlBindings {
       return normalize.element({
         className: selectClasses.control,
+        "data-background": backgroundColor,
         "data-size": size,
       })
     },

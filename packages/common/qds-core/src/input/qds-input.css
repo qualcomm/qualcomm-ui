@@ -127,6 +127,10 @@
     --icon-color: var(--color-icon-neutral-primary);
   }
 
+  &[data-background="neutral-01"] {
+    background: var(--color-background-neutral-01);
+  }
+
   &[data-invalid] {
     border-color: var(--color-interactive-border-danger-idle);
     outline: solid 1px var(--color-interactive-border-danger-idle);

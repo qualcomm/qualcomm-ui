@@ -37,6 +37,7 @@ export interface SelectRootProps
  * Groups all parts of the select. Renders a `<div>` element by default.
  */
 export function SelectRoot({
+  backgroundColor,
   children,
   icon,
   selectionIndicator,
@@ -48,15 +49,23 @@ export function SelectRoot({
   const qdsSelectApi = useMemo(
     () =>
       createQdsSelectApi(
-        {selectionIndicator, size} satisfies Explicit<QdsSelectApiProps>,
+        {
+          backgroundColor,
+          selectionIndicator,
+          size,
+        } satisfies Explicit<QdsSelectApiProps>,
         normalizeProps,
       ),
-    [selectionIndicator, size],
+    [backgroundColor, selectionIndicator, size],
   )
   const mergedProps = mergeProps(qdsSelectApi.getRootBindings(), props)
   const qdsInputApi: QdsReactInputApi = useMemo(
-    () => createQdsInputApi({size, startIcon: icon}, normalizeProps),
-    [icon, size],
+    () =>
+      createQdsInputApi(
+        {backgroundColor, size, startIcon: icon},
+        normalizeProps,
+      ),
+    [backgroundColor, icon, size],
   )
 
   return (

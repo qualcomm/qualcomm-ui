@@ -20,6 +20,7 @@ export function createQdsTextAreaApi(
   props: QdsTextAreaApiProps,
   normalize: PropNormalizer,
 ): QdsTextAreaApi {
+  const backgroundColor = props.backgroundColor || "neutral-00"
   const size = props.size || "md"
 
   return {
@@ -45,6 +46,7 @@ export function createQdsTextAreaApi(
     getInputBindings(): QdsTextAreaInputBindings {
       return normalize.input({
         className: textAreaClasses.input,
+        "data-background": backgroundColor,
         "data-size": size,
       })
     },
